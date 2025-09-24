@@ -16,7 +16,7 @@ It's recommended to create a Python environment since library versioning will li
 The versioning of the libraries can be found in: 
 	
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
-	1) requirement_3.12.1.txt (for a new Python 3.13.5, new Mac M4 Chip)
+	1) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
 
 Do not install them all in one with the requirement.txt command line, 
 but rather follows the steps below.
