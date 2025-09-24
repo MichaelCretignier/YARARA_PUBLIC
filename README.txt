@@ -67,11 +67,23 @@ As described in Cretignier et al. 2023:
 	- Products obtained by correcting spectra + time-domain are called YARARA V2 (YV2) 
 
 YARARA included several other codes that have been linked to it:
+Users don't need to install them since most are stand-alone directories already saved in YARARA.
 
-1) ARVE (Al Moullah et al. 2025)
-2) ARDENT (Stalport et al. 2025)
-3) RASSINE (Cretignier et al. 2020b)
-4) KITCAT (Cretignier et al. 2020a)
-5) GPRV (O'Sullivan et al. 2026)
+
+1) ARDENT (Stalport et al. 2025)
+
+2) ARVE (Al Moullah et al. 2025) [https://pypi.org/project/arve/]
+
+3) GPRV (O'Sullivan et al. 2026) 
+
+4) Kepmodel (Delisle et al. 2016) [https://www.astro.unige.ch/~delisle/kepmodel/doc/]
+
+5) KITCAT (Cretignier et al. 2020a)
+
 6) LBL RVs (Dumusque 2018)
+
+7) L1 periodogram (Hara et al. ?) [https://github.com/nathanchara/l1periodogram]
+
+8) RASSINE (Cretignier et al. 2020b)
+
 
