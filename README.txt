@@ -62,7 +62,9 @@ YARARA was developed and explained in Cretignier et al. 2021
 Further development of the code was explained in Stalport et al. 2023
 The Stellar atmospheric parameters retrieval was developed in Cretignier et al. 2024
 
-Products obtained by correcting the spectra are called YARARA V1 (YV1) the ones correcting spectra + time-domain are called YARARA V2 (YV2), as described in Cretignier et al. 2023.
+As described in Cretignier et al. 2023:
+	- Products obtained by correcting the spectra are called YARARA V1 (YV1) 
+	- Products obtained by correcting spectra + time-domain are called YARARA V2 (YV2) 
 
 YARARA included several other codes that have been linked to it:
 
