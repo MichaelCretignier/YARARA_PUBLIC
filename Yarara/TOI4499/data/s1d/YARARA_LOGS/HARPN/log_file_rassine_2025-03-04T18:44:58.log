@@ -1,0 +1,728 @@
+ [INFO] Table founded
+ [INFO] Number of new spectra to preprocess : 0
+ Number of files to preprocess 0
+ Output directory is : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/
+ [INFO] A previous master spectrum has been found.
+ [STEP INFO] Preprocessing...
+ [INFO] Table correctly specified
+[32m
+ [CODE LINE] python Rassine_trigger.py -s TOI4499 -i ESPRESSO -a 1 -b 1.0 -d HARPN -l 0.01 -o /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/[39m
+
+ [INFO] Venting parameters 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [-1, 0.000117238, 0.030151462, 4.0] [39m
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN without reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 11s 
+ ==============================================================================
+[39m
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN without reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+ [INFO] Star found in the SIMBAD table
+
+Value after SIMBAD query
+----------------
+
+                                                            TOI4499
+Simbad_name                                            TIC120183168
+Sp_type                                                     Unfound
+Ra                                                    18 57 26.8230
+Dec                                                   +39 04 33.810
+Pma                                                          22.425
+Pmd                                                          29.132
+Rv_sys                                                       -34.11
+Mstar                                                             1
+Rstar                                                             1
+magU                                                            NaN
+magB                                                          11.15
+magV                                                          10.61
+magR                                                            NaN
+UB                                                              NaN
+BV                                                             0.54
+VR                                                              NaN
+Dist_pc                                                      176.19
+Teff                                                         6356.0
+Log_g                                                           NaN
+FeH                                                             NaN
+Ruwe                                                            1.0
+Age                                                             4.5
+Vsini                                                           2.0
+Vmicro                                                          1.0
+Vmacro                                                          1.0
+RHK                                                            -5.0
+SG                                                              0.7
+Prot                                                           10.5
+Pmag                                                             11
+FWHM                                                            6.0
+Contrast                                                      0.264
+EW                                                              0.0
+CCF_delta                                                         5
+stellar_template                                   MARCS_T5750_g4.5
+Contam_BERV                                                       0
+wave_min                                                          0
+wave_max                                                     100000
+FluxD                                                           0.0
+seasons_t0        [59254.02161602749, 59243.61585175343, 59236.8...
+seasons_t1        [59551.186230390646, 59559.99110785329, 59565....
+RV_rms                                                          0.0
+ [INFO] Simbad and header (284.3618,39.0761) sky coordinates are compatible (Δtheta = 0.00 arcmin)
+
+ [INFO] Reference name for the search : TIC120183168
+ [INFO] All names of the star : [nan, nan, nan, nan, nan, nan, nan]
+ [INFO] Star missing from the database Valenti_2005
+ [INFO] Star missing from the database Gray_2006
+ [INFO] Star missing from the database Takeda_2007
+ [INFO] Star missing from the database Adibekyan_2012
+ [INFO] Star missing from the database Brewer_2016
+ [INFO] Star missing from the database Hinkel_2017
+ [INFO] Star missing from the database Delgado_2019
+ [INFO] Star missing from the database Delgado_2021
+ [INFO] Star missing from the database GomesDaSilva_2021
+ [INFO] Star missing from the database Soubiran_2022
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Venting sub_dico matching_anchors, number of dico remaining : 2 
+
+
+ [INFO] Venting sub_dico matching_diff, number of dico remaining : 1 
+
+
+ [INFO] Venting key word flux 
+
+
+ [INFO] Venting key word flux_err 
+
+
+ [INFO] Venting key word flux_used 
+
+
+ [INFO] Venting key word continuum_err 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+ [INFO] Flux density 5, 10, 15, 20, 25 :  [0.57 0.7  0.78 0.83 0.87]
+ [INFO] Rough Teff estimation 6199 +/- 300 K
+ [INFO] Selected CCF mask : MagiCat
+ [INFO] Rough RV_sys estimation...
+ [INFO] Selected line set Teff<6500
+ [INFO] Measured values : [-33.09 -33.05 -33.04 -32.98 -31.75]
+ [INFO] Rough RV_sys estimation = -33.04 km/s
+
+ [INFO] Percentage of the spectrum used : 10.2 [%] 
+
+
+ [INFO] FWHM value fitted as 10.00 kms
+
+ [INFO] FWHM value fitted as 10.00 kms
+
+ [INFO] RV_sys value fitted as -33.54 kms
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 315
+ [INFO] Wave min : 3902 AA | Wave max : 6803 AA
+ [INFO] Percentage of the spectrum used : 12.7 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 18h46m40s) 
+
+
+ [INFO] Gravity center wavelength = 5009 AA 
+
+
+
+ CCFs computed (Current time 18h46m48s)
+
+ [INFO] CCF velocity step : 574 m/s
+ [INFO] Beta value of GND = 2.36
+ [INFO] SNR CCF continuum median : 927
+ [INFO] Photon noise RV median : 8.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.85 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM measured as 10.5 kms
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h47m0s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 18h47m29s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 1870
+ [INFO] Photon noise RV median : 2.81 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.29 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.36']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 11.11 km/s
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 311
+ [INFO] Wave min : 5857 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 11.8 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h47m40s) 
+
+
+ [INFO] Gravity center wavelength = 6240 AA 
+
+
+
+ CCFs computed (Current time 18h47m44s)
+
+ [INFO] CCF velocity step : 475 m/s
+ [INFO] Beta value of GND = 2.06
+ [INFO] SNR CCF continuum median : 715
+ [INFO] Photon noise RV median : 8.87 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 131
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 311
+ [INFO] Wave min : 5857 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 11.8 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h47m56s) 
+
+
+ [INFO] Gravity center wavelength = 6240 AA 
+
+
+
+ CCFs computed (Current time 18h48m1s)
+
+ [INFO] CCF velocity step : 475 m/s
+ [INFO] Beta value of GND = 2.06
+ [INFO] SNR CCF continuum median : 711
+ [INFO] Photon noise RV median : 8.91 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.10 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 131
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 950
+ [INFO] Wave min : 4877 AA | Wave max : 5855 AA
+ [INFO] Percentage of the spectrum used : 24.9 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h48m9s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 18h48m19s)
+
+ [INFO] CCF velocity step : 560 m/s
+ [INFO] Beta value of GND = 1.82
+ [INFO] SNR CCF continuum median : 1400
+ [INFO] Photon noise RV median : 3.74 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.03 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 950
+ [INFO] Wave min : 4877 AA | Wave max : 5855 AA
+ [INFO] Percentage of the spectrum used : 24.9 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h48m31s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 18h48m41s)
+
+ [INFO] CCF velocity step : 560 m/s
+ [INFO] Beta value of GND = 1.83
+ [INFO] SNR CCF continuum median : 1422
+ [INFO] Photon noise RV median : 3.68 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.99 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1988
+ [INFO] Wave min : 3901 AA | Wave max : 4876 AA
+ [INFO] Percentage of the spectrum used : 31.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h48m49s) 
+
+
+ [INFO] Gravity center wavelength = 4256 AA 
+
+
+
+ CCFs computed (Current time 18h49m0s)
+
+ [INFO] CCF velocity step : 686 m/s
+ [INFO] Beta value of GND = 2.02
+ [INFO] SNR CCF continuum median : 1178
+ [INFO] Photon noise RV median : 4.35 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.51 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 91
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1988
+ [INFO] Wave min : 3901 AA | Wave max : 4876 AA
+ [INFO] Percentage of the spectrum used : 31.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h49m12s) 
+
+
+ [INFO] Gravity center wavelength = 4256 AA 
+
+
+
+ CCFs computed (Current time 18h49m22s)
+
+ [INFO] CCF velocity step : 686 m/s
+ [INFO] Beta value of GND = 2.02
+ [INFO] SNR CCF continuum median : 1210
+ [INFO] Photon noise RV median : 4.24 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.43 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 91
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h49m33s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 18h50m2s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 1870
+ [INFO] Photon noise RV median : 2.81 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.29 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h50m17s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 18h50m47s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 1965
+ [INFO] Photon noise RV median : 2.68 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.18 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+ [INFO] Modification of the files to cancel the secular acceleration
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 315
+ [INFO] Wave min : 3902 AA | Wave max : 6803 AA
+ [INFO] Percentage of the spectrum used : 13.0 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 18h51m9s) 
+
+
+ [INFO] Gravity center wavelength = 5009 AA 
+
+
+
+ CCFs computed (Current time 18h51m17s)
+
+ [INFO] CCF velocity step : 574 m/s
+ [INFO] Beta value of GND = 2.36
+ [INFO] SNR CCF continuum median : 922
+ [INFO] Photon noise RV median : 8.64 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.88 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.32']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 10.71 km/s
+
+ [INFO] FWHM: 10.50 kms
+ [INFO] RV range updated to : 31.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.5 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 18h51m30s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 18h52m0s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 1870
+ [INFO] Photon noise RV median : 2.81 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.29 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.36']  % (unreliable values = 0)
+
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] 0 Spectra under SNR 36 flagged
+ [INFO] 0 Spectra under SNR 24 supressed
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+ [INFO] Zscale color scaled to : 0.030
+ [INFO] Following spectrum indices will be flaged (doubtful_spectra):  [56]
+ [INFO] Number of spectrum flaged : 1 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [0, 0.403303807, 3.055632772, 6.7] [39m
+
+ Compute bolometric constant
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+Maximum 2 orders overlapped
+
+Encoding pixels and orders by R2 to R mapping
+
+
+ Add flux errors
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BERV SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_diff used ----
+ [INFO] Nb bins full : 10
+
+ Compute activity proxy
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+

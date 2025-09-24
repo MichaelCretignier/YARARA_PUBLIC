@@ -1,0 +1,40 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MINDEX  ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Products already found and will be read
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.49
+ [INFO] Scaling coeff: 0.69
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.37
+ [INFO] Scaling coeff: 0.19

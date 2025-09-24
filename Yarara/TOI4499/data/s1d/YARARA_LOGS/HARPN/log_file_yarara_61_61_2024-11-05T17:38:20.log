@@ -1,0 +1,219 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 1s 
+ ==============================================================================
+[39m
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from YARARA
+ [INFO] FWHM = 10.00 km/s
+
+ [INFO] Contrast Z = 3.415 | EW = 351.4 mA
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 4.400 kms | EW = 94.5 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 1.487 kms | EW = 32.8 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.666 kms | EW = 51.8 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 1.082 kms | EW = 22.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 0.658 kms | EW = 13.1 mA
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 3.760 kms | EW = 64.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 0.901 kms | EW = 14.8 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.816 kms | EW = 31.5 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.645 kms | EW = 12.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 1.985 kms | EW = 41.4 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.616 kms | EW = 11.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.161 kms | EW = 86.6 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 1.891 kms | EW = 39.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 5.973 kms | EW = 93.0 mA
+
+ [INFO] Percentage of the spectrum used : 29.1 [%] 
+
+
+ [INFO] Contrast CaH = 0.211 kms | EW = 4.3 mA
+
+ [INFO] Percentage of the spectrum used : 37.1 [%] 
+
+
+ [INFO] Contrast LiI = 3.536 kms | EW = 79.1 mA
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.26 0.5  0.66 0.26 4.4  1.49 2.67 1.08 0.66 3.76 0.9  1.82 0.21 0.03]
+ [INFO] Effective temperature = 6019 +/- 70 K
+ [INFO] Metallicity [Fe/H] = 0.05 +/- 0.07 dex
+ [INFO] Log(g) = 4.35 +/- 0.07 dex
+ [INFO] Ms = 1.05 +/- 0.02 Msol
+ [INFO] Rs = 1.07 +/- 0.09 Rsol
+ [INFO] BV = 0.59 +/- 0.02
+ [INFO] Atmospheric model set to : ATLAS_T6000_g4.3
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from YARARA
+ [INFO] FWHM = 10.00 km/s
+
+ [INFO] Contrast Z = 3.406 | EW = 350.5 mA
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 4.358 kms | EW = 93.6 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 1.425 kms | EW = 31.5 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.621 kms | EW = 50.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 0.977 kms | EW = 20.6 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 0.509 kms | EW = 10.2 mA
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 3.765 kms | EW = 64.3 mA
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 0.824 kms | EW = 13.5 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.729 kms | EW = 30.0 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.584 kms | EW = 11.7 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 1.857 kms | EW = 38.7 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.615 kms | EW = 11.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.128 kms | EW = 85.9 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 1.876 kms | EW = 38.9 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 5.944 kms | EW = 92.6 mA
+
+ [INFO] Percentage of the spectrum used : 29.1 [%] 
+
+
+ [INFO] Contrast CaH = 0.157 kms | EW = 3.2 mA
+
+ [INFO] Percentage of the spectrum used : 37.1 [%] 
+
+
+ [INFO] Contrast LiI = 3.325 kms | EW = 74.3 mA
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.26 0.5  0.66 0.26 4.36 1.43 2.62 0.98 0.51 3.77 0.82 1.73 0.16 0.03]
+ [INFO] Effective temperature = 5987 +/- 70 K
+ [INFO] Metallicity [Fe/H] = 0.00 +/- 0.07 dex
+ [INFO] Log(g) = 4.36 +/- 0.07 dex
+ [INFO] Ms = 1.04 +/- 0.02 Msol
+ [INFO] Rs = 1.06 +/- 0.08 Rsol
+ [INFO] BV = 0.60 +/- 0.02
+ [INFO] Atmospheric model set to : ATLAS_T6000_g4.4

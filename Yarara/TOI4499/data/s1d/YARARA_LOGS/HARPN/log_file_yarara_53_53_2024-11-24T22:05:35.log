@@ -1,0 +1,115 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : NEW MHK EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+RV_sys       -33.53
+Teff         5999.0
+Log_g          4.38
+Feh           -0.02
+FWHM_tel      3.398
+FWHM_mgk       10.0
+FWHM_hrp     10.914
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+SNR            72.0
+Nb_night       52.0
+Name: 0, dtype: object
+
+ [INFO] Analysis of CaII(CaIIK)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.97%
+ [INFO] Med filling uncertainties (precision) = 2.65%
+ [INFO] Med filling uncertainties (accuracy) = 2.65%
+
+ [INFO] Analysis of CaII(CaIIH)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.03%
+ [INFO] Med filling uncertainties (precision) = 3.01%
+ [INFO] Med filling uncertainties (accuracy) = 3.01%
+
+ [INFO] Analysis of Balmer(Ha)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.32%
+ [INFO] Med filling uncertainties (precision) = 0.11%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] Analysis of Balmer(Hb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.28%
+ [INFO] Med filling uncertainties (precision) = 0.11%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] Analysis of NaD(NaD1)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.26%
+ [INFO] Med filling uncertainties (precision) = 0.10%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] Analysis of NaD(NaD2)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.42%
+ [INFO] Med filling uncertainties (precision) = 0.12%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of MgI(MgIa)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.58%
+ [INFO] Med filling uncertainties (precision) = 0.13%
+ [INFO] Med filling uncertainties (accuracy) = 0.11%
+
+ [INFO] Analysis of MgI(MgIb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.75%
+ [INFO] Med filling uncertainties (precision) = 0.15%
+ [INFO] Med filling uncertainties (accuracy) = 0.12%
+
+ [INFO] Analysis of MgI(MgIc)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.24%
+ [INFO] Med filling uncertainties (precision) = 0.10%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] M-index = 65.79 +/- 1.95%
+
+ [INFO] M-index = 65.79 +/- 1.95 [59.41 -> 72.81] 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[32m
+ [CODE LINE] python Animation_ID.py -s TOI4499 -i HARPN[39m

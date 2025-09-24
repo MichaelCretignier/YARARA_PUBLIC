@@ -1,0 +1,187 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from MAGICAT
+ [INFO] FWHM = 10.48 km/s
+
+ [INFO] Contrast Z = 3.316 | EW = 341.2 mA
+
+ [INFO] Percentage of the spectrum used : 2.8 [%] 
+
+
+ [INFO] Contrast FeIU = 4.323 kms | EW = 92.9 mA
+
+ [INFO] Percentage of the spectrum used : 2.5 [%] 
+
+
+ [INFO] Contrast FeIS = 1.426 kms | EW = 31.5 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.439 kms | EW = 47.4 mA
+
+ [INFO] Percentage of the spectrum used : 1.9 [%] 
+
+
+ [INFO] Contrast TiI = 0.901 kms | EW = 19.0 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast VI = 0.545 kms | EW = 10.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast MnI = 3.668 kms | EW = 62.7 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast NdII = 0.712 kms | EW = 11.7 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.573 kms | EW = 27.3 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.513 kms | EW = 10.2 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast NiI = 2.263 kms | EW = 47.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.488 kms | EW = 9.4 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.047 kms | EW = 84.2 mA
+
+ [INFO] Percentage of the spectrum used : 2.5 [%] 
+
+
+ [INFO] Contrast SiI = 1.796 kms | EW = 37.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 6.362 kms | EW = 99.1 mA
+
+ [INFO] Percentage of the spectrum used : 29.6 [%] 
+
+
+ [INFO] Contrast CaH = 0.110 kms | EW = 2.3 mA
+
+ [INFO] Percentage of the spectrum used : 38.4 [%] 
+
+
+ [INFO] Contrast LiI = 3.417 kms | EW = 76.4 mA
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from MAGICAT
+ [INFO] FWHM = 10.48 km/s
+
+ [INFO] Contrast Z = 3.325 | EW = 342.1 mA
+
+ [INFO] Percentage of the spectrum used : 2.8 [%] 
+
+
+ [INFO] Contrast FeIU = 4.284 kms | EW = 92.0 mA
+
+ [INFO] Percentage of the spectrum used : 2.5 [%] 
+
+
+ [INFO] Contrast FeIS = 1.316 kms | EW = 29.0 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.460 kms | EW = 47.8 mA
+
+ [INFO] Percentage of the spectrum used : 1.9 [%] 
+
+
+ [INFO] Contrast TiI = 0.872 kms | EW = 18.4 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast VI = 0.546 kms | EW = 10.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast MnI = 3.705 kms | EW = 63.3 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast NdII = 0.703 kms | EW = 11.5 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.590 kms | EW = 27.6 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.499 kms | EW = 10.0 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast NiI = 1.785 kms | EW = 37.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.511 kms | EW = 9.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.040 kms | EW = 84.1 mA
+
+ [INFO] Percentage of the spectrum used : 2.5 [%] 
+
+
+ [INFO] Contrast SiI = 1.801 kms | EW = 37.3 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 6.281 kms | EW = 97.8 mA
+
+ [INFO] Percentage of the spectrum used : 29.6 [%] 
+
+
+ [INFO] Contrast CaH = 0.110 kms | EW = 2.3 mA
+
+ [INFO] Percentage of the spectrum used : 38.4 [%] 
+
+
+ [INFO] Contrast LiI = 3.343 kms | EW = 74.7 mA
+[32m
+ [CODE LINE] python Animation_ID.py -s TOI4499 -i HARPN[39m

@@ -1,0 +1,17 @@
+[33m [WARNING] Sp. type missing from the star info Simbad table.[39m
+ [INFO] The value is set to Sp. = 'G' type since FluxD Teff = 6199 
+
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN_3.0.1 with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 6s 
+ ==============================================================================
+[39m
+ [INFO] 2 proxies used in YV1 add to the Vectors_fitted.p file

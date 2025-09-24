@@ -1,0 +1,6 @@
+
+ [INFO] Parameters used : star(TOI4499), instrument(HARPN), sig_clipping(3.0), DRS(3.0.1)
+------------------------------------------------
+ STAR LOADED FROM DACE : TOI4499 (HARPN)
+------------------------------------------------
+ [INFO] Query command line launched : Spectroscopy.get_timeseries('TOI4499')['HARPN']['3.0.1']['HARPN']

@@ -1,0 +1,581 @@
+[33m [WARNING] Sp. type missing from the star info Simbad table.[39m
+ [INFO] The value is set to Sp. = 'G' type since FluxD Teff = 6199 
+
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN_3.0.1 with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ [INFO] Semi-major axis calculated to be 0.55 AU
+
+ [INFO] Table updated: 
+
+            period  semi-amp      ecc  ...     i        mass  semimajor
+planet 1  145.7191   129.292  0.35529  ...  90.0  1017.01661      0.547
+
+[1 rows x 10 columns]
+
+ [INFO] Semi-major axis calculated to be 0.04 AU
+
+ [INFO] Table updated: 
+
+              period  semi-amp      ecc  ...     i         mass  semimajor
+planet 1  145.719100   129.292  0.35529  ...  90.0  1017.016610      0.547
+planet 2    3.490212     1.050  0.00000  ...  90.0     2.541488      0.045
+
+[2 rows x 10 columns]
+
+ [INFO] Semi-major axis calculated to be 0.06 AU
+
+ [INFO] Table updated: 
+
+              period  semi-amp      ecc  ...     i         mass  semimajor
+planet 1  145.719100   129.292  0.35529  ...  90.0  1017.016610      0.547
+planet 2    3.490212     1.050  0.00000  ...  90.0     2.541488      0.045
+planet 3    5.538772     0.251  0.00000  ...  90.0     0.708641      0.062
+
+[3 rows x 10 columns]
+
+ [INFO] First iteration with low resolution
+ [INFO] Grid of period between : [2, 460]
+ [INFO] RMS of the RV vector = 12.35 m/s
+ [INFO] Grid of semi-amplitude between : [0.1, 12.35]
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+ [INFO] K75 detected around 10.18 m/s
+ [INFO] Second iteration with high resolution
+ [INFO] Grid of semi-amplitude between : [7.71, 12.65]
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+WARNING: Highest peak is at the edge of the frequency range.
+No output of frequency error.
+Increase frequency range to sample the peak maximum.
+ [INFO] Merging of the low and high resolutions files...
+ [INFO] Sampling of period increased around 75.3 and 229.4 days for Planet P = 145.7 days
+ [INFO] Sampling of period increased around 3.4 and 3.4 days for Planet P = 3.5 days
+ [INFO] Sampling of period increased around 5.6 and 5.6 days for Planet P = 5.5 days
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 11 / 55  <---------
+ [INFO] Current time :  17:26:00
+ [INFO] P = 4.12, M = 35.33, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 31 / 55  <---------
+ [INFO] Current time :  17:43:06
+ [INFO] P = 60.21, M = 69.65, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 31 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 33 / 55  <---------
+ [INFO] Current time :  17:43:08
+ [INFO] P = 63.97, M = 71.83, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 33 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 35 / 55  <---------
+ [INFO] Current time :  17:43:15
+ [INFO] P = 71.50, M = 77.97, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 35 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 36 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 79.02, M = 84.11, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 36 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 37 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 82.78, M = 87.18, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 37 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 38 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 86.55, M = 90.25, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 38 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 39 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 90.31, M = 93.32, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 39 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 40 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 92.05, M = 94.74, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 40 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 41 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 94.07, M = 96.37, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 41 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 42 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 132.41, M = 127.36, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 42 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 43 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 172.04, M = 151.27, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 43 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 44 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 176.17, M = 153.76, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 44 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 45 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 183.51, M = 152.59, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 45 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 46 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 194.97, M = 150.75, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 46 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 47 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 206.44, M = 148.91, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 47 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 48 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 217.91, M = 147.07, Orbit Cross = 1, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 48 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 49 / 55  <---------
+ [INFO] Current time :  17:43:26
+ [INFO] P = 240.85, M = 143.40, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 49 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 51 / 55  <---------
+ [INFO] Current time :  17:43:33
+ [INFO] P = 263.79, M = 139.72, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 51 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 13 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 4.29, M = 36.35, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 30 / 55  <---------
+ [INFO] Current time :  17:43:04
+ [INFO] P = 56.44, M = 68.99, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 30 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 18 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 5.28, M = 39.96, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 18 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 26 / 55  <---------
+ [INFO] Current time :  17:26:24
+ [INFO] P = 14.87, M = 51.25, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 8 / 55  <---------
+ [INFO] Current time :  17:26:02
+ [INFO] P = 3.61, M = 32.27, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 8 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 22 / 55  <---------
+ [INFO] Current time :  17:26:03
+ [INFO] P = 6.67, M = 38.04, Orbit Cross = 0, Analytic Stab = 1, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 23 / 55  <---------
+ [INFO] Current time :  17:26:03
+ [INFO] P = 6.95, M = 37.65, Orbit Cross = 0, Analytic Stab = 1, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 24 / 55  <---------
+ [INFO] Current time :  17:26:03
+ [INFO] P = 7.22, M = 37.28, Orbit Cross = 0, Analytic Stab = 1, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 25 / 55  <---------
+ [INFO] Current time :  17:26:03
+ [INFO] P = 10.19, M = 41.93, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 32 / 55  <---------
+ [INFO] Current time :  17:43:06
+ [INFO] P = 61.59, M = 69.89, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 32 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 34 / 55  <---------
+ [INFO] Current time :  17:43:13
+ [INFO] P = 67.73, M = 74.90, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 34 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 50 / 55  <---------
+ [INFO] Current time :  17:43:29
+ [INFO] P = 252.32, M = 141.56, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 50 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 52 / 55  <---------
+ [INFO] Current time :  17:43:43
+ [INFO] P = 273.11, M = 138.23, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 52 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 54 / 55  <---------
+ [INFO] Current time :  17:44:02
+ [INFO] P = 286.73, M = 140.16, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 54 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 3 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 2.75, M = 29.06, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 2 / 55  <---------
+ [INFO] Current time :  17:25:51
+ [INFO] P = 2.58, M = 28.54, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 7 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 3.40, M = 31.06, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 53 / 55  <---------
+ [INFO] Current time :  17:43:43
+ [INFO] P = 275.26, M = 138.53, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 53 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 55 / 55  <---------
+ [INFO] Current time :  17:44:09
+ [INFO] P = 382.77, M = 153.76, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 55 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 1 / 55  <---------
+ [INFO] Current time :  17:26:09
+ [INFO] P = 2.39, M = 0.00, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 14 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 4.44, M = 37.24, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 28 / 55  <---------
+ [INFO] Current time :  17:42:56
+ [INFO] P = 29.50, M = 59.02, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 5 / 55  <---------
+ [INFO] Current time :  17:26:04
+ [INFO] P = 3.09, M = 30.11, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 5 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 9 / 55  <---------
+ [INFO] Current time :  17:25:59
+ [INFO] P = 3.78, M = 33.29, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 9 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 20 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 6.11, M = 38.81, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 20 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 17 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 5.00, M = 40.35, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 17 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 15 / 55  <---------
+ [INFO] Current time :  17:25:51
+ [INFO] P = 4.72, M = 38.89, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 15 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 10 / 55  <---------
+ [INFO] Current time :  17:26:00
+ [INFO] P = 3.95, M = 34.31, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 10 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 16 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 4.97, M = 40.38, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 16 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 6 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 3.26, M = 30.63, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 6 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 21 / 55  <---------
+ [INFO] Current time :  17:26:01
+ [INFO] P = 6.39, M = 38.42, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 21 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 12 / 55  <---------
+ [INFO] Current time :  17:26:00
+ [INFO] P = 4.17, M = 35.59, Orbit Cross = 0, Analytic Stab = 0, Stab = 1
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 29 / 55  <---------
+ [INFO] Current time :  17:42:59
+ [INFO] P = 43.87, M = 66.79, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 29 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 4 / 55  <---------
+ [INFO] Current time :  17:26:02
+ [INFO] P = 2.92, M = 29.59, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 4 (iteration=1 -> M=0.00)
+[31m ==============================================================================
+ [INFO] Intermediate time : 3h 18m 5s 
+ ==============================================================================
+[39m
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 19 / 55  <---------
+ [INFO] Current time :  17:26:02
+ [INFO] P = 5.83, M = 39.19, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 19 (iteration=1 -> M=0.00)
+ [INFO] Integration time = 10 [kyr] & Delta time step = 0.01 [days]
+
+ [INFO] Processing stability estimation at period bin 27 / 55  <---------
+ [INFO] Current time :  17:26:40
+ [INFO] P = 20.85, M = 55.91, Orbit Cross = 0, Analytic Stab = 0, Stab = 0
+ [INFO] Processing period number = 27 (iteration=1 -> M=0.00)

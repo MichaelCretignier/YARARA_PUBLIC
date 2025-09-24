@@ -1,0 +1,34 @@
+[33m [WARNING] Sp. type missing from the star info Simbad table.[39m
+ [INFO] The value is set to Sp. = 'G' type since FluxD Teff = 6199 
+
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN_3.0.1 with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/TOI4499_yarara_drs_timeseries.rdb']
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/TOI4499_yarara_v0_ccf_timeseries.rdb']
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/TOI4499_yarara_va_ccf_timeseries.rdb']
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/TOI4499_yarara_v1_ccf_timeseries.rdb']
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/TOI4499_yarara_v1_timeseries.rdb']
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/TOI4499_yarara_v2_timeseries.rdb']
+ [INFO] Files found:
+['/srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/KEPLERIAN/Vectors_fitted.p']

@@ -1,0 +1,132 @@
+ [INFO] Table founded
+ [INFO] Number of new spectra to preprocess : 58
+ Number of files to preprocess 58
+
+ [INFO] Table not founded
+ Number of files to match 58
+Loading the data, wait... 
+
+ [INFO] Number of files processed : 00/58 (0.0 %)
+
+ [INFO] Spectra borders are found between : 3874.2400 and 6909.0200
+
+ [INFO] Spectra dwave is : 0.0100 
+
+
+
+ [INFO] Spectra dwave is : 0.010000 
+
+Extraction of the new spectra, wait... 
+
+
+ [BEGIN] RASSINE is beginning the reduction
+
+ Computation of the local maxima : LOADING
+ Spectrum SNR at 5500 : 553
+ Number of cosmic peaks removed : 74
+ Number of cosmic peaks removed : 4
+ Number of cosmic peaks removed : 1
+ Number of cosmic peaks removed : 0
+ [AUTO] FWHM computed from the CCF is about : 11.22 [km/s]
+ [INFO] CCF saved under /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/MASTER/Master_spectrum_2025-03-05T10:26:00_CCF.png
+ Number of cosmic peaks removed : 2
+ Suggestion of a streching parameter to try : 10 +/- 3
+ [AUTO] par_stretching fixed : 10.39
+ Computation of the local maxima : DONE
+ Time of the step : 7.53
+
+ Computation of the penality map : LOADING
+ [AUTO] R fixed : 6.2
+ [WARNING] R larger than 5, R fixed at 5
+ [AUTO] Rmax found around 3912 AA and fixed : 192
+ [WARNING] Rmax larger than 150, Rmax fixed at 150
+ Computation of the penality map : DONE
+ Time of the step : 4.15
+
+ Rolling pin is rolling : LOADING
+ Rolling pin is rolling : DONE
+ Time of the step : 0.32
+
+ Edge cutting : LOADING
+ Edge cutting : DONE
+ Time of the step : 0.00
+
+ Outliers removing : LOADING
+ Outliers removing : DONE
+ Time of the step : 0.00
+ Number of points removed to build a more equidistant grid : 28
+
+ [END] RASSINE has finished to compute your continuum in 12.02 seconds 
+
+
+------TABLE------- 
+
+number_iteration : 0
+K_factors : []
+par_stretching : 10.4
+par_vicinity : 7
+par_smoothing_box : 6
+par_smoothing_kernel : savgol
+par_fwhm : 11.22
+CCF_mask : master
+RV_sys : -33.9067165
+par_R : 5
+par_Rmax : 150
+par_reg_nu : poly_1.0
+denoising_dist : 5
+count_cut_lim : 3
+float_precision : float32
+windows_penality : 10.0
+large_window_penality : 100.0
+number of points : 303479
+number of anchors : 717
+SNR_5500 : 552
+mjd : 0
+jdb : 0
+wave_min : 3874.24
+wave_max : 6909.02
+dwave : 0.010000000000218279
+hole_left : -99.9
+hole_right : -99.9
+RV_shift : 0
+berv : -3.865843658658274
+lamp_offset : 0
+acc_sec : 0
+light_file : True
+speedup : 1
+continuum_interpolated_saved : linear
+continuum_denoised_saved : undenoised
+nb_spectra_stacked : 58
+arcfiles : none
+
+----------------- 
+
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/MASTER/RASSINE_Master_spectrum_2025-03-05T10:26:00.p (SNR at 5500 : 552)
+ [INFO] Table not founded
+ Number of files to reduce 58
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-04-20T04:31:39.619.p (SNR at 5500 : 53)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-20T04:24:20.362.p (SNR at 5500 : 76)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-21T03:57:22.608.p (SNR at 5500 : 86)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-22T04:26:52.944.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-23T01:54:48.240.p (SNR at 5500 : 78)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-24T03:52:42.326.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-05T04:34:58.253.p (SNR at 5500 : 97)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-13T03:41:31.517.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-21T02:49:10.963.p (SNR at 5500 : 61)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-23T03:28:31.411.p (SNR at 5500 : 85)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-26T03:09:29.981.p (SNR at 5500 : 94)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-27T03:19:13.872.p (SNR at 5500 : 93)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-29T02:42:32.227.p (SNR at 5500 : 71)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-08T22:48:05.011.p (SNR at 5500 : 76)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-12T02:03:45.389.p (SNR at 5500 : 62)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-13T02:37:08.227.p (SNR at 5500 : 55)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-14T01:39:50.458.p (SNR at 5500 : 58)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-16T02:21:39.427.p (SNR at 5500 : 77)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-17T01:25:34.579.p (SNR at 5500 : 85)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-23T01:22:39.101.p (SNR at 5500 : 74)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-26T03:20:41.222.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-27T01:48:49.766.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-28T01:52:32.160.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-29T00:52:52.608.p (SNR at 5500 : 85)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-06T02:25:36.941.p (SNR at 5500 : 66)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-07T00:59:51.216.p (SNR at 5500 : 52)

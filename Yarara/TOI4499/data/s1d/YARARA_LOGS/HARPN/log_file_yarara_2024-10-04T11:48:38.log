@@ -1,0 +1,4321 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN without reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+ [INFO] YARARA v.3.1413
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PURGE CORRUPTED PICKLE ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Keplerian solution for candidates has not changed.
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION COSMICS ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_diff used ----
+
+ [INFO] Percentage of cosmics detected with k-sigma 5 : 0.03% 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 83 lines in the telluric mask
+
+ [INFO] 75 lines available in the telluric mask (5884 - 6587 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 75
+ [INFO] Wave min : 5884 AA | Wave max : 6587 AA
+ [INFO] Percentage of the spectrum used : 2.2 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 11h49m49s) 
+
+
+ [INFO] Gravity center wavelength = 6189 AA 
+
+
+
+ CCFs computed (Current time 11h49m51s)
+
+ [INFO] CCF velocity step : 160 m/s
+ [INFO] Beta value of GND = 1.80
+ [INFO] SNR CCF continuum median : 36
+ [INFO] Photon noise RV median : 114.91 m/s
+ 
+ [INFO] Photon noise RV from calibration : 86.93 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['1.36']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -54 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 36 lines in the telluric mask
+
+ [INFO] 36 lines available in the telluric mask (6277 - 6324 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 36
+ [INFO] Wave min : 6277 AA | Wave max : 6324 AA
+ [INFO] Percentage of the spectrum used : 1.0 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 11h50m6s) 
+
+
+ [INFO] Gravity center wavelength = 6294 AA 
+
+
+
+ CCFs computed (Current time 11h50m6s)
+
+ [INFO] CCF velocity step : 159 m/s
+ [INFO] Beta value of GND = 2.09
+ [INFO] SNR CCF continuum median : 18
+ [INFO] Photon noise RV median : 148.02 m/s
+ 
+ [INFO] Photon noise RV from calibration : 111.40 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 267
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['2.12']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -159 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] FWHM of tellurics : 3.0 km/s
+
+ [INFO] Approximated telluric model used
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 2.052 %
+
+ [INFO] Percent always contaminated metric2 : 0.019 %
+  [None, 50]
+  (296501,) (43, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 83 lines in the telluric mask
+
+ [INFO] 75 lines available in the telluric mask (5884 - 6587 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 75
+ [INFO] Wave min : 5884 AA | Wave max : 6587 AA
+ [INFO] Percentage of the spectrum used : 2.2 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 11h51m22s) 
+
+
+ [INFO] Gravity center wavelength = 6189 AA 
+
+
+
+ CCFs computed (Current time 11h51m23s)
+
+ [INFO] CCF velocity step : 160 m/s
+ [INFO] Beta value of GND = 5.00
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 88
+ [INFO] Photon noise RV median : 124.40 m/s
+ 
+ [INFO] Photon noise RV from calibration : 93.95 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['1.36']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -41 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 36 lines in the telluric mask
+
+ [INFO] 36 lines available in the telluric mask (6277 - 6324 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 36
+ [INFO] Wave min : 6277 AA | Wave max : 6324 AA
+ [INFO] Percentage of the spectrum used : 1.0 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 11h51m38s) 
+
+
+ [INFO] Gravity center wavelength = 6294 AA 
+
+
+
+ CCFs computed (Current time 11h51m38s)
+
+ [INFO] CCF velocity step : 159 m/s
+ [INFO] Beta value of GND = 1.80
+ [INFO] SNR CCF continuum median : 41
+ [INFO] Photon noise RV median : 159.91 m/s
+ 
+ [INFO] Photon noise RV from calibration : 120.17 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 267
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['2.04']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -155 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.7 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 11h52m2s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 11h52m4s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 1.80
+ [INFO] SNR CCF continuum median : 107
+ [INFO] Photon noise RV median : 147.10 m/s
+ 
+ [INFO] Photon noise RV from calibration : 110.73 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.87']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -1 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 3.42 km/s
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] Approximated telluric model used
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 2.052 %
+
+ [INFO] Percent always contaminated metric2 : 0.145 %
+  [None, 50]
+  (296501,) (43, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : TEFF DETERMINATION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ Teff based on Gray 1981 calibration : 6083 +/- 246 
+ 
+
+ [INFO] Summary table updated
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 16.731 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 5.287 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 10.203 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 3.657 %
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 1.968 %
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 14.529 %
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 3.138 %
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 6.623 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 2.066 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 7.097 %
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 2.181 %
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 16.146 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 7.224 %
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 23.336 %
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.273 0.498 0.672 0.265 0.167 0.053 0.102 0.037 0.02  0.145 0.031 0.066]
+ [INFO] Effective temperature = 6160 +/- 75 K
+ [INFO] Metallicity [Fe/H] = -0.14 +/- 0.08 dex
+ [INFO] Log(g) = 4.42 +/- 0.07 dex
+ [INFO] Ms = 1.08 +/- 0.02 Msol
+ [INFO] Rs = 1.05 +/- 0.08 Rsol
+ [INFO] Atmospheric model set to : ATLAS_T6200_g4.4
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : STELLAR ATMOSPHERIC PARAMETERS DETERMINATION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_diff used ----
+
+Broadening kernel : 0.0 [km/s]
+-------------------
+Teff Gray : 6083 [K]
+Teff HaNaD : 5319 [K]
+Teff YARARA : 6160 [K]
+-------------------
+Analysis of ATLAS models
+-------------------
+ - 1.155e+02 + 7.961e+01 Y - 8.116e+00 Y^2
+Best score ATLAS : 0.39
+Teff ATLAS : 6100 [K]
+log(g) ATLAS : 4.1
+Analysis of MARCS models
+-------------------
+ + 2.046e+01 - 4.055e+00 Y + 3.043e+00 Y^2
+Best score MARCS : 0.49
+Teff MARCS : 6000 [K]
+log(g) MARCS : 4.0
+ + 1.250e+02 + 4.398e+00 Y + 3.059e-01 Y^2
+ + 5.927e+01 + 5.554e-01 Y + 5.758e-02 Y^2
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECT ABSORPTION CONTINUUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+Model selected : ATLAS (T6200_g4.4)
+
+ [INFO] Resolution found R=60000 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : NEW MHK EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+ [INFO] Analysis of CaII(CaIIK)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.02%
+ [INFO] Med filling uncertainties (precision) = 3.04%
+ [INFO] Med filling uncertainties (accuracy) = 3.04%
+
+ [INFO] Analysis of CaII(CaIIH)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.07%
+ [INFO] Med filling uncertainties (precision) = 3.47%
+ [INFO] Med filling uncertainties (accuracy) = 3.47%
+
+ [INFO] Analysis of Balmer(Ha)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.68%
+ [INFO] Med filling uncertainties (precision) = 0.15%
+ [INFO] Med filling uncertainties (accuracy) = 0.12%
+
+ [INFO] Analysis of Balmer(Hb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.25%
+ [INFO] Med filling uncertainties (precision) = 0.12%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of NaD(NaD1)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.13%
+ [INFO] Med filling uncertainties (precision) = 0.10%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] Analysis of NaD(NaD2)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.29%
+ [INFO] Med filling uncertainties (precision) = 0.12%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of MgI(MgIa)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.56%
+ [INFO] Med filling uncertainties (precision) = 0.15%
+ [INFO] Med filling uncertainties (accuracy) = 0.12%
+
+ [INFO] Analysis of MgI(MgIb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.76%
+ [INFO] Med filling uncertainties (precision) = 0.17%
+ [INFO] Med filling uncertainties (accuracy) = 0.14%
+
+ [INFO] Analysis of MgI(MgIc)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.05%
+ [INFO] Med filling uncertainties (precision) = 0.10%
+ [INFO] Med filling uncertainties (accuracy) = 0.08%
+
+ [INFO] M-index = 81.08 +/- 2.26%
+
+ [INFO] M-index = 81.08 +/- 2.26 [71.90 -> 86.27] 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [2, 2.039305389, 4.431474363, 3.1] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION BLAZE ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_cosmics used ----
+
+[33m [WARNING] Correction map matching_telluric does not exist ![39m
+[33m [WARNING] Correction map matching_oxygen does not exist ![39m
+ [INFO] Reference spectrum : master
+ Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.7 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h0m10s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 12h0m12s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 1.80
+ [INFO] SNR CCF continuum median : 71
+ [INFO] Photon noise RV median : 151.47 m/s
+ 
+ [INFO] Photon noise RV from calibration : 113.95 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.73']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : 2 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] Approximated telluric model used
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 2.052 %
+
+ [INFO] Percent always contaminated metric2 : 0.146 %
+  [None, 50]
+  (296501,) (43, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] 83 lines in the telluric mask
+
+ [INFO] 75 lines available in the telluric mask (5884 - 6587 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 75
+ [INFO] Wave min : 5884 AA | Wave max : 6587 AA
+ [INFO] Percentage of the spectrum used : 2.2 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h1m20s) 
+
+
+ [INFO] Gravity center wavelength = 6189 AA 
+
+
+
+ CCFs computed (Current time 12h1m21s)
+
+ [INFO] CCF velocity step : 160 m/s
+ [INFO] Beta value of GND = 3.87
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 122
+ [INFO] Photon noise RV median : 128.01 m/s
+ 
+ [INFO] Photon noise RV from calibration : 96.63 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+[33m 
+[WARNING] Discrepancy detected between CCFs (13.7448/7.5964), value reset to non-transformed one[39m
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['1.08']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -42 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC WATER ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] 20 percent of the spectrum will be corrected
+[33m
+ [WARNING] Too much telluric detected ! Switch from data-driven to static model.[39m
+
+Computation of the new continua, wait ... 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [3, 0.578878303, 2.237025889, 3.0] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 36 lines in the telluric mask
+
+ [INFO] 36 lines available in the telluric mask (6277 - 6324 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 36
+ [INFO] Wave min : 6277 AA | Wave max : 6324 AA
+ [INFO] Percentage of the spectrum used : 1.0 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h1m51s) 
+
+
+ [INFO] Gravity center wavelength = 6294 AA 
+
+
+
+ CCFs computed (Current time 12h1m52s)
+
+ [INFO] CCF velocity step : 159 m/s
+ [INFO] Beta value of GND = 1.80
+ [INFO] SNR CCF continuum median : 39
+ [INFO] Photon noise RV median : 156.56 m/s
+ 
+ [INFO] Photon noise RV from calibration : 117.70 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 267
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['2.04']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -151 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC OXYGEN ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_telluric used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] 35 percent of the spectrum will be corrected
+[33m
+ [WARNING] Too much telluric detected ! Switch from data-driven to static model.[39m
+
+Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC OXYGEN ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+
+Computation of the new continua, wait ... 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] The keyword AIRMASS found under: ['AIRMASS']
+ [INFO] The keyword ACQ FWHMX found under: ['TNG AG ACQ FWHMX']
+ [INFO] The keyword ACQ FWHMY found under: ['TNG AG ACQ FWHMY']
+ [INFO] DACE table updated : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/DACE_TABLE/Dace_extracted_table.csv
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [4, 0.352840811, 2.258462549, 3.0] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCTION CONTAM MASK ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] FROG file used : /srv/scratch/cretigni/Python/Material/Contam_HARPN.p
+
+ [INFO] Producing the contam mask...
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+[33m [WARNING] Correction map matching_psf does not exist ![39m
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.7 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h2m49s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h3m9s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2061
+ [INFO] Photon noise RV median : 2.55 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.08 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.15']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION CONTAM WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+ [INFO] Reference spectrum : median
+
+ [INFO] Computation of PCA vectors for contam correction...
+ [INFO] WPCA on 17655 x 43 data
+ [INFO] 20 versus 20
+[33m [WARNING] Control check failed. Correction may be poorly performed for: contam[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [5, 0.7787737, 3.530443688, 3.1] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 2.052 %
+
+ [INFO] Percent always contaminated metric2 : 0.146 %
+  [None, 50]
+  (296501,) (43, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC PCA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+ [INFO] Reference spectrum : master
+ [INFO] WPCA on 458 x 43 data
+ [INFO] Nb PCA comp kept : 1
+ [INFO] 1439 versus 1165
+[33m [WARNING] Control check failed. Correction may be poorly performed for: telluric[39m
+ Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_pca used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.7 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h6m52s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 12h6m53s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 5.00
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 567
+ [INFO] Photon noise RV median : 212.18 m/s
+ 
+ [INFO] Photon noise RV from calibration : 158.55 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+[33m 
+[WARNING] Discrepancy detected between CCFs (9.2249/6.8815), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (2.6556/-4.4068), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-9.5437/6.7921), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (4.0473/-7.6708), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (20.5053/3.0005), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-10.4962/-2.9902), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-9.1696/-8.0936), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-19.2815/103.3093), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-9.0122/-10.3413), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-16.5856/9.6439), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (13.6189/52.7463), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-15.9507/7.1305), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (17.7630/58.2508), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (8.9666/-6.1713), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (11.5711/-3.3387), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (8.9636/-0.1050), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (4.2622/-1.9799), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (5.3179/7.3559), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-8.3817/-6.5526), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (22.9808/0.0351), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (20.9730/-10.5262), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (31.5217/-19.5522), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (9.6241/-10.0443), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (3.1333/-0.9171), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-9.8949/-128.0917), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (14.3924/-11.5232), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (1.2950/-225.9453), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-9.5654/9.4945), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-2.8306/-0.1973), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-3.4353/-7.4568), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (1.4711/-0.7623), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (17.8991/5.4893), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (17.0613/-2.0429), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (21.4611/-151.1450), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-8.5948/-113.8635), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (10.1005/4.3915), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (14.1099/3.2844), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-10.4299/9.9264), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (13.5588/-6.5829), value reset to non-transformed one[39m
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.38']  % (unreliable values = 28)
+
+
+ [INFO] Difference with the BERV : -3535 m/s
+[33m 
+[WARNING] There are 35 datapoints incompatible with the BERV values[39m
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 6.24 km/s
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.7 [%] (296501)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h7m11s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 12h7m13s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 1.80
+ [INFO] SNR CCF continuum median : 51
+ [INFO] Photon noise RV median : 125.25 m/s
+ 
+ [INFO] Photon noise RV from calibration : 94.59 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.88']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -3 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 3.42 km/s
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [6, 0.143449022, 2.441507309, 2.9] [39m
+
+ Compute activity proxy
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 16.629 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 5.193 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 10.127 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 3.660 %
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 2.002 %
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 14.506 %
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 3.081 %
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 6.569 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 2.131 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 7.121 %
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 2.242 %
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 16.207 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 7.254 %
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 23.344 %
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ Saving activity proxies...
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m [WARNING] Skeleton criterion not satisfied ! Metal-rich or poor stars, giants ?[39m
+ [INFO] Effective temperature = 5413 +/- nan K
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6160.0
+Log_g         4.423
+Feh          -0.143
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            72.0
+Nb_night       43.0
+Name: 0, dtype: object
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.7 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h8m24s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h8m45s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2048
+ [INFO] Photon noise RV median : 2.57 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.10 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.15']  % (unreliable values = 0)
+
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Line CaIIH less affected
+ [INFO] Significance of the activity signal Z = 1.57
+
+ [INFO] pca_scikit launched with 3 iterations 
+
+ [INFO] PCA on 90 x 43 data
+ [INFO] PCA on 90 x 43 data
+ [INFO] PCA on 90 x 43 data
+ [INFO] sample size after vs before (18/3870)=0% 
+
+ Zscore :  [1.303 1.229 1.427 1.296 1.095 1.991 1.728]
+
+ CORRELATION TABLE PROFILE
+ ------------------
+       Comp1  Comp2  Comp3  Comp4  Comp5  Comp6  Comp7  CaII    WB
+Comp1    NaN  -0.04  -0.09  -0.01   0.01   0.04  -0.02  0.03 -0.05
+Comp2  -0.04    NaN  -0.12  -0.04  -0.05  -0.06  -0.00  0.09 -0.15
+Comp3  -0.09  -0.12    NaN   0.08   0.04   0.01   0.03  0.05  0.06
+Comp4  -0.01  -0.04   0.08    NaN  -0.06   0.00  -0.05 -0.13  0.21
+Comp5   0.01  -0.05   0.04  -0.06    NaN  -0.04  -0.03  0.09 -0.10
+Comp6   0.04  -0.06   0.01   0.00  -0.04    NaN  -0.03  0.08  0.10
+Comp7  -0.02  -0.00   0.03  -0.05  -0.03  -0.03    NaN  0.06  0.17
+CaII    0.03   0.09   0.05  -0.13   0.09   0.08   0.06   NaN -0.52
+WB     -0.05  -0.15   0.06   0.21  -0.10   0.10   0.17 -0.52   NaN
+
+ [INFO] WB activity not detected (Rmax=0.17)
+
+ [INFO] S-index activity not detected (Rmax=0.13)
+
+ CORRELATION TABLE VECTOR
+ ------------------
+       Comp1  Comp2  Comp3  Comp4  Comp5  Comp6  Comp7    FM  CaII    Ha
+Comp1    NaN   0.01   0.00   0.00   0.01  -0.00   0.00  0.47 -0.01  0.10
+Comp2   0.01    NaN  -0.01  -0.01  -0.01   0.01  -0.01  0.25  0.11  0.21
+Comp3   0.00  -0.01    NaN  -0.00  -0.01   0.00  -0.00  0.36 -0.11  0.13
+Comp4   0.00  -0.01  -0.00    NaN  -0.01   0.00  -0.00  0.17 -0.06  0.08
+Comp5   0.01  -0.01  -0.01  -0.01    NaN   0.01  -0.01  0.23  0.12  0.11
+Comp6  -0.00   0.01   0.00   0.00   0.01    NaN   0.00  0.19 -0.01  0.08
+Comp7   0.00  -0.01  -0.00  -0.00  -0.01   0.00    NaN  0.21  0.20  0.26
+FM      0.47   0.25   0.36   0.17   0.23   0.19   0.21   NaN  0.39  0.42
+CaII   -0.01   0.11  -0.11  -0.06   0.12  -0.01   0.20  0.39   NaN  0.49
+Ha      0.10   0.21   0.13   0.08   0.11   0.08   0.26  0.42  0.49   NaN
+
+ [INFO] Switching for time-domain correlation
+
+ [INFO] No PCA component detected. Switch for the empirical profile fit.
+
+ [INFO] Difference between both S-index : 0 %
+
+ [INFO] Optimal S-index successfully extracted !
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 303
+ [INFO] Wave min : 6002 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 11.3 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h9m12s) 
+
+
+ [INFO] Gravity center wavelength = 6269 AA 
+
+
+
+ CCFs computed (Current time 12h9m18s)
+
+ [INFO] CCF velocity step : 156 m/s
+ [INFO] Beta value of GND = 2.12
+ [INFO] SNR CCF continuum median : 700
+ [INFO] Photon noise RV median : 9.04 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.20 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 381
+
+ [INFO] Summary table updated
+ [INFO] PCA on 756 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m
+ [WARNING] Optimal PSF not extracted ! 
+[39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 942
+ [INFO] Wave min : 4888 AA | Wave max : 5867 AA
+ [INFO] Percentage of the spectrum used : 24.2 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h9m32s) 
+
+
+ [INFO] Gravity center wavelength = 5241 AA 
+
+
+
+ CCFs computed (Current time 12h9m45s)
+
+ [INFO] CCF velocity step : 186 m/s
+ [INFO] Beta value of GND = 1.83
+ [INFO] SNR CCF continuum median : 1379
+ [INFO] Photon noise RV median : 3.80 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.08 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 321
+
+ [INFO] Summary table updated
+ [INFO] PCA on 636 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m
+ [WARNING] Optimal PSF not extracted ! 
+[39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 2004
+ [INFO] Wave min : 3901 AA | Wave max : 4887 AA
+ [INFO] Percentage of the spectrum used : 31.0 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h9m58s) 
+
+
+ [INFO] Gravity center wavelength = 4263 AA 
+
+
+
+ CCFs computed (Current time 12h10m12s)
+
+ [INFO] CCF velocity step : 228 m/s
+ [INFO] Beta value of GND = 2.02
+ [INFO] SNR CCF continuum median : 1184
+ [INFO] Photon noise RV median : 4.29 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.46 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+ [INFO] PCA on 516 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m
+ [WARNING] Optimal PSF not extracted ! 
+[39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.7 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h10m28s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h11m22s)
+
+ [INFO] CCF velocity step : 192 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2080
+ [INFO] Photon noise RV median : 2.52 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+ [INFO] PCA on 624 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Optimal PSF successfully extracted ! 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION ACTIVITY (CCF MOMENTS) ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Significance of the signal Z = 1.23
+
+---- DICO matching_pca used ----
+
+ [INFO] proxies fitted types :  ['psf']
+ [INFO] Reference spectrum : median
+
+Computation of the new continua, wait ... 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [7, 0.84673211, 3.53319179, 2.9] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CREATE PIXELS BORDERS MASK ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASK GHOST/STITCHING/THAR WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Producing the stitching mask s1d (0)...
+
+ [INFO] Producing the ghost mask A s1d (0)...
+
+ [INFO] Producing the ghost mask B s1d (0)...
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION GHOST_A WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+
+ [INFO] Reference spectrum : median
+
+ [INFO] Computation of PCA vectors for ghost correction...
+ [INFO] WPCA on 5208 x 43 data
+ [INFO] 44 versus 42
+[33m [WARNING] Control check failed. Correction may be poorly performed for: ghost_a[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [8, 0.649039773, 2.397147266, 3.1] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION GHOST_B WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+
+ [INFO] Reference spectrum : median
+
+ [INFO] Computation of PCA vectors for ghost correction...
+ [INFO] WPCA on 1775 x 43 data
+ [INFO] 46 versus 45
+[33m [WARNING] Control check failed. Correction may be poorly performed for: ghost_b[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [9, 0.595020205, 1.475024223, 3.3] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 2.052 %
+
+ [INFO] Percent always contaminated metric2 : 0.146 %
+  [None, 50]
+  (296501,) (43, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION FRINGING ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+ [INFO] Reference spectrum : master
+ [INFO] Pattern analysis for range mm :  [2.5, 3.5]
+ Index spectrum containing a pattern : 6
+ Index spectrum not containing a pattern : -1
+
+[INFO] The interference pattern is produced by material with a width of 3.347 mm
+ [INFO] Correcting night 0. The interference pattern is produced by material with a width of 3.273 mm
+ [INFO] Correcting night 1. The interference pattern is produced by material with a width of 3.285 mm
+ [INFO] Correcting night 2. The interference pattern is produced by material with a width of 3.318 mm
+ [INFO] Correcting night 3. The interference pattern is produced by material with a width of 3.248 mm
+ [INFO] Correcting night 4. The interference pattern is produced by material with a width of 3.316 mm
+ [INFO] Correcting night 5. The interference pattern is produced by material with a width of 3.308 mm
+ [INFO] Correcting night 6. The interference pattern is produced by material with a width of 3.347 mm
+ [INFO] Correcting night 7. The interference pattern is produced by material with a width of 3.377 mm
+ [INFO] Correcting night 8. The interference pattern is produced by material with a width of 3.375 mm
+ [INFO] Correcting night 9. The interference pattern is produced by material with a width of 3.266 mm
+ [INFO] Correcting night 10. The interference pattern is produced by material with a width of 3.322 mm
+ [INFO] Correcting night 11. The interference pattern is produced by material with a width of 3.374 mm
+ [INFO] Correcting night 12. The interference pattern is produced by material with a width of 3.307 mm
+ [INFO] Correcting night 13. The interference pattern is produced by material with a width of 3.280 mm
+ [INFO] Correcting night 14. The interference pattern is produced by material with a width of 3.352 mm
+ [INFO] Correcting night 15. The interference pattern is produced by material with a width of 3.302 mm
+ [INFO] Correcting night 16. The interference pattern is produced by material with a width of 3.269 mm
+ [INFO] Correcting night 17. The interference pattern is produced by material with a width of 3.337 mm
+ [INFO] Correcting night 18. The interference pattern is produced by material with a width of 3.401 mm
+ [INFO] Correcting night 19. The interference pattern is produced by material with a width of 3.438 mm
+ [INFO] Correcting night 20. The interference pattern is produced by material with a width of 3.304 mm
+ [INFO] Correcting night 21. The interference pattern is produced by material with a width of 3.363 mm
+ [INFO] Correcting night 22. The interference pattern is produced by material with a width of 3.183 mm
+ [INFO] Correcting night 23. The interference pattern is produced by material with a width of 3.337 mm
+ [INFO] Correcting night 24. The interference pattern is produced by material with a width of 3.290 mm
+ [INFO] Correcting night 25. The interference pattern is produced by material with a width of 3.365 mm
+ [INFO] Correcting night 26. The interference pattern is produced by material with a width of 3.470 mm
+ [INFO] Correcting night 27. The interference pattern is produced by material with a width of 3.217 mm
+ [INFO] Correcting night 28. The interference pattern is produced by material with a width of 3.473 mm
+ [INFO] Correcting night 29. The interference pattern is produced by material with a width of 3.413 mm
+ [INFO] Correcting night 30. The interference pattern is produced by material with a width of 3.362 mm
+ [INFO] Correcting night 31. The interference pattern is produced by material with a width of 3.340 mm
+ [INFO] Correcting night 32. The interference pattern is produced by material with a width of 3.457 mm
+ [INFO] Correcting night 33. The interference pattern is produced by material with a width of 3.075 mm
+ [INFO] Correcting night 34. The interference pattern is produced by material with a width of 3.293 mm
+ [INFO] Correcting night 35. The interference pattern is produced by material with a width of 3.332 mm
+ [INFO] Correcting night 36. The interference pattern is produced by material with a width of 3.379 mm
+ [INFO] Correcting night 37. The interference pattern is produced by material with a width of 3.339 mm
+ [INFO] Correcting night 38. The interference pattern is produced by material with a width of 3.324 mm
+ [INFO] Correcting night 39. The interference pattern is produced by material with a width of 3.453 mm
+ [INFO] Correcting night 40. The interference pattern is produced by material with a width of 3.345 mm
+ [INFO] Correcting night 41. The interference pattern is produced by material with a width of 3.287 mm
+ [INFO] Correcting night 42. The interference pattern is produced by material with a width of 3.447 mm
+
+Computation of the new continua, wait ... 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [10, 0.258618454, 1.397074912, 2.9] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION SMOOTH ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_fourier used ----
+
+ [INFO] Reference spectrum : median
+ Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : RETROPROPAGATION CORRECTION MAP ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CORRECTION_MAP/map_matching_cosmics.npy copied as /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CORRECTION_MAP/map_matching_cosmics_backup.npy
+
+Computation of the new continua, wait ... 
+
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.7 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h21m6s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h21m27s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2087
+ [INFO] Photon noise RV median : 2.52 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [WARNING] Master flat SNR detected around 129 (impossible)
+
+ [INFO] Master flat SNR detected around 400
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] 0 spectra detected with a difference theo. vs meas. SNR lower than -25%
+
+ [INFO] Those spectra will be deleted
+count    43.000000
+mean     63.353653
+std      12.001495
+min      42.218077
+25%      52.993668
+50%      63.581746
+75%      72.651895
+max      86.089629
+Name: snr_computed, dtype: float64
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION FLAT FIELDS ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Z flat field = 0.58
+ [INFO] Spectra per night = 1.00
+ [INFO] FlatField limited criterion Off
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [12, 0.157006135, 3.449788125, 2.9] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION MAD ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_smooth used ----
+
+ Computation of the new continua, wait ... 
+
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.7 [%] (296501)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h21m52s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h22m13s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2088
+ [INFO] Photon noise RV median : 2.52 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [13, 0.224556778, 2.760646467, 3.0] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : TEFF DETERMINATION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ Teff based on Gray 1981 calibration : 6116 +/- 257 
+ 
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_mad used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 0.000 %
+
+ [INFO] Percent always contaminated metric2 : 0.000 %
+  [None, 50]
+  (296501,) (43, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : SPECTRA CROPING ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+map_matching_mad.npy modified
+map_matching_cosmics.npy modified
+map_matching_blaze.npy modified
+map_matching_oxygen.npy modified
+map_matching_cosmics_backup.npy modified
+map_matching_fourier.npy modified
+map_matching_smooth.npy modified
+map_matching_telluric.npy modified
+map_matching_pca.npy modified
+map_matching_psf.npy modified
+Continuum_matching_psf.npy modified
+Continuum_matching_smooth.npy modified
+Continuum_matching_anchors.npy modified
+Continuum_matching_mad.npy modified
+Continuum_matching_fourier.npy modified
+Continuum_matching_cosmics.npy modified
+Continuum_matching_oxygen.npy modified
+Continuum_matching_blaze.npy modified
+Continuum_matching_diff.npy modified
+Continuum_matching_pca.npy modified
+Continuum_matching_telluric.npy modified
+Flux_flux_err_empi.npy modified
+Flux_flux.npy modified
+Flux_flux_err.npy modified
+Flux_flux_used.npy modified
+Flux_flux_backup.npy modified
+Flux_continuum_err.npy modified
+wave in Analyse_telluric modified
+approx_full in Analyse_telluric modified
+approx_water in Analyse_telluric modified
+approx_oxygen in Analyse_telluric modified
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 16.906 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 5.446 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 10.217 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 3.736 %
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 1.976 %
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 14.646 %
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 3.156 %
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 6.684 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 2.187 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 7.178 %
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 2.328 %
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 16.164 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 7.273 %
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 23.302 %
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.264 0.502 0.664 0.256 0.169 0.054 0.102 0.037 0.02  0.146 0.032 0.067]
+ [INFO] Effective temperature = 6219 +/- 75 K
+ [INFO] Metallicity [Fe/H] = -0.06 +/- 0.08 dex
+ [INFO] Log(g) = 4.45 +/- 0.07 dex
+ [INFO] Ms = 1.10 +/- 0.02 Msol
+ [INFO] Rs = 1.04 +/- 0.08 Rsol
+ [INFO] Atmospheric model set to : ATLAS_T6200_g4.4
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : STELLAR ATMOSPHERIC PARAMETERS DETERMINATION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_diff used ----
+
+Broadening kernel : 0.0 [km/s]
+-------------------
+Teff Gray : 6115 [K]
+Teff HaNaD : 5413 [K]
+Teff YARARA : 6219 [K]
+-------------------
+Analysis of ATLAS models
+-------------------
+ - 1.174e+02 + 8.099e+01 Y - 8.310e+00 Y^2
+Best score ATLAS : 0.37
+Teff ATLAS : 6100 [K]
+log(g) ATLAS : 4.1
+Analysis of MARCS models
+-------------------
+ + 1.941e+01 - 2.962e+00 Y + 2.859e+00 Y^2
+Best score MARCS : 0.50
+Teff MARCS : 6000 [K]
+log(g) MARCS : 4.0
+ + 1.234e+02 + 4.142e+00 Y + 2.731e-01 Y^2
+ + 5.689e+01 + 6.899e-01 Y + 6.453e-02 Y^2
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECT ABSORPTION CONTINUUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+Model selected : ATLAS (T6200_g4.4)
+
+ [INFO] Resolution found R=60000 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : NEW MHK EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+ [INFO] Analysis of CaII(CaIIK)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.09%
+ [INFO] Med filling uncertainties (precision) = 3.43%
+ [INFO] Med filling uncertainties (accuracy) = 3.43%
+
+ [INFO] Analysis of CaII(CaIIH)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.09%
+ [INFO] Med filling uncertainties (precision) = 3.95%
+ [INFO] Med filling uncertainties (accuracy) = 3.95%
+
+ [INFO] Analysis of Balmer(Ha)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.35%
+ [INFO] Med filling uncertainties (precision) = 0.13%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of Balmer(Hb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.23%
+ [INFO] Med filling uncertainties (precision) = 0.13%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of NaD(NaD1)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 0.83%
+ [INFO] Med filling uncertainties (precision) = 0.08%
+ [INFO] Med filling uncertainties (accuracy) = 0.06%
+
+ [INFO] Analysis of NaD(NaD2)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 4.27%
+ [INFO] Med filling uncertainties (precision) = 0.41%
+ [INFO] Med filling uncertainties (accuracy) = 0.34%
+
+ [INFO] Analysis of MgI(MgIa)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.58%
+ [INFO] Med filling uncertainties (precision) = 0.16%
+ [INFO] Med filling uncertainties (accuracy) = 0.13%
+
+ [INFO] Analysis of MgI(MgIb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.77%
+ [INFO] Med filling uncertainties (precision) = 0.18%
+ [INFO] Med filling uncertainties (accuracy) = 0.14%
+
+ [INFO] Analysis of MgI(MgIc)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.05%
+ [INFO] Med filling uncertainties (precision) = 0.11%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] M-index = 84.43 +/- 2.58%
+
+ [INFO] M-index = 84.43 +/- 2.58 [73.07 -> 89.74] 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION BLAZE ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] Reference spectrum : master
+ Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.8 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h27m28s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 12h27m29s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 4.01
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 124
+ [INFO] Photon noise RV median : 140.55 m/s
+ 
+ [INFO] Photon noise RV from calibration : 105.90 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.90']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : 1 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] 83 lines in the telluric mask
+
+ [INFO] 75 lines available in the telluric mask (5884 - 6587 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 75
+ [INFO] Wave min : 5884 AA | Wave max : 6587 AA
+ [INFO] Percentage of the spectrum used : 2.2 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h27m45s) 
+
+
+ [INFO] Gravity center wavelength = 6189 AA 
+
+
+
+ CCFs computed (Current time 12h27m46s)
+
+ [INFO] CCF velocity step : 160 m/s
+ [INFO] Beta value of GND = 4.66
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 181
+ [INFO] Photon noise RV median : 111.31 m/s
+ 
+ [INFO] Photon noise RV from calibration : 84.26 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+[33m 
+[WARNING] Discrepancy detected between CCFs (13.9017/7.5636), value reset to non-transformed one[39m
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['1.41']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -33 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC WATER ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_blaze used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] 20 percent of the spectrum will be corrected
+[33m
+ [WARNING] Too much telluric detected ! Switch from data-driven to static model.[39m
+
+Computation of the new continua, wait ... 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [3, 0.517188872, 2.140566401, 2.3] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 36 lines in the telluric mask
+
+ [INFO] 36 lines available in the telluric mask (6277 - 6324 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 36
+ [INFO] Wave min : 6277 AA | Wave max : 6324 AA
+ [INFO] Percentage of the spectrum used : 1.0 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h28m16s) 
+
+
+ [INFO] Gravity center wavelength = 6294 AA 
+
+
+
+ CCFs computed (Current time 12h28m17s)
+
+ [INFO] CCF velocity step : 159 m/s
+ [INFO] Beta value of GND = 5.00
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 59
+ [INFO] Photon noise RV median : 144.57 m/s
+ 
+ [INFO] Photon noise RV from calibration : 108.86 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 267
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['2.09']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : -153 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC OXYGEN ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_telluric used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] 33 percent of the spectrum will be corrected
+[33m
+ [WARNING] Too much telluric detected ! Switch from data-driven to static model.[39m
+
+Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC OXYGEN ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+
+Computation of the new continua, wait ... 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] The keyword AIRMASS found under: ['AIRMASS']
+ [INFO] The keyword ACQ FWHMX found under: ['TNG AG ACQ FWHMX']
+ [INFO] The keyword ACQ FWHMY found under: ['TNG AG ACQ FWHMY']
+ [INFO] DACE table updated : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/DACE_TABLE/Dace_extracted_table.csv
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [4, 0.351270073, 2.236479146, 2.2] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCTION CONTAM MASK ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] FROG file used : /srv/scratch/cretigni/Python/Material/Contam_HARPN.p
+
+ [INFO] Producing the contam mask...
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h29m13s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h29m34s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2093
+ [INFO] Photon noise RV median : 2.51 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.05 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.15']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION CONTAM WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+ [INFO] Reference spectrum : median
+
+ [INFO] Computation of PCA vectors for contam correction...
+ [INFO] WPCA on 17609 x 43 data
+ [INFO] 20 versus 20
+[33m [WARNING] Control check failed. Correction may be poorly performed for: contam[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [5, 0.791518828, 3.163706466, 2.4] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION TELLURIC PCA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_oxygen used ----
+
+ [INFO] Reference spectrum : master
+ [INFO] WPCA on 478 x 43 data
+ [INFO] Nb PCA comp kept : 3
+ [INFO] 6005 versus 5786
+[33m [WARNING] Control check failed. Correction may be poorly performed for: telluric[39m
+ Computation of the new continua, wait ... 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_pca used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.8 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h31m48s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 12h31m50s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 5.00
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 575
+ [INFO] Photon noise RV median : 245.20 m/s
+ 
+ [INFO] Photon noise RV from calibration : 182.70 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+[33m 
+[WARNING] Discrepancy detected between CCFs (10.6629/6.8701), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (14.5704/10.0849), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (4.0300/-7.7537), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (8.8862/5.9023), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (25.3246/-7.7314), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-19.8321/-7.7963), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-8.9028/9.6973), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (12.8933/-8.8040), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-7.2718/41.2298), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-10.8461/3.9576), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-1.9038/8.0550), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (15.3337/-3.4635), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (10.4704/-4.7940), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-5.7021/112.5435), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-8.3414/-0.1364), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-14.4240/-4.3090), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (14.4515/-2.9121), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (16.3741/13.2445), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-21.1028/3.3931), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (4.6002/-19.2610), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-15.6821/0.5624), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (6.5882/7.7020), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (5.8242/-5.5068), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (22.9202/-1.8543), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-21.3273/-0.8428), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (2.5302/-0.1812), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-149.6210/-12.2398), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (5.4879/-8.4279), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (10.0000/6.3559), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (6.8128/-8.2392), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (5.6063/-8.2430), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-8.4578/-26.5533), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (13.0348/8.0816), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-10.4051/10.8150), value reset to non-transformed one[39m
+[33m 
+[WARNING] Discrepancy detected between CCFs (-10.8314/-4.3190), value reset to non-transformed one[39m
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.30']  % (unreliable values = 18)
+
+
+ [INFO] Difference with the BERV : -1039 m/s
+[33m 
+[WARNING] There are 35 datapoints incompatible with the BERV values[39m
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 7.12 km/s
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : COMPUTE TELLURIC CCF MOMENT ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_cosmics used ----
+
+ [INFO] 106 lines in the telluric mask
+
+ [INFO] 98 lines available in the telluric mask (5884 - 6575 AA)
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : 0.00 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 98
+ [INFO] Wave min : 5884 AA | Wave max : 6575 AA
+ [INFO] Percentage of the spectrum used : 2.8 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 12h32m7s) 
+
+
+ [INFO] Gravity center wavelength = 6234 AA 
+
+
+
+ CCFs computed (Current time 12h32m9s)
+
+ [INFO] CCF velocity step : 161 m/s
+ [INFO] Beta value of GND = 3.00
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 111
+ [INFO] Photon noise RV median : 136.69 m/s
+ 
+ [INFO] Photon noise RV from calibration : 103.05 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['1.09']  % (unreliable values = 0)
+
+
+ [INFO] Difference with the BERV : 0 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 3.42 km/s
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [6, 0.497697826, 2.363075409, 2.3] [39m
+
+ Compute activity proxy
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 16.906 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 5.446 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 10.217 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 3.736 %
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 1.976 %
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 14.646 %
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 3.156 %
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 6.684 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 2.187 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 7.178 %
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 2.328 %
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 16.164 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 7.273 %
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 23.302 %
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ Saving activity proxies...
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m [WARNING] Skeleton criterion not satisfied ! Metal-rich or poor stars, giants ?[39m
+ [INFO] Effective temperature = 5415 +/- nan K
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6219.0
+Log_g         4.447
+Feh          -0.064
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            63.0
+Nb_night       43.0
+Name: 0, dtype: object
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h33m15s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h33m36s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2071
+ [INFO] Photon noise RV median : 2.54 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.07 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Line CaIIH less affected
+ [INFO] Significance of the activity signal Z = 1.48
+
+ [INFO] pca_scikit launched with 3 iterations 
+
+ [INFO] PCA on 90 x 43 data
+ [INFO] PCA on 90 x 43 data
+ [INFO] PCA on 90 x 43 data
+ [INFO] sample size after vs before (20/3870)=1% 
+
+ Zscore :  [1.173 1.245 1.469 1.572 1.078 1.8   1.783]
+
+ CORRELATION TABLE PROFILE
+ ------------------
+       Comp1  Comp2  Comp3  Comp4  Comp5  Comp6  Comp7  CaII    WB
+Comp1    NaN  -0.08   0.06  -0.03   0.02  -0.05   0.01  0.10 -0.13
+Comp2  -0.08    NaN   0.07  -0.01  -0.07   0.08  -0.00 -0.02 -0.07
+Comp3   0.06   0.07    NaN  -0.04  -0.02   0.01   0.03 -0.16  0.04
+Comp4  -0.03  -0.01  -0.04    NaN  -0.07   0.04   0.00 -0.10  0.16
+Comp5   0.02  -0.07  -0.02  -0.07    NaN   0.01   0.05  0.13 -0.15
+Comp6  -0.05   0.08   0.01   0.04   0.01    NaN   0.00 -0.16 -0.02
+Comp7   0.01  -0.00   0.03   0.00   0.05   0.00    NaN  0.01 -0.23
+CaII    0.10  -0.02  -0.16  -0.10   0.13  -0.16   0.01   NaN -0.52
+WB     -0.13  -0.07   0.04   0.16  -0.15  -0.02  -0.23 -0.52   NaN
+
+ [INFO] WB activity not detected (Rmax=0.23)
+
+ [INFO] S-index activity not detected (Rmax=0.16)
+
+ CORRELATION TABLE VECTOR
+ ------------------
+       Comp1  Comp2  Comp3  Comp4  Comp5  Comp6  Comp7    FM  CaII    Ha
+Comp1    NaN   0.01   0.00   0.01   0.01   0.00   0.00  0.30 -0.14  0.09
+Comp2   0.01    NaN  -0.00  -0.01  -0.02  -0.01  -0.01  0.08  0.25  0.17
+Comp3   0.00  -0.00    NaN  -0.00  -0.00  -0.00  -0.00 -0.44 -0.06 -0.18
+Comp4   0.01  -0.01  -0.00    NaN  -0.01  -0.00  -0.00  0.01 -0.08  0.12
+Comp5   0.01  -0.02  -0.00  -0.01    NaN  -0.01  -0.00  0.27  0.15 -0.05
+Comp6   0.00  -0.01  -0.00  -0.00  -0.01    NaN  -0.00 -0.14 -0.16 -0.01
+Comp7   0.00  -0.01  -0.00  -0.00  -0.00  -0.00    NaN -0.20 -0.20 -0.24
+FM      0.30   0.08  -0.44   0.01   0.27  -0.14  -0.20   NaN  0.45  0.19
+CaII   -0.14   0.25  -0.06  -0.08   0.15  -0.16  -0.20  0.45   NaN  0.20
+Ha      0.09   0.17  -0.18   0.12  -0.05  -0.01  -0.24  0.19  0.20   NaN
+
+ [INFO] Switching for time-domain correlation
+
+ [INFO] No PCA component detected. Switch for the empirical profile fit.
+
+ [INFO] Difference between both S-index : 0 %
+
+ [INFO] Optimal S-index successfully extracted !
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 311
+ [INFO] Wave min : 5857 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 11.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h33m58s) 
+
+
+ [INFO] Gravity center wavelength = 6238 AA 
+
+
+
+ CCFs computed (Current time 12h34m5s)
+
+ [INFO] CCF velocity step : 158 m/s
+ [INFO] Beta value of GND = 2.07
+ [INFO] SNR CCF continuum median : 746
+ [INFO] Photon noise RV median : 8.48 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.76 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 381
+
+ [INFO] Summary table updated
+ [INFO] PCA on 756 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m
+ [WARNING] Optimal PSF not extracted ! 
+[39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 950
+ [INFO] Wave min : 4877 AA | Wave max : 5855 AA
+ [INFO] Percentage of the spectrum used : 24.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h34m18s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 12h34m31s)
+
+ [INFO] CCF velocity step : 187 m/s
+ [INFO] Beta value of GND = 1.82
+ [INFO] SNR CCF continuum median : 1406
+ [INFO] Photon noise RV median : 3.72 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.01 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 321
+
+ [INFO] Summary table updated
+ [INFO] PCA on 636 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m
+ [WARNING] Optimal PSF not extracted ! 
+[39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1988
+ [INFO] Wave min : 3901 AA | Wave max : 4876 AA
+ [INFO] Percentage of the spectrum used : 31.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h34m43s) 
+
+
+ [INFO] Gravity center wavelength = 4254 AA 
+
+
+
+ CCFs computed (Current time 12h35m4s)
+
+ [INFO] CCF velocity step : 229 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1222
+ [INFO] Photon noise RV median : 4.17 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.37 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 261
+
+ [INFO] Summary table updated
+ [INFO] PCA on 516 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m
+ [WARNING] Optimal PSF not extracted ! 
+[39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h35m19s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h36m13s)
+
+ [INFO] CCF velocity step : 192 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2092
+ [INFO] Photon noise RV median : 2.51 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.05 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+ [INFO] PCA on 624 x 43 data
+ [INFO] Classification of components with a Rmin = 3
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Optimal PSF successfully extracted ! 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION ACTIVITY (CCF MOMENTS) ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Significance of the signal Z = 1.56
+
+---- DICO matching_pca used ----
+
+ [INFO] proxies fitted types :  ['psf']
+ [INFO] Reference spectrum : master
+
+Computation of the new continua, wait ... 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [7, 0.867583718, 3.000479966, 2.6] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CREATE PIXELS BORDERS MASK ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASK GHOST/STITCHING/THAR WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Producing the stitching mask s1d (0)...
+
+ [INFO] Producing the ghost mask A s1d (0)...
+
+ [INFO] Producing the ghost mask B s1d (0)...
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION GHOST_A WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] Computation of PCA vectors for ghost correction...
+ [INFO] WPCA on 5206 x 43 data
+ [INFO] 47 versus 44
+[33m [WARNING] Control check failed. Correction may be poorly performed for: ghost_a[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [8, 0.64588259, 2.407414284, 2.6] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION GHOST_B WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] Computation of PCA vectors for ghost correction...
+ [INFO] WPCA on 1775 x 43 data
+ [INFO] 34 versus 34
+[33m [WARNING] Control check failed. Correction may be poorly performed for: ghost_b[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [9, 0.58896075, 1.45985469, 2.8] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION FRINGING ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+ [INFO] Reference spectrum : master
+ [INFO] Pattern analysis for range mm :  [2.5, 3.5]
+ Index spectrum containing a pattern : 6
+ Index spectrum not containing a pattern : -1
+
+[INFO] The interference pattern is produced by material with a width of 2.902 mm
+ [INFO] Correcting night 0. The interference pattern is produced by material with a width of 2.896 mm
+ [INFO] Correcting night 1. The interference pattern is produced by material with a width of 2.766 mm
+ [INFO] Correcting night 2. The interference pattern is produced by material with a width of 2.832 mm
+ [INFO] Correcting night 3. The interference pattern is produced by material with a width of 2.977 mm
+ [INFO] Correcting night 4. The interference pattern is produced by material with a width of 2.904 mm
+ [INFO] Correcting night 5. The interference pattern is produced by material with a width of 2.872 mm
+ [INFO] Correcting night 6. The interference pattern is produced by material with a width of 2.902 mm
+ [INFO] Correcting night 7. The interference pattern is produced by material with a width of 3.064 mm
+ [INFO] Correcting night 8. The interference pattern is produced by material with a width of 2.897 mm
+ [INFO] Correcting night 9. The interference pattern is produced by material with a width of 3.072 mm
+ [INFO] Correcting night 10. The interference pattern is produced by material with a width of 2.972 mm
+ [INFO] Correcting night 11. The interference pattern is produced by material with a width of 3.216 mm
+ [INFO] Correcting night 12. The interference pattern is produced by material with a width of 2.889 mm
+ [INFO] Correcting night 13. The interference pattern is produced by material with a width of 3.013 mm
+ [INFO] Correcting night 14. The interference pattern is produced by material with a width of 3.005 mm
+ [INFO] Correcting night 15. The interference pattern is produced by material with a width of 2.737 mm
+ [INFO] Correcting night 16. The interference pattern is produced by material with a width of 2.916 mm
+ [INFO] Correcting night 17. The interference pattern is produced by material with a width of 2.932 mm
+ [INFO] Correcting night 18. The interference pattern is produced by material with a width of 2.866 mm
+ [INFO] Correcting night 19. The interference pattern is produced by material with a width of 2.964 mm
+ [INFO] Correcting night 20. The interference pattern is produced by material with a width of 2.851 mm
+ [INFO] Correcting night 21. The interference pattern is produced by material with a width of 2.907 mm
+ [INFO] Correcting night 22. The interference pattern is produced by material with a width of 2.841 mm
+ [INFO] Correcting night 23. The interference pattern is produced by material with a width of 3.135 mm
+ [INFO] Correcting night 24. The interference pattern is produced by material with a width of 2.983 mm
+ [INFO] Correcting night 25. The interference pattern is produced by material with a width of 2.775 mm
+ [INFO] Correcting night 26. The interference pattern is produced by material with a width of 2.831 mm
+ [INFO] Correcting night 27. The interference pattern is produced by material with a width of 2.899 mm
+ [INFO] Correcting night 28. The interference pattern is produced by material with a width of 2.872 mm
+ [INFO] Correcting night 29. The interference pattern is produced by material with a width of 2.961 mm
+ [INFO] Correcting night 30. The interference pattern is produced by material with a width of 2.788 mm
+ [INFO] Correcting night 31. The interference pattern is produced by material with a width of 2.896 mm
+ [INFO] Correcting night 32. The interference pattern is produced by material with a width of 2.855 mm
+ [INFO] Correcting night 33. The interference pattern is produced by material with a width of 2.768 mm
+ [INFO] Correcting night 34. The interference pattern is produced by material with a width of 2.928 mm
+ [INFO] Correcting night 35. The interference pattern is produced by material with a width of 2.756 mm
+ [INFO] Correcting night 36. The interference pattern is produced by material with a width of 2.817 mm
+ [INFO] Correcting night 37. The interference pattern is produced by material with a width of 2.977 mm
+ [INFO] Correcting night 38. The interference pattern is produced by material with a width of 2.762 mm
+ [INFO] Correcting night 39. The interference pattern is produced by material with a width of 2.896 mm
+ [INFO] Correcting night 40. The interference pattern is produced by material with a width of 2.921 mm
+ [INFO] Correcting night 41. The interference pattern is produced by material with a width of 2.769 mm
+ [INFO] Correcting night 42. The interference pattern is produced by material with a width of 2.885 mm
+
+Computation of the new continua, wait ... 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [10, 0.114703147, 1.240475015, 2.4] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION SMOOTH ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_fourier used ----
+
+ [INFO] Reference spectrum : master
+ Computation of the new continua, wait ... 
+
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h40m59s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h41m19s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2090
+ [INFO] Photon noise RV median : 2.52 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [WARNING] Master flat SNR detected around 143 (impossible)
+
+ [INFO] Master flat SNR detected around 400
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] 0 spectra detected with a difference theo. vs meas. SNR lower than -25%
+
+ [INFO] Those spectra will be deleted
+count    43.000000
+mean     64.759370
+std      12.932361
+min      42.123994
+25%      53.943132
+50%      65.038529
+75%      74.605940
+max      90.903935
+Name: snr_computed, dtype: float64
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION FLAT FIELDS ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Z flat field = 0.49
+ [INFO] Spectra per night = 1.00
+ [INFO] FlatField limited criterion Off
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [12, 0.239059752, 2.710829921, 2.4] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION MAD ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_smooth used ----
+
+ Computation of the new continua, wait ... 
+
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 12h41m44s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 12h42m5s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2094
+ [INFO] Photon noise RV median : 2.51 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.05 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [13, 0.585582493, 2.753810943, 2.5] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : TEFF DETERMINATION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ Teff based on Gray 1981 calibration : 6108 +/- 254 
+ 
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_mad used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] 43 spectra inside the specified temporal range can be used for the median
+
+
+ [INFO] Percent always contaminated metric1 : 0.000 %
+
+ [INFO] Percent always contaminated metric2 : 0.000 %
+  [None, 50]
+  (293401,) (43, 293401) (293401,) ()
+ [INFO] Removing null values of the spectrum
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : SPECTRA CROPING ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+map_matching_mad.npy modified
+map_matching_cosmics.npy modified
+map_matching_blaze.npy modified
+map_matching_oxygen.npy modified
+map_matching_cosmics_backup.npy modified
+map_matching_fourier.npy modified
+map_matching_smooth.npy modified
+map_matching_telluric.npy modified
+map_matching_pca.npy modified
+map_matching_psf.npy modified
+Continuum_matching_psf.npy modified
+Continuum_matching_smooth.npy modified
+Continuum_matching_anchors.npy modified
+Continuum_matching_mad.npy modified
+Continuum_matching_fourier.npy modified
+Continuum_matching_cosmics.npy modified
+Continuum_matching_oxygen.npy modified
+Continuum_matching_blaze.npy modified
+Continuum_matching_diff.npy modified
+Continuum_matching_pca.npy modified
+Continuum_matching_telluric.npy modified
+Flux_flux_err_empi.npy modified
+Flux_flux.npy modified
+Flux_flux_err.npy modified
+Flux_flux_used.npy modified
+Flux_flux_backup.npy modified
+Flux_continuum_err.npy modified
+wave in Analyse_telluric modified
+approx_full in Analyse_telluric modified
+approx_water in Analyse_telluric modified
+approx_oxygen in Analyse_telluric modified
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 17.090 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 5.590 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 10.277 %
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 3.830 %
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 1.997 %
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 14.765 %
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 3.233 %
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 6.782 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 2.291 %
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 7.281 %
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 2.411 %
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 16.189 %
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 7.355 %
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 23.309 %
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.264 0.502 0.664 0.255 0.171 0.056 0.103 0.038 0.02  0.148 0.032 0.068]
+ [INFO] Effective temperature = 6169 +/- 75 K
+ [INFO] Metallicity [Fe/H] = -0.06 +/- 0.08 dex
+ [INFO] Log(g) = 4.44 +/- 0.07 dex
+ [INFO] Ms = 1.09 +/- 0.02 Msol
+ [INFO] Rs = 1.04 +/- 0.08 Rsol
+ [INFO] Atmospheric model set to : ATLAS_T6200_g4.4
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : STELLAR ATMOSPHERIC PARAMETERS DETERMINATION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_diff used ----
+
+Broadening kernel : 0.0 [km/s]
+-------------------
+Teff Gray : 6107 [K]
+Teff HaNaD : 5415 [K]
+Teff YARARA : 6169 [K]
+-------------------
+Analysis of ATLAS models
+-------------------
+ - 1.178e+02 + 8.137e+01 Y - 8.364e+00 Y^2
+Best score ATLAS : 0.38
+Teff ATLAS : 6100 [K]
+log(g) ATLAS : 4.1
+Analysis of MARCS models
+-------------------
+ + 1.942e+01 - 3.100e+00 Y + 2.905e+00 Y^2
+Best score MARCS : 0.51
+Teff MARCS : 6000 [K]
+log(g) MARCS : 4.0
+ + 1.237e+02 + 4.158e+00 Y + 2.748e-01 Y^2
+ + 5.771e+01 + 6.822e-01 Y + 6.444e-02 Y^2
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6169.0
+Log_g         4.442
+Feh          -0.061
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            65.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECT ABSORPTION CONTINUUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+Model selected : ATLAS (T6200_g4.4)
+
+ [INFO] Resolution found R=60000 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6169.0
+Log_g         4.442
+Feh          -0.061
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            65.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6169.0
+Log_g         4.442
+Feh          -0.061
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            65.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6169.0
+Log_g         4.442
+Feh          -0.061
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            65.0
+Nb_night       43.0
+Name: 0, dtype: object
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : NEW MHK EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type         G2V
+RV_sys       -33.55
+Teff         6169.0
+Log_g         4.442
+Feh          -0.061
+FWHM_tel    3.41546
+FWHM_mgk       10.0
+FWHM_hrp        NaN
+FWHM_ktk       10.3
+SNR            65.0
+Nb_night       43.0
+Name: 0, dtype: object
+
+ [INFO] Analysis of CaII(CaIIK)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.09%
+ [INFO] Med filling uncertainties (precision) = 3.19%
+ [INFO] Med filling uncertainties (accuracy) = 3.19%
+
+ [INFO] Analysis of CaII(CaIIH)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.06%
+ [INFO] Med filling uncertainties (precision) = 3.95%
+ [INFO] Med filling uncertainties (accuracy) = 3.95%
+
+ [INFO] Analysis of Balmer(Ha)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.35%
+ [INFO] Med filling uncertainties (precision) = 0.12%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of Balmer(Hb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.23%
+ [INFO] Med filling uncertainties (precision) = 0.12%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of NaD(NaD1)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 0.78%
+ [INFO] Med filling uncertainties (precision) = 0.07%
+ [INFO] Med filling uncertainties (accuracy) = 0.06%
+
+ [INFO] Analysis of NaD(NaD2)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.06%
+ [INFO] Med filling uncertainties (precision) = 0.10%
+ [INFO] Med filling uncertainties (accuracy) = 0.08%
+
+ [INFO] Analysis of MgI(MgIa)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.56%
+ [INFO] Med filling uncertainties (precision) = 0.15%
+ [INFO] Med filling uncertainties (accuracy) = 0.12%
+
+ [INFO] Analysis of MgI(MgIb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.76%
+ [INFO] Med filling uncertainties (precision) = 0.17%
+ [INFO] Med filling uncertainties (accuracy) = 0.14%
+
+ [INFO] Analysis of MgI(MgIc)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.01%
+ [INFO] Med filling uncertainties (precision) = 0.10%
+ [INFO] Med filling uncertainties (accuracy) = 0.08%
+
+ [INFO] M-index = 81.76 +/- 2.26%
+
+ [INFO] M-index = 81.76 +/- 2.26 [73.78 -> 88.31] 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [ERROR] No files found for star : TOI4499 and instrument : HARPN

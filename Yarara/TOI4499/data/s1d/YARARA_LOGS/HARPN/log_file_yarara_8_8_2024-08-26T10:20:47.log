@@ -1,0 +1,57 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CREATE PIXELS BORDERS MASK ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASK GHOST/STITCHING/THAR WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Producing the stitching mask s1d (0)...
+
+ [INFO] Producing the ghost mask A s1d (0)...
+
+ [INFO] Producing the ghost mask B s1d (0)...
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION GHOST_A WITH FROG ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_psf used ----
+
+ [INFO] Reference spectrum : master
+
+ [INFO] Computation of PCA vectors for ghost correction...
+ [INFO] WPCA on 5341 x 30 data
+ [INFO] 49 versus 47
+[33m [WARNING] Control check failed. Correction may be poorly performed for: ghost_a[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [8, 0.081972697, 2.424816579, 16.3] [39m
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 2m 14s 
+ ==============================================================================
+[39m

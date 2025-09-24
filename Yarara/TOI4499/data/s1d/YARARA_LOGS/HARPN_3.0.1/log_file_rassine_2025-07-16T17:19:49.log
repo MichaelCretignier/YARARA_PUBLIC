@@ -1,0 +1,1838 @@
+ [INFO] Table founded
+ [INFO] Number of new spectra to preprocess : 96
+ Number of files to preprocess 96
+
+ [INFO] DACE table has been found. Reduction will run with it.
+ [INFO] Table not founded
+ Number of files to match 96
+Loading the data, wait... 
+
+ [INFO] Number of files processed : 00/96 (0.0 %)
+
+ [INFO] Spectra borders are found between : 3874.2500 and 6909.0200
+
+ [INFO] Spectra dwave is : 0.0100 
+
+
+
+ [BEGIN] RASSINE is beginning the reduction
+
+ Computation of the local maxima : LOADING
+ Spectrum SNR at 5500 : 694
+ Number of cosmic peaks removed : 70
+ Number of cosmic peaks removed : 1
+ Number of cosmic peaks removed : 0
+ [AUTO] FWHM computed from the CCF is about : 11.23 [km/s]
+ [INFO] CCF saved under /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/MASTER/Master_spectrum_2025-07-16T15:21:58_CCF.png
+ Number of cosmic peaks removed : 6
+ Suggestion of a streching parameter to try : 10 +/- 3
+ [AUTO] par_stretching fixed : 10.39
+ Computation of the local maxima : DONE
+ Time of the step : 6.85
+
+ Computation of the penality map : LOADING
+ [AUTO] R fixed : 6.2
+ [WARNING] R larger than 5, R fixed at 5
+ [AUTO] Rmax found around 3911 AA and fixed : 198
+ [WARNING] Rmax larger than 150, Rmax fixed at 150
+ Computation of the penality map : DONE
+ Time of the step : 2.27
+
+ Rolling pin is rolling : LOADING
+ Rolling pin is rolling : DONE
+ Time of the step : 0.12
+
+ Edge cutting : LOADING
+ Edge cutting : DONE
+ Time of the step : 0.00
+
+ Outliers removing : LOADING
+ Outliers removing : DONE
+ Time of the step : 0.00
+ Number of points removed to build a more equidistant grid : 26
+
+ [END] RASSINE has finished to compute your continuum in 9.26 seconds 
+
+
+------TABLE------- 
+
+number_iteration : 0
+K_factors : []
+par_stretching : 10.4
+par_vicinity : 7
+par_smoothing_box : 6
+par_smoothing_kernel : savgol
+par_fwhm : 11.23
+CCF_mask : master
+RV_sys : -33.902654
+par_R : 5
+par_Rmax : 150
+par_reg_nu : poly_1.0
+denoising_dist : 5
+count_cut_lim : 3
+float_precision : float32
+windows_penality : 10.0
+large_window_penality : 100.0
+number of points : 303478
+number of anchors : 712
+SNR_5500 : 694
+mjd : 0
+jdb : 0
+wave_min : 3874.25
+wave_max : 6909.02
+dwave : 0.010000000000218279
+hole_left : -99.9
+hole_right : -99.9
+RV_shift : 0
+berv : 0.6111191742818801
+lamp_offset : 0
+acc_sec : 0
+light_file : True
+speedup : 1
+continuum_interpolated_saved : linear
+continuum_denoised_saved : undenoised
+nb_spectra_stacked : 96
+arcfiles : none
+
+----------------- 
+
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/MASTER/RASSINE_Master_spectrum_2025-07-16T15:21:58.p (SNR at 5500 : 694)
+ [INFO] Table not founded
+ Number of files to reduce 96
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-04-20T04:31:39.619.p (SNR at 5500 : 53)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-20T04:24:20.362.p (SNR at 5500 : 76)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-21T03:57:22.608.p (SNR at 5500 : 86)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-22T04:26:52.944.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-23T01:54:48.240.p (SNR at 5500 : 78)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-24T03:52:42.326.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-05T04:34:58.253.p (SNR at 5500 : 97)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-13T03:41:31.517.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-21T02:49:10.963.p (SNR at 5500 : 61)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-23T03:28:31.411.p (SNR at 5500 : 85)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-26T03:09:29.981.p (SNR at 5500 : 94)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-27T03:19:13.872.p (SNR at 5500 : 93)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-29T02:42:32.227.p (SNR at 5500 : 71)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-08T22:48:05.011.p (SNR at 5500 : 76)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-12T02:03:45.389.p (SNR at 5500 : 62)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-13T02:37:08.227.p (SNR at 5500 : 55)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-14T01:39:50.458.p (SNR at 5500 : 58)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-16T02:21:39.427.p (SNR at 5500 : 77)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-17T01:25:34.579.p (SNR at 5500 : 85)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-23T01:22:39.101.p (SNR at 5500 : 74)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-26T03:20:41.222.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-27T01:48:49.766.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-28T01:52:32.160.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-29T00:52:52.608.p (SNR at 5500 : 85)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-06T02:25:36.941.p (SNR at 5500 : 66)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-07T00:59:51.216.p (SNR at 5500 : 52)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-13T01:31:10.243.p (SNR at 5500 : 53)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-14T00:43:09.494.p (SNR at 5500 : 55)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-15T23:46:49.008.p (SNR at 5500 : 65)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-19T22:21:40.954.p (SNR at 5500 : 68)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-22T00:12:33.754.p (SNR at 5500 : 86)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-22T23:52:32.016.p (SNR at 5500 : 93)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-23T23:13:21.418.p (SNR at 5500 : 84)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-26T00:19:28.301.p (SNR at 5500 : 58)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-28T23:55:03.302.p (SNR at 5500 : 76)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-30T00:11:19.018.p (SNR at 5500 : 82)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-10T22:23:38.803.p (SNR at 5500 : 82)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-11T22:20:56.630.p (SNR at 5500 : 69)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-12T23:05:36.758.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-13T22:35:03.005.p (SNR at 5500 : 66)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-21T00:41:39.898.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-21T22:53:59.942.p (SNR at 5500 : 45)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-01T21:40:50.650.p (SNR at 5500 : 73)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-08T20:09:27.792.p (SNR at 5500 : 72)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-11T20:00:18.634.p (SNR at 5500 : 91)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-13T20:24:43.632.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-23T21:10:59.059.p (SNR at 5500 : 79)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-28T21:50:54.413.p (SNR at 5500 : 58)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-29T20:37:39.590.p (SNR at 5500 : 82)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-30T19:35:17.606.p (SNR at 5500 : 87)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-01T19:43:43.306.p (SNR at 5500 : 79)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-10T20:02:35.405.p (SNR at 5500 : 71)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-11T19:57:45.014.p (SNR at 5500 : 83)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-12T20:17:28.522.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-13T19:40:37.027.p (SNR at 5500 : 65)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-26T19:17:06.893.p (SNR at 5500 : 66)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-23T06:24:46.685.p (SNR at 5500 : 49)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-26T06:38:32.669.p (SNR at 5500 : 68)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-09T05:59:50.323.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-15T05:58:06.211.p (SNR at 5500 : 72)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-27T05:49:11.827.p (SNR at 5500 : 35)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-05T05:18:29.174.p (SNR at 5500 : 59)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-07T04:53:45.946.p (SNR at 5500 : 52)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-15T05:33:38.275.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-16T05:11:35.059.p (SNR at 5500 : 64)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-08T03:18:42.768.p (SNR at 5500 : 76)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-15T04:15:37.642.p (SNR at 5500 : 64)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-18T04:35:19.853.p (SNR at 5500 : 81)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-19T04:59:30.163.p (SNR at 5500 : 77)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-20T04:45:24.566.p (SNR at 5500 : 60)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-21T04:54:57.571.p (SNR at 5500 : 50)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-22T04:31:03.331.p (SNR at 5500 : 81)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-23T04:26:05.683.p (SNR at 5500 : 73)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-24T04:34:19.891.p (SNR at 5500 : 65)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-04T04:59:52.714.p (SNR at 5500 : 54)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-06T02:00:54.403.p (SNR at 5500 : 79)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-08T05:00:40.752.p (SNR at 5500 : 74)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-09T04:05:36.211.p (SNR at 5500 : 92)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-11T02:51:59.443.p (SNR at 5500 : 83)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-12T02:42:18.317.p (SNR at 5500 : 87)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-13T04:02:22.157.p (SNR at 5500 : 84)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-14T01:52:03.475.p (SNR at 5500 : 80)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-15T01:58:11.539.p (SNR at 5500 : 73)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-18T03:34:14.592.p (SNR at 5500 : 66)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-19T03:23:59.078.p (SNR at 5500 : 57)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-20T02:47:26.333.p (SNR at 5500 : 81)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-23T03:15:45.562.p (SNR at 5500 : 74)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-01T02:50:24.749.p (SNR at 5500 : 73)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-03T02:01:49.008.p (SNR at 5500 : 63)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-04T03:10:49.642.p (SNR at 5500 : 64)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-05T02:25:28.992.p (SNR at 5500 : 51)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-07T00:20:36.470.p (SNR at 5500 : 65)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-09T01:45:36.317.p (SNR at 5500 : 75)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-10T02:45:47.923.p (SNR at 5500 : 32)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-13T04:33:37.469.p (SNR at 5500 : 60)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-14T02:19:25.680.p (SNR at 5500 : 55)
+
+ Output directory is : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/
+ [STEP INFO] Preprocessing...
+ [INFO] Table correctly specified
+ [STEP INFO] Matching frame...
+ [STEP INFO] Stacking frame...
+Loading the data, wait... 
+
+Number of bins : 96
+SNR 5500 statistic (Q1/Q2/Q3) : Q1 = 60 / Q2 = 72 / Q3 = 81
+
+ Master file Master_spectrum_2025-07-16T15:21:58.p displaced to /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/MASTER/
+ [STEP INFO] Normalisation master spectrum
+ [STEP INFO] Normalisation frame...
+ [STEP INFO] Normalisation clustering algorithm
+Loading of the files, wait ... 
+
+ [INFO] Table not founded
+ Number of files to reduce 96
+Extraction of the new continua, wait... 
+
+
+Modification of file (1/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/MASTER/RASSINE_Master_spectrum_2025-07-16T15:21:58.p 
+# of anchor before : 712 
+# of anchor after out-of-cluster filtering : 254 
+# of anchor after twin filtering : 216 
+# of anchor after adding : 239
+
+Modification of file (2/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-04-20T04:31:39.619.p 
+# of anchor before : 574 
+# of anchor after out-of-cluster filtering : 168 
+# of anchor after twin filtering : 154 
+# of anchor after adding : 239
+
+Modification of file (3/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-20T04:24:20.362.p 
+# of anchor before : 638 
+# of anchor after out-of-cluster filtering : 184 
+# of anchor after twin filtering : 168 
+# of anchor after adding : 240
+
+Modification of file (4/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-21T03:57:22.608.p 
+# of anchor before : 547 
+# of anchor after out-of-cluster filtering : 175 
+# of anchor after twin filtering : 169 
+# of anchor after adding : 239
+
+Modification of file (5/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-22T04:26:52.944.p 
+# of anchor before : 516 
+# of anchor after out-of-cluster filtering : 171 
+# of anchor after twin filtering : 166 
+# of anchor after adding : 239
+
+Modification of file (6/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-23T01:54:48.240.p 
+# of anchor before : 530 
+# of anchor after out-of-cluster filtering : 164 
+# of anchor after twin filtering : 158 
+# of anchor after adding : 240
+
+Modification of file (7/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-24T03:52:42.326.p 
+# of anchor before : 551 
+# of anchor after out-of-cluster filtering : 189 
+# of anchor after twin filtering : 179 
+# of anchor after adding : 238
+
+Modification of file (8/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-05T04:34:58.253.p 
+# of anchor before : 622 
+# of anchor after out-of-cluster filtering : 197 
+# of anchor after twin filtering : 183 
+# of anchor after adding : 240
+
+Modification of file (9/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-13T03:41:31.517.p 
+# of anchor before : 511 
+# of anchor after out-of-cluster filtering : 167 
+# of anchor after twin filtering : 157 
+# of anchor after adding : 238
+
+Modification of file (10/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-21T02:49:10.963.p 
+# of anchor before : 503 
+# of anchor after out-of-cluster filtering : 169 
+# of anchor after twin filtering : 162 
+# of anchor after adding : 239
+
+Modification of file (11/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-23T03:28:31.411.p 
+# of anchor before : 508 
+# of anchor after out-of-cluster filtering : 182 
+# of anchor after twin filtering : 177 
+# of anchor after adding : 239
+
+Modification of file (12/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-26T03:09:29.981.p 
+# of anchor before : 638 
+# of anchor after out-of-cluster filtering : 194 
+# of anchor after twin filtering : 180 
+# of anchor after adding : 238
+
+Modification of file (13/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-27T03:19:13.872.p 
+# of anchor before : 581 
+# of anchor after out-of-cluster filtering : 190 
+# of anchor after twin filtering : 181 
+# of anchor after adding : 240
+
+Modification of file (14/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-29T02:42:32.227.p 
+# of anchor before : 528 
+# of anchor after out-of-cluster filtering : 172 
+# of anchor after twin filtering : 169 
+# of anchor after adding : 240
+
+Modification of file (15/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-08T22:48:05.011.p 
+# of anchor before : 555 
+# of anchor after out-of-cluster filtering : 176 
+# of anchor after twin filtering : 171 
+# of anchor after adding : 239
+
+Modification of file (16/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-12T02:03:45.389.p 
+# of anchor before : 530 
+# of anchor after out-of-cluster filtering : 170 
+# of anchor after twin filtering : 155 
+# of anchor after adding : 240
+
+Modification of file (17/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-13T02:37:08.227.p 
+# of anchor before : 579 
+# of anchor after out-of-cluster filtering : 182 
+# of anchor after twin filtering : 169 
+# of anchor after adding : 238
+
+Modification of file (18/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-14T01:39:50.458.p 
+# of anchor before : 478 
+# of anchor after out-of-cluster filtering : 158 
+# of anchor after twin filtering : 154 
+# of anchor after adding : 239
+
+Modification of file (19/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-16T02:21:39.427.p 
+# of anchor before : 608 
+# of anchor after out-of-cluster filtering : 190 
+# of anchor after twin filtering : 174 
+# of anchor after adding : 239
+
+Modification of file (20/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-17T01:25:34.579.p 
+# of anchor before : 559 
+# of anchor after out-of-cluster filtering : 201 
+# of anchor after twin filtering : 189 
+# of anchor after adding : 238
+
+Modification of file (21/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-23T01:22:39.101.p 
+# of anchor before : 502 
+# of anchor after out-of-cluster filtering : 178 
+# of anchor after twin filtering : 172 
+# of anchor after adding : 239
+
+Modification of file (22/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-26T03:20:41.222.p 
+# of anchor before : 622 
+# of anchor after out-of-cluster filtering : 196 
+# of anchor after twin filtering : 184 
+# of anchor after adding : 238
+
+Modification of file (23/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-27T01:48:49.766.p 
+# of anchor before : 509 
+# of anchor after out-of-cluster filtering : 161 
+# of anchor after twin filtering : 158 
+# of anchor after adding : 239
+
+Modification of file (24/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-28T01:52:32.160.p 
+# of anchor before : 579 
+# of anchor after out-of-cluster filtering : 194 
+# of anchor after twin filtering : 183 
+# of anchor after adding : 237
+
+Modification of file (25/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-29T00:52:52.608.p 
+# of anchor before : 540 
+# of anchor after out-of-cluster filtering : 180 
+# of anchor after twin filtering : 174 
+# of anchor after adding : 239
+
+Modification of file (26/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-06T02:25:36.941.p 
+# of anchor before : 649 
+# of anchor after out-of-cluster filtering : 196 
+# of anchor after twin filtering : 178 
+# of anchor after adding : 239
+
+Modification of file (27/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-07T00:59:51.216.p 
+# of anchor before : 527 
+# of anchor after out-of-cluster filtering : 160 
+# of anchor after twin filtering : 154 
+# of anchor after adding : 240
+
+Modification of file (28/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-13T01:31:10.243.p 
+# of anchor before : 473 
+# of anchor after out-of-cluster filtering : 152 
+# of anchor after twin filtering : 146 
+# of anchor after adding : 239
+
+Modification of file (29/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-14T00:43:09.494.p 
+# of anchor before : 419 
+# of anchor after out-of-cluster filtering : 146 
+# of anchor after twin filtering : 143 
+# of anchor after adding : 238
+
+Modification of file (30/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-15T23:46:49.008.p 
+# of anchor before : 583 
+# of anchor after out-of-cluster filtering : 178 
+# of anchor after twin filtering : 171 
+# of anchor after adding : 238
+
+Modification of file (31/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-19T22:21:40.954.p 
+# of anchor before : 657 
+# of anchor after out-of-cluster filtering : 199 
+# of anchor after twin filtering : 186 
+# of anchor after adding : 240
+
+Modification of file (32/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-22T00:12:33.754.p 
+# of anchor before : 555 
+# of anchor after out-of-cluster filtering : 184 
+# of anchor after twin filtering : 170 
+# of anchor after adding : 238
+
+Modification of file (33/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-22T23:52:32.016.p 
+# of anchor before : 546 
+# of anchor after out-of-cluster filtering : 182 
+# of anchor after twin filtering : 172 
+# of anchor after adding : 240
+
+Modification of file (34/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-23T23:13:21.418.p 
+# of anchor before : 748 
+# of anchor after out-of-cluster filtering : 231 
+# of anchor after twin filtering : 203 
+# of anchor after adding : 239
+
+Modification of file (35/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-26T00:19:28.301.p 
+# of anchor before : 656 
+# of anchor after out-of-cluster filtering : 194 
+# of anchor after twin filtering : 174 
+# of anchor after adding : 237
+
+Modification of file (36/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-28T23:55:03.302.p 
+# of anchor before : 527 
+# of anchor after out-of-cluster filtering : 172 
+# of anchor after twin filtering : 159 
+# of anchor after adding : 239
+
+Modification of file (37/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-30T00:11:19.018.p 
+# of anchor before : 555 
+# of anchor after out-of-cluster filtering : 190 
+# of anchor after twin filtering : 175 
+# of anchor after adding : 239
+
+Modification of file (38/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-10T22:23:38.803.p 
+# of anchor before : 581 
+# of anchor after out-of-cluster filtering : 197 
+# of anchor after twin filtering : 177 
+# of anchor after adding : 238
+
+Modification of file (39/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-11T22:20:56.630.p 
+# of anchor before : 479 
+# of anchor after out-of-cluster filtering : 169 
+# of anchor after twin filtering : 161 
+# of anchor after adding : 240
+
+Modification of file (40/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-12T23:05:36.758.p 
+# of anchor before : 584 
+# of anchor after out-of-cluster filtering : 181 
+# of anchor after twin filtering : 173 
+# of anchor after adding : 241
+
+Modification of file (41/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-13T22:35:03.005.p 
+# of anchor before : 544 
+# of anchor after out-of-cluster filtering : 176 
+# of anchor after twin filtering : 167 
+# of anchor after adding : 239
+
+Modification of file (42/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-21T00:41:39.898.p 
+# of anchor before : 657 
+# of anchor after out-of-cluster filtering : 189 
+# of anchor after twin filtering : 175 
+# of anchor after adding : 238
+
+Modification of file (43/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-21T22:53:59.942.p 
+# of anchor before : 470 
+# of anchor after out-of-cluster filtering : 157 
+# of anchor after twin filtering : 150 
+# of anchor after adding : 238
+
+Modification of file (44/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-01T21:40:50.650.p 
+# of anchor before : 512 
+# of anchor after out-of-cluster filtering : 174 
+# of anchor after twin filtering : 167 
+# of anchor after adding : 239
+
+Modification of file (45/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-08T20:09:27.792.p 
+# of anchor before : 522 
+# of anchor after out-of-cluster filtering : 181 
+# of anchor after twin filtering : 174 
+# of anchor after adding : 240
+
+Modification of file (46/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-11T20:00:18.634.p 
+# of anchor before : 585 
+# of anchor after out-of-cluster filtering : 200 
+# of anchor after twin filtering : 183 
+# of anchor after adding : 238
+
+Modification of file (47/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-13T20:24:43.632.p 
+# of anchor before : 569 
+# of anchor after out-of-cluster filtering : 174 
+# of anchor after twin filtering : 163 
+# of anchor after adding : 238
+
+Modification of file (48/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-23T21:10:59.059.p 
+# of anchor before : 582 
+# of anchor after out-of-cluster filtering : 190 
+# of anchor after twin filtering : 180 
+# of anchor after adding : 239
+
+Modification of file (49/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-28T21:50:54.413.p 
+# of anchor before : 506 
+# of anchor after out-of-cluster filtering : 156 
+# of anchor after twin filtering : 149 
+# of anchor after adding : 239
+
+Modification of file (50/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-29T20:37:39.590.p 
+# of anchor before : 613 
+# of anchor after out-of-cluster filtering : 204 
+# of anchor after twin filtering : 190 
+# of anchor after adding : 240
+
+Modification of file (51/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-30T19:35:17.606.p 
+# of anchor before : 554 
+# of anchor after out-of-cluster filtering : 189 
+# of anchor after twin filtering : 176 
+# of anchor after adding : 237
+
+Modification of file (52/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-01T19:43:43.306.p 
+# of anchor before : 588 
+# of anchor after out-of-cluster filtering : 187 
+# of anchor after twin filtering : 178 
+# of anchor after adding : 239
+
+Modification of file (53/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-10T20:02:35.405.p 
+# of anchor before : 480 
+# of anchor after out-of-cluster filtering : 157 
+# of anchor after twin filtering : 155 
+# of anchor after adding : 240
+
+Modification of file (54/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-11T19:57:45.014.p 
+# of anchor before : 563 
+# of anchor after out-of-cluster filtering : 186 
+# of anchor after twin filtering : 181 
+# of anchor after adding : 237
+
+Modification of file (55/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-12T20:17:28.522.p 
+# of anchor before : 523 
+# of anchor after out-of-cluster filtering : 170 
+# of anchor after twin filtering : 166 
+# of anchor after adding : 238
+
+Modification of file (56/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-13T19:40:37.027.p 
+# of anchor before : 607 
+# of anchor after out-of-cluster filtering : 185 
+# of anchor after twin filtering : 173 
+# of anchor after adding : 239
+
+Modification of file (57/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-26T19:17:06.893.p 
+# of anchor before : 544 
+# of anchor after out-of-cluster filtering : 171 
+# of anchor after twin filtering : 167 
+# of anchor after adding : 239
+
+Modification of file (58/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-23T06:24:46.685.p 
+# of anchor before : 494 
+# of anchor after out-of-cluster filtering : 153 
+# of anchor after twin filtering : 148 
+# of anchor after adding : 239
+
+Modification of file (59/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-26T06:38:32.669.p 
+# of anchor before : 596 
+# of anchor after out-of-cluster filtering : 194 
+# of anchor after twin filtering : 189 
+# of anchor after adding : 238
+
+Modification of file (60/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-09T05:59:50.323.p 
+# of anchor before : 513 
+# of anchor after out-of-cluster filtering : 165 
+# of anchor after twin filtering : 157 
+# of anchor after adding : 240
+
+Modification of file (61/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-15T05:58:06.211.p 
+# of anchor before : 529 
+# of anchor after out-of-cluster filtering : 179 
+# of anchor after twin filtering : 168 
+# of anchor after adding : 237
+
+Modification of file (62/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-27T05:49:11.827.p 
+# of anchor before : 396 
+# of anchor after out-of-cluster filtering : 119 
+# of anchor after twin filtering : 116 
+# of anchor after adding : 239
+
+Modification of file (63/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-05T05:18:29.174.p 
+# of anchor before : 633 
+# of anchor after out-of-cluster filtering : 189 
+# of anchor after twin filtering : 181 
+# of anchor after adding : 240
+
+Modification of file (64/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-07T04:53:45.946.p 
+# of anchor before : 526 
+# of anchor after out-of-cluster filtering : 166 
+# of anchor after twin filtering : 156 
+# of anchor after adding : 239
+
+Modification of file (65/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-15T05:33:38.275.p 
+# of anchor before : 545 
+# of anchor after out-of-cluster filtering : 167 
+# of anchor after twin filtering : 162 
+# of anchor after adding : 240
+
+Modification of file (66/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-04-16T05:11:35.059.p 
+# of anchor before : 579 
+# of anchor after out-of-cluster filtering : 194 
+# of anchor after twin filtering : 183 
+# of anchor after adding : 240
+
+Modification of file (67/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-08T03:18:42.768.p 
+# of anchor before : 557 
+# of anchor after out-of-cluster filtering : 193 
+# of anchor after twin filtering : 182 
+# of anchor after adding : 239
+
+Modification of file (68/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-15T04:15:37.642.p 
+# of anchor before : 531 
+# of anchor after out-of-cluster filtering : 176 
+# of anchor after twin filtering : 169 
+# of anchor after adding : 240
+
+Modification of file (69/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-18T04:35:19.853.p 
+# of anchor before : 486 
+# of anchor after out-of-cluster filtering : 171 
+# of anchor after twin filtering : 163 
+# of anchor after adding : 238
+
+Modification of file (70/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-19T04:59:30.163.p 
+# of anchor before : 612 
+# of anchor after out-of-cluster filtering : 195 
+# of anchor after twin filtering : 187 
+# of anchor after adding : 239
+
+Modification of file (71/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-20T04:45:24.566.p 
+# of anchor before : 570 
+# of anchor after out-of-cluster filtering : 186 
+# of anchor after twin filtering : 175 
+# of anchor after adding : 238
+
+Modification of file (72/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-21T04:54:57.571.p 
+# of anchor before : 1283 
+# of anchor after out-of-cluster filtering : 303 
+# of anchor after twin filtering : 218 
+# of anchor after adding : 240
+
+Modification of file (73/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-22T04:31:03.331.p 
+# of anchor before : 563 
+# of anchor after out-of-cluster filtering : 183 
+# of anchor after twin filtering : 170 
+# of anchor after adding : 238
+
+Modification of file (74/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-23T04:26:05.683.p 
+# of anchor before : 523 
+# of anchor after out-of-cluster filtering : 162 
+# of anchor after twin filtering : 159 
+# of anchor after adding : 238
+
+Modification of file (75/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-24T04:34:19.891.p 
+# of anchor before : 515 
+# of anchor after out-of-cluster filtering : 167 
+# of anchor after twin filtering : 158 
+# of anchor after adding : 239
+
+Modification of file (76/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-04T04:59:52.714.p 
+# of anchor before : 616 
+# of anchor after out-of-cluster filtering : 192 
+# of anchor after twin filtering : 174 
+# of anchor after adding : 237
+
+Modification of file (77/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-06T02:00:54.403.p 
+# of anchor before : 550 
+# of anchor after out-of-cluster filtering : 189 
+# of anchor after twin filtering : 181 
+# of anchor after adding : 239
+
+Modification of file (78/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-08T05:00:40.752.p 
+# of anchor before : 551 
+# of anchor after out-of-cluster filtering : 183 
+# of anchor after twin filtering : 175 
+# of anchor after adding : 238
+
+Modification of file (79/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-09T04:05:36.211.p 
+# of anchor before : 556 
+# of anchor after out-of-cluster filtering : 169 
+# of anchor after twin filtering : 157 
+# of anchor after adding : 237
+
+Modification of file (80/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-11T02:51:59.443.p 
+# of anchor before : 603 
+# of anchor after out-of-cluster filtering : 199 
+# of anchor after twin filtering : 187 
+# of anchor after adding : 240
+
+Modification of file (81/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-12T02:42:18.317.p 
+# of anchor before : 575 
+# of anchor after out-of-cluster filtering : 194 
+# of anchor after twin filtering : 184 
+# of anchor after adding : 239
+
+Modification of file (82/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-13T04:02:22.157.p 
+# of anchor before : 645 
+# of anchor after out-of-cluster filtering : 210 
+# of anchor after twin filtering : 185 
+# of anchor after adding : 239
+
+Modification of file (83/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-14T01:52:03.475.p 
+# of anchor before : 557 
+# of anchor after out-of-cluster filtering : 184 
+# of anchor after twin filtering : 178 
+# of anchor after adding : 238
+
+
+Modification of file (84/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-15T01:58:11.539.p 
+# of anchor before : 508 
+# of anchor after out-of-cluster filtering : 184 
+# of anchor after twin filtering : 170 
+# of anchor after adding : 238
+
+Modification of file (85/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-18T03:34:14.592.p 
+# of anchor before : 507 
+# of anchor after out-of-cluster filtering : 179 
+# of anchor after twin filtering : 170 
+# of anchor after adding : 238
+
+Modification of file (86/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-19T03:23:59.078.p 
+# of anchor before : 533 
+# of anchor after out-of-cluster filtering : 160 
+# of anchor after twin filtering : 152 
+# of anchor after adding : 239
+
+Modification of file (87/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-20T02:47:26.333.p 
+# of anchor before : 532 
+# of anchor after out-of-cluster filtering : 181 
+# of anchor after twin filtering : 171 
+# of anchor after adding : 237
+
+Modification of file (88/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-23T03:15:45.562.p 
+# of anchor before : 523 
+# of anchor after out-of-cluster filtering : 183 
+# of anchor after twin filtering : 179 
+# of anchor after adding : 239
+
+Modification of file (89/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-01T02:50:24.749.p 
+# of anchor before : 529 
+# of anchor after out-of-cluster filtering : 185 
+# of anchor after twin filtering : 180 
+# of anchor after adding : 238
+
+Modification of file (90/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-03T02:01:49.008.p 
+# of anchor before : 464 
+# of anchor after out-of-cluster filtering : 170 
+# of anchor after twin filtering : 164 
+# of anchor after adding : 239
+
+Modification of file (91/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-04T03:10:49.642.p 
+# of anchor before : 500 
+# of anchor after out-of-cluster filtering : 174 
+# of anchor after twin filtering : 167 
+# of anchor after adding : 238
+
+Modification of file (92/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-05T02:25:28.992.p 
+# of anchor before : 471 
+# of anchor after out-of-cluster filtering : 160 
+# of anchor after twin filtering : 154 
+# of anchor after adding : 239
+
+Modification of file (93/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-07T00:20:36.470.p 
+# of anchor before : 550 
+# of anchor after out-of-cluster filtering : 175 
+# of anchor after twin filtering : 169 
+# of anchor after adding : 240
+
+Modification of file (94/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-09T01:45:36.317.p 
+# of anchor before : 497 
+# of anchor after out-of-cluster filtering : 170 
+# of anchor after twin filtering : 161 
+# of anchor after adding : 240
+
+Modification of file (95/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-10T02:45:47.923.p 
+# of anchor before : 515 
+# of anchor after out-of-cluster filtering : 154 
+# of anchor after twin filtering : 144 
+# of anchor after adding : 239
+
+Modification of file (96/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-13T04:33:37.469.p 
+# of anchor before : 520 
+# of anchor after out-of-cluster filtering : 169 
+# of anchor after twin filtering : 160 
+# of anchor after adding : 238
+
+Modification of file (97/97): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-14T02:19:25.680.p 
+# of anchor before : 540 
+# of anchor after out-of-cluster filtering : 238 
+# of anchor after twin filtering : 238 
+# of anchor after adding : 239
+ [INFO] Table not founded
+ Number of files to reduce 96
+Modification of file (1/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-05T04:34:58.253.p (SNR : 97)
+Modification of file (2/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-26T03:09:29.981.p (SNR : 94)
+Modification of file (3/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-27T03:19:13.872.p (SNR : 93)
+Modification of file (4/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-22T23:52:32.016.p (SNR : 93)
+Modification of file (5/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-09T04:05:36.211.p (SNR : 92)
+Modification of file (6/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-11T20:00:18.634.p (SNR : 91)
+Modification of file (7/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-12T02:42:18.317.p (SNR : 87)
+Modification of file (8/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-30T19:35:17.606.p (SNR : 87)
+Modification of file (9/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-21T03:57:22.608.p (SNR : 86)
+Modification of file (10/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-22T00:12:33.754.p (SNR : 86)
+Modification of file (11/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-29T00:52:52.608.p (SNR : 85)
+Modification of file (12/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-23T03:28:31.411.p (SNR : 85)
+Modification of file (13/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-17T01:25:34.579.p (SNR : 85)
+Modification of file (14/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-23T23:13:21.418.p (SNR : 84)
+Modification of file (15/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-13T04:02:22.157.p (SNR : 84)
+Modification of file (16/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-11T19:57:45.014.p (SNR : 83)
+Modification of file (17/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-11T02:51:59.443.p (SNR : 83)
+Modification of file (18/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-29T20:37:39.590.p (SNR : 82)
+Modification of file (19/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-10T22:23:38.803.p (SNR : 82)
+Modification of file (20/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-30T00:11:19.018.p (SNR : 82)
+Modification of file (21/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-18T04:35:19.853.p (SNR : 81)
+Modification of file (22/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-22T04:31:03.331.p (SNR : 81)
+Modification of file (23/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-20T02:47:26.333.p (SNR : 81)
+Modification of file (24/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-28T01:52:32.160.p (SNR : 80)
+Modification of file (25/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-14T01:52:03.475.p (SNR : 80)
+Modification of file (26/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-24T03:52:42.326.p (SNR : 80)
+Modification of file (27/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-22T04:26:52.944.p (SNR : 80)
+Modification of file (28/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-06T02:00:54.403.p (SNR : 79)
+Modification of file (29/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-23T21:10:59.059.p (SNR : 79)
+Modification of file (30/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-01T19:43:43.306.p (SNR : 79)
+Modification of file (31/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-23T01:54:48.240.p (SNR : 78)
+Modification of file (32/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-19T04:59:30.163.p (SNR : 77)
+Modification of file (33/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-16T02:21:39.427.p (SNR : 77)
+Modification of file (34/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-08-28T23:55:03.302.p (SNR : 76)
+Modification of file (35/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-08T03:18:42.768.p (SNR : 76)
+Modification of file (36/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-05-20T04:24:20.362.p (SNR : 76)
+Modification of file (37/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-08T22:48:05.011.p (SNR : 76)
+Modification of file (38/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-09T01:45:36.317.p (SNR : 75)
+Modification of file (39/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-23T03:15:45.562.p (SNR : 74)
+Modification of file (40/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-07-23T01:22:39.101.p (SNR : 74)
+Modification of file (41/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-08T05:00:40.752.p (SNR : 74)
+Modification of file (42/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-06-15T01:58:11.539.p (SNR : 73)
+Modification of file (43/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-07-01T02:50:24.749.p (SNR : 73)
+Modification of file (44/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-01T21:40:50.650.p (SNR : 73)
+Modification of file (45/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-05-23T04:26:05.683.p (SNR : 73)
+Modification of file (46/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-03-15T05:58:06.211.p (SNR : 72)
+Modification of file (47/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-10-08T20:09:27.792.p (SNR : 72)
+Modification of file (48/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-06-29T02:42:32.227.p (SNR : 71)
+Modification of file (49/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-11-10T20:02:35.405.p (SNR : 71)
+Modification of file (50/96) : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/STACKED/RASSINE_Stacked_spectrum_B1.00_D2024-09-11T22:20:56.630.p (SNR : 69)
+Computation of the intersection of the anchors points, wait ... 
+
+ [STEP INFO] Normalisation diff continuum
+
+ [INFO] RESET OF THE WORKING DIRECTORY YARARA LAUNCHED
+ [INFO] 0 files will deleted
+[32m
+ [CODE LINE] python Rassine_trigger.py -s TOI4499 -i ESPRESSO -a 1 -b 1.0 -d HARPN_3.0.1 -l 0.01 -o /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/[39m
+
+ [INFO] Venting parameters 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [-1, 0.000412373, 0.021757018, 16.4] [39m
+[36m
+ [COMP] RAM used now (-1) : 1.35 Go [39m
+
+ [ERROR] No files found for star : TOI4499 and instrument : HARPN_3.0.1
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN_3.0.1 without reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+ [INFO] Star found in the SIMBAD table
+
+Value after SIMBAD query
+----------------
+
+                           TOI4499
+Simbad_name           TIC120183168
+Sp_type                    Unfound
+Ra                   18 57 26.8230
+Dec                  +39 04 33.810
+Pma                         22.425
+Pmd                         29.132
+Rv_sys                      -34.11
+Mstar                            1
+Rstar                            1
+magU                           NaN
+magB                         11.15
+magV                         10.61
+magR                           NaN
+UB                             NaN
+BV                            0.54
+VR                             NaN
+Dist_pc                     176.19
+Teff                        6356.0
+Log_g                          NaN
+FeH                            NaN
+Ruwe                           1.0
+Age                            4.5
+Vsini                          2.0
+Vmicro                         1.0
+Vmacro                         1.0
+RHK                           -5.0
+SG                             0.7
+Prot                            25
+Pmag                            11
+FWHM                           6.0
+Contrast                       0.5
+EW                             0.0
+CCF_delta                        5
+stellar_template  MARCS_T5750_g4.5
+Contam_BERV                      0
+wave_min                         0
+wave_max                    100000
+FluxD                          0.0
+seasons_t0                       0
+seasons_t1                       0
+RV_rms                         0.0
+ [INFO] Simbad and header (284.3618,39.0761) sky coordinates are compatible (Δtheta = 0.00 arcmin)
+
+ [INFO] Reference name for the search : TIC120183168
+ [INFO] All names of the star : [nan, nan, nan, nan, nan, nan, nan]
+ [INFO] Star missing from the database Valenti_2005
+ [INFO] Star missing from the database Gray_2006
+ [INFO] Star missing from the database Takeda_2007
+ [INFO] Star missing from the database Adibekyan_2012
+ [INFO] Star missing from the database Brewer_2016
+ [INFO] Star missing from the database Hinkel_2017
+ [INFO] Star missing from the database Delgado_2019
+ [INFO] Star missing from the database Delgado_2021
+ [INFO] Star missing from the database GomesDaSilva_2021
+ [INFO] Star missing from the database Soubiran_2022
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Venting sub_dico matching_anchors, number of dico remaining : 2 
+
+
+ [INFO] Venting sub_dico matching_diff, number of dico remaining : 1 
+
+
+ [INFO] Venting key word flux 
+
+
+ [INFO] Venting key word flux_err 
+
+
+ [INFO] Venting key word flux_used 
+
+
+ [INFO] Venting key word continuum_err 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+ [INFO] Flux density 5, 10, 15, 20, 25 :  [0.57 0.7  0.78 0.83 0.87]
+ [INFO] Rough Teff estimation 6199 +/- 300 K
+[33m [WARNING] Sp. type missing from the star info Simbad table.[39m
+ [INFO] The value is set to Sp. = 'G' type since FluxD Teff = 6199 
+
+ [INFO] Selected CCF mask : MagiCat
+ [INFO] Rough RV_sys estimation...
+ [INFO] Selected line set Teff<6500
+ [INFO] Measured values : [-33.09 -33.05 -33.04 -32.98 -31.98]
+ [INFO] Rough RV_sys estimation = -33.04 km/s
+
+ [INFO] Percentage of the spectrum used : 10.2 [%] 
+
+
+ [INFO] FWHM value fitted as 10.01 kms
+
+ [INFO] FWHM value fitted as 10.01 kms
+
+ [INFO] RV_sys value fitted as -33.53 kms
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.01 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 315
+ [INFO] Wave min : 3902 AA | Wave max : 6803 AA
+ [INFO] Percentage of the spectrum used : 12.3 [%] (303478)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 17h50m23s) 
+
+
+ [INFO] Gravity center wavelength = 5009 AA 
+
+
+
+ CCFs computed (Current time 17h50m32s)
+
+ [INFO] CCF velocity step : 574 m/s
+ [INFO] Beta value of GND = 2.45
+ [INFO] SNR CCF continuum median : 785
+ [INFO] Photon noise RV median : 8.82 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.02 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM measured as 10.3 kms
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3313
+ [INFO] Wave min : 3875 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.0 [%] (303478)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ [INFO] CCF mask saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h51m6s) 
+
+
+ [INFO] Gravity center wavelength = 4526 AA 
+
+
+
+ CCFs computed (Current time 17h51m29s)
+
+ [INFO] CCF velocity step : 576 m/s
+ [INFO] Beta value of GND = 1.97
+ [INFO] SNR CCF continuum median : 688
+ [INFO] Photon noise RV median : 7.45 m/s
+ 
+ [INFO] Photon noise RV from calibration : 5.95 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.85']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 10.86 km/s
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 303
+ [INFO] Wave min : 6002 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 11.0 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h51m40s) 
+
+
+ [INFO] Gravity center wavelength = 6274 AA 
+
+
+
+ CCFs computed (Current time 17h51m44s)
+
+ [INFO] CCF velocity step : 469 m/s
+ [INFO] Beta value of GND = 2.11
+ [INFO] SNR CCF continuum median : 664
+ [INFO] Photon noise RV median : 9.72 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.73 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 127
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 303
+ [INFO] Wave min : 6002 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 11.0 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h51m56s) 
+
+
+ [INFO] Gravity center wavelength = 6274 AA 
+
+
+
+ CCFs computed (Current time 17h52m0s)
+
+ [INFO] CCF velocity step : 469 m/s
+ [INFO] Beta value of GND = 2.11
+ [INFO] SNR CCF continuum median : 659
+ [INFO] Photon noise RV median : 9.79 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.78 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 127
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 948
+ [INFO] Wave min : 4885 AA | Wave max : 5867 AA
+ [INFO] Percentage of the spectrum used : 23.8 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h52m8s) 
+
+
+ [INFO] Gravity center wavelength = 5239 AA 
+
+
+
+ CCFs computed (Current time 17h52m17s)
+
+ [INFO] CCF velocity step : 559 m/s
+ [INFO] Beta value of GND = 1.84
+ [INFO] SNR CCF continuum median : 1353
+ [INFO] Photon noise RV median : 3.86 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.12 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 948
+ [INFO] Wave min : 4885 AA | Wave max : 5867 AA
+ [INFO] Percentage of the spectrum used : 23.8 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h52m29s) 
+
+
+ [INFO] Gravity center wavelength = 5239 AA 
+
+
+
+ CCFs computed (Current time 17h52m38s)
+
+ [INFO] CCF velocity step : 559 m/s
+ [INFO] Beta value of GND = 1.84
+ [INFO] SNR CCF continuum median : 1356
+ [INFO] Photon noise RV median : 3.85 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.12 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 107
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 2062
+ [INFO] Wave min : 3875 AA | Wave max : 4885 AA
+ [INFO] Percentage of the spectrum used : 31.1 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h52m46s) 
+
+
+ [INFO] Gravity center wavelength = 4245 AA 
+
+
+
+ CCFs computed (Current time 17h52m54s)
+
+ [INFO] CCF velocity step : 687 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 502
+ [INFO] Photon noise RV median : 10.09 m/s
+ 
+ [INFO] Photon noise RV from calibration : 8.02 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 87
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 2062
+ [INFO] Wave min : 3875 AA | Wave max : 4885 AA
+ [INFO] Percentage of the spectrum used : 31.1 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h53m7s) 
+
+
+ [INFO] Gravity center wavelength = 4245 AA 
+
+
+
+ CCFs computed (Current time 17h53m16s)
+
+ [INFO] CCF velocity step : 687 m/s
+ [INFO] Beta value of GND = 2.02
+ [INFO] SNR CCF continuum median : 515
+ [INFO] Photon noise RV median : 9.84 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.82 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 87
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3313
+ [INFO] Wave min : 3875 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.0 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h53m26s) 
+
+
+ [INFO] Gravity center wavelength = 4526 AA 
+
+
+
+ CCFs computed (Current time 17h53m49s)
+
+ [INFO] CCF velocity step : 576 m/s
+ [INFO] Beta value of GND = 1.97
+ [INFO] SNR CCF continuum median : 688
+ [INFO] Photon noise RV median : 7.45 m/s
+ 
+ [INFO] Photon noise RV from calibration : 5.95 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3313
+ [INFO] Wave min : 3875 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.0 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h54m4s) 
+
+
+ [INFO] Gravity center wavelength = 4526 AA 
+
+
+
+ CCFs computed (Current time 17h54m27s)
+
+ [INFO] CCF velocity step : 576 m/s
+ [INFO] Beta value of GND = 1.97
+ [INFO] SNR CCF continuum median : 703
+ [INFO] Photon noise RV median : 7.30 m/s
+ 
+ [INFO] Photon noise RV from calibration : 5.83 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+ [INFO] Following spectrum indices will be flaged (anomalous_ccf):  [60 93]
+ [INFO] Number of spectrum flaged : 2 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+ [INFO] Modification of the files to cancel the secular acceleration
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 315
+ [INFO] Wave min : 3902 AA | Wave max : 6803 AA
+ [INFO] Percentage of the spectrum used : 12.3 [%] (303478)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 17h54m47s) 
+
+
+ [INFO] Gravity center wavelength = 5009 AA 
+
+
+
+ CCFs computed (Current time 17h54m56s)
+
+ [INFO] CCF velocity step : 574 m/s
+ [INFO] Beta value of GND = 2.45
+ [INFO] SNR CCF continuum median : 785
+ [INFO] Photon noise RV median : 8.82 m/s
+ 
+ [INFO] Photon noise RV from calibration : 7.02 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.34']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 10.59 km/s
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3313
+ [INFO] Wave min : 3875 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 69.0 [%] (303478)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN_3.0.1/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 17h55m9s) 
+
+
+ [INFO] Gravity center wavelength = 4526 AA 
+
+
+
+ CCFs computed (Current time 17h55m31s)
+
+ [INFO] CCF velocity step : 576 m/s
+ [INFO] Beta value of GND = 1.97
+ [INFO] SNR CCF continuum median : 688
+ [INFO] Photon noise RV median : 7.45 m/s
+ 
+ [INFO] Photon noise RV from calibration : 5.95 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.85']  % (unreliable values = 0)
+
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                 p        k        e     peri    long       t0
+planet 1  145.7191  129.292  0.35529  295.548  38.355  55500.0
+ [INFO] RV photonic precision updated to 5.95 m/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] 2 Spectra under SNR 35 flagged
+ [INFO] 0 Spectra under SNR 24 supressed
+ [INFO] Following spectrum indices will be flaged (low_snr0):  [60 93]
+ [INFO] Number of spectrum flaged : 2 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+ [INFO] Zscale color scaled to : 0.033
+ [INFO] Following spectrum indices will be flaged (doubtful_spectra):  [60 93]
+ [INFO] Number of spectrum flaged : 2 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [0, 0.271519877, 4.477609959, 16.7] [39m
+[36m
+ [COMP] RAM used now (0) : 1.75 Go [39m
+
+ Compute bolometric constant
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+Maximum 2 orders overlapped
+
+Encoding pixels and orders by R2 to R mapping
+
+
+ Add flux errors
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BERV SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+---- DICO matching_diff used ----
+ [INFO] Nb bins full : 10
+
+ Compute activity proxy
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ Saving activity proxies...
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from YARARA
+ [INFO] FWHM = 10.30 km/s
+ [WARNING] No master spectrum yet! Switch for highest SNR observation.
+
+ [INFO] Contrast Z = 3.292 | EW = 338.7 mA
+
+ [INFO] Percentage of the spectrum used : 2.8 [%] 
+
+
+ [INFO] Contrast FeIU = 4.315 kms | EW = 92.7 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 1.425 kms | EW = 31.4 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.440 kms | EW = 47.4 mA
+
+ [INFO] Percentage of the spectrum used : 1.9 [%] 
+
+
+ [INFO] Contrast TiI = 0.901 kms | EW = 19.0 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast VI = 0.542 kms | EW = 10.8 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast MnI = 3.659 kms | EW = 62.5 mA
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 0.709 kms | EW = 11.6 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.575 kms | EW = 27.3 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.511 kms | EW = 10.2 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast NiI = 2.043 kms | EW = 42.6 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.485 kms | EW = 9.4 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.042 kms | EW = 84.1 mA
+
+ [INFO] Percentage of the spectrum used : 2.5 [%] 
+
+
+ [INFO] Contrast SiI = 1.794 kms | EW = 37.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 6.317 kms | EW = 98.4 mA
+
+ [INFO] Percentage of the spectrum used : 29.4 [%] 
+
+
+ [INFO] Contrast CaH = 0.107 kms | EW = 2.2 mA
+
+ [INFO] Percentage of the spectrum used : 38.0 [%] 
+
+
+ [INFO] Contrast LiI = 3.281 kms | EW = 73.4 mA
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.27 0.5  0.68 0.26 4.31 1.42 2.44 0.9  0.54 3.66 0.71 1.57 0.11 0.03]
+ [INFO] Effective temperature = 5943 +/- 70 K
+ [INFO] Metallicity [Fe/H] = -0.04 +/- 0.07 dex
+ [INFO] Log(g) = 4.38 +/- 0.07 dex
+ [INFO] Ms = 1.04 +/- 0.02 Msol
+ [INFO] Rs = 1.05 +/- 0.08 Rsol
+ [INFO] BV = 0.61 +/- 0.02
+ [INFO] Vmic = 1.1 km/s 
+ [INFO] Vmac = 3.0 km/s 
+ [INFO] Atmospheric model set to : ATLAS_T5900_g4.4
+
+ Make SNR statistics figure
+count    96.000000
+mean     69.864583
+std      13.177029
+min      32.000000
+25%      59.750000
+50%      71.000000
+75%      80.000000
+max      97.000000
+Name: snr, dtype: float64
+
+ Make DRS RV summary figure
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : DESCRIPTION DATASET BINNING STATISTIC ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] YARARA magnitude : 10.91 vs. SIMBAD: 10.61
+ [ERROR] Cannot access the GAIA servor
+[33m
+ [WARNING] Star TOI4499 not found in the transits.csv table[39m
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ Crop spectra
+ [INFO] Minimum wavelength such than SNR>1 defined at 3878.24 AA
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : SPECTRA CROPING ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+Continuum_matching_anchors.npy modified
+Continuum_matching_diff.npy modified
+Flux_flux.npy modified
+Flux_flux_err.npy modified
+Flux_flux_used.npy modified
+Flux_continuum_err.npy modified
+
+ [INFO] Venting sub_dico matching_anchors, number of dico remaining : 2 
+
+
+ [INFO] Venting sub_dico matching_diff, number of dico remaining : 1 
+
+
+ [INFO] Venting key word flux 
+
+
+ [INFO] Venting key word flux_err 
+
+
+ [INFO] Venting key word flux_used 
+
+
+ [INFO] Venting key word continuum_err 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION MAD ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_diff used ----
+
+ [INFO] K-sigma = 2.0 | K-mad = 2.0
+ Computation of the new continua, wait ... 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_diff used ----
+
+ [INFO] FWHM of tellurics : 3.0 km/s
+
+ [INFO] 96 spectra inside the specified temporal range can be used for the median
+
+ [INFO] 94 spectra in the final master sample
+ [INFO] Checking s1d products...
+
+ [INFO] YV0 reduction:
+ [INFO] Instrument HARPN_3.0.1 found for YV0
+
+ [INFO] YV1 reduction:
+
+ [INFO] YV2 reduction:
+
+
+ [INFO] Percent always contaminated metric1 : 1.979 %
+
+ [INFO] Percent always contaminated metric2 : 0.015 %
+  [None, 50]
+  (296501,) (94, 296501) (296501,) ()
+ [INFO] Removing null values of the spectrum
+[32m
+ [CODE LINE] python Animation_ID.py -s TOI4499 -i HARPN_3.0.1[39m
+ [INFO] RASSINE and initialization correctly up to the end !
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [1, 0.616572493, 4.031582087, 16.9] [39m
+[36m
+ [COMP] RAM used now (1) : 2.65 Go [39m
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 11m 42s 
+ ==============================================================================
+[39m

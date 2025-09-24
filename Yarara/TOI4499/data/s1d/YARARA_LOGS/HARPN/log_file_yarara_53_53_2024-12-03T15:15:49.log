@@ -1,0 +1,32 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.27 0.51 0.66 0.26 4.28 1.31 2.46 0.87 0.52 3.71 0.71 1.59 0.11 0.03]
+ [INFO] Effective temperature = 5912 +/- 70 K
+ [INFO] Metallicity [Fe/H] = -0.07 +/- 0.07 dex
+ [INFO] Log(g) = 4.40 +/- 0.07 dex
+ [INFO] Ms = 1.03 +/- 0.02 Msol
+ [INFO] Rs = 1.03 +/- 0.08 Rsol
+ [INFO] BV = 0.62 +/- 0.02
+ [INFO] Vmic = 1.1 km/s 
+ [INFO] Vmac = 2.9 km/s 
+ [INFO] Atmospheric model set to : ATLAS_T5900_g4.4

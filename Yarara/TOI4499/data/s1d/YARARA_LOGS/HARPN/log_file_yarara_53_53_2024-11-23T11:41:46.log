@@ -1,0 +1,56 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.53 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 11h42m55s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 11h43m9s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 1948
+ [INFO] Photon noise RV median : 2.70 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.20 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.38']  % (unreliable values = 0)
+
+[32m
+ [CODE LINE] python Animation_ID.py -s TOI4499 -i HARPN[39m

@@ -1,0 +1,4962 @@
+Star being reduced : TOI4499
+[33m
+[INFO] Stellar effective temperature : 5978 
+[37m
+[33m
+[INFO] Importation of the high SNR spectrum : LOADING 
+[37m
+[33m
+[INFO] Importation of the high SNR spectrum : DONE 
+[37m
+[33m
+[INFO] Computation of all the local extrema in the spectrum : LOADING 
+[37m
+[33m
+[INFO] Computation of all the local extrema in the spectrum : DONE 
+[37m
+[33m
+[INFO] Number of lines : 2700[37m
+[33m
+[INFO] Number of lines : 2272[37m
+[33m
+[INFO] Nb lines rejected by exclusion regions : 0 
+[37m
+[33m
+[INFO] Number of lines : 2272[37m
+[33m
+[INFO] Computation of all the local extrema in the spectrum : DONE 
+[37m
+[33m
+[INFO] Computation of morphological parameters on each line : LOADING 
+[37m
+[33m
+[INFO] Computation of morphological parameters on each line : DONE 
+[37m
+[33m
+[INFO] Number of lines : 2272[37m
+[33m
+[INFO] Computation of the telluric contamination : LOADING 
+[37m
+[33m
+[INFO] Number of lines : 2272[37m
+[33m
+[INFO] Computation of the telluric contamination : DONE 
+[37m
+[33m
+[INFO] The table has been saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p 
+[37m
+[33m
+[INFO] Number of lines : 2272[37m
+[33m
+[INFO] Computation of the telluric contamination : DONE 
+[37m
+[33m
+[INFO] The table has been saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p and copied in /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/intermediate_kitcat_mask_TOI4499.p 
+[37m
+[33m
+[INFO] The table has been saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p 
+[37m
+[33m
+[INFO] Your table is ready !
+[37m
+[33m
+[INFO] The table has been saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_cleaned_mask_TOI4499.p 
+[37m
+[33m
+[INFO] The mask has been saved under : /srv/scratch/cretigni/Python/MASK_CCF/kitcat_cleaned_TOI4499.txt 
+[37m
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h14m12s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h14m43s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2079
+ [INFO] Photon noise RV median : 2.53 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+ [INFO] Nb spectra used 56/56
+
+ [INFO] Number of files used for the stacking : 56 over 56
+
+ [INFO] Master spectra snr : 548
+
+ BERV mean : -4.17 [km/s]
+[33m [WARNING] Correction map matching_oxy_bands does not exist ![39m
+ Kitcat spectrum for star TOI4499 created
+
+ Run the following code :
+
+python KitCat.py -s TOI4499 -i HARPN -t 5978 -b 3878.27 -F 10.3 -v 10 -k 10
+[32m
+ [CODE LINE] python KitCat.py -s TOI4499 -i HARPN -t 5978 -b 3878.27 -F 10.3 -v 10 -k 10[39m
+ [INFO] Nb lines in 4.0-sigma KDE contour : 2210 (100.0%)
+ [INFO] Nb lines in 3.5-sigma KDE contour : 2210 (100.0%)
+ [INFO] Nb lines in 3.0-sigma KDE contour : 2195 (99.3%)
+ [INFO] Nb lines in 2.5-sigma KDE contour : 2134 (96.6%)
+[32m [INFO] Nb lines in 2.0-sigma KDE contour : 1950 (88.2%)[39m
+ [INFO] Nb lines in 1.5-sigma KDE contour : 1613 (73.0%)
+ [INFO] Nb lines in 1.0-sigma KDE contour : 1115 (50.5%)
+ [INFO] Lines after vs. before (1645 vs. 2026) over 2210 lines
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 49.7 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ [INFO] CCF mask saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h18m44s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h19m8s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1529
+ [INFO] Photon noise RV median : 2.78 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.27 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.18']  % (unreliable values = 0)
+
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h19m23s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h19m54s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2079
+ [INFO] Photon noise RV median : 2.53 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.06 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 105
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+ [INFO] RV photonic precision updated to 2.27 m/s
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [16, 0.255628286, 4.198126795, 13.9] [39m
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h20m25s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h21m43s)
+
+ [INFO] CCF velocity step : 192 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2123
+ [INFO] Photon noise RV median : 2.47 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.01 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 11.08 km/s
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 294
+ [INFO] Wave min : 3902 AA | Wave max : 6803 AA
+ [INFO] Percentage of the spectrum used : 11.8 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 16h22m13s) 
+
+
+ [INFO] Gravity center wavelength = 5030 AA 
+
+
+
+ CCFs computed (Current time 16h22m27s)
+
+ [INFO] CCF velocity step : 191 m/s
+ [INFO] Beta value of GND = 2.35
+ [INFO] SNR CCF continuum median : 983
+ [INFO] Photon noise RV median : 7.97 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.36 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.33']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 10.50 km/s
+
+ [INFO] FWHM: 10.30 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.4 kms
+
+ [INFO] Nb lines in the CCF mask : 842
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_cleaned_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 842
+ [INFO] Wave min : 3901 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 30.4 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ [INFO] CCF mask saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_cleaned_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h22m58s) 
+
+
+ [INFO] Gravity center wavelength = 4802 AA 
+
+
+
+ CCFs computed (Current time 16h23m33s)
+
+ [INFO] CCF velocity step : 191 m/s
+ [INFO] Beta value of GND = 2.38
+ [INFO] SNR CCF continuum median : 1272
+ [INFO] Photon noise RV median : 3.47 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.82 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.19']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 10.80 km/s
+ [INFO] Calibration product used : Calib_HARPN_GKM_vsini_HD10700.p
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Garfield.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 887
+ [INFO] Wave min : 4112 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 32.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Garfield.fits
+
+ Computing CCFs (Current time 16h23m50s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 16h24m33s)
+
+ [INFO] CCF velocity step : 187 m/s
+ [INFO] Beta value of GND = 2.66
+[33m 
+ [WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 1822
+ [INFO] Photon noise RV median : 5.25 m/s
+ 
+ [INFO] Photon noise RV from calibration : 4.22 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 345
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.15']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 9.83 km/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Accuracy uncertainties = 81 m/s
+ [INFO] Precision uncertainties = 35 m/s
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Kitty.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 1180
+ [INFO] Wave min : 4256 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 40.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Kitty.fits
+
+ Computing CCFs (Current time 16h24m52s) 
+
+
+ [INFO] Gravity center wavelength = 5345 AA 
+
+
+
+ CCFs computed (Current time 16h25m44s)
+
+ [INFO] CCF velocity step : 184 m/s
+ [INFO] Beta value of GND = 2.84
+[33m 
+ [WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 2060
+ [INFO] Photon noise RV median : 8.00 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.38 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 351
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.10']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 9.56 km/s
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Accuracy uncertainties = 81 m/s
+ [INFO] Precision uncertainties = 65 m/s
+ [INFO] v sin i = 6.26 +/- 0.10 km/s
+
+ FWHM star : 10.80 km/s 
+ FWHM inst : 3.40 km/s 
+ V_microturb : 1.16 km/s 
+ Vsini : 6.05 km/s
+ [INFO] Number of lines used : 31
+ [INFO] vsini= 6.66 km/s for element 6000_6200_Fe1
+ [INFO] Number of lines used : 30
+ [INFO] vsini= 6.88 km/s for element 6200_6400_Fe1
+ [INFO] Number of lines used : 23
+ [INFO] vsini= 6.44 km/s for element 6400_6600_Fe1
+ [INFO] Number of lines used : 23
+ [INFO] vsini= 7.32 km/s for element 6600_6800_Fe1
+ [INFO] Number of lines used : 107
+ [INFO] vsini= 6.66 km/s for element 6000_6800_Fe1
+ [INFO] Number of lines used : 25
+ [INFO] vsini= 6.66 km/s for element 6000_6800_Ni1
+ [INFO] Number of lines used : 11
+ [INFO] vsini= 7.54 km/s for element 6000_6800_V1
+ [INFO] vsini = 6.24 [6.14 - 6.35] km/s
+ [INFO] Prot estimated = 8.3 [8.1 - 8.5] days (if i=90°)
+
+ [INFO] Mamajek+08 Gyrochronology with Prot and BV
+ [INFO] BV found by YARARA : 0.60
+ [INFO] Prot found by VSINI : 7.2 days
+ [INFO] Log Age estimated 8.75 +/- 0.34 yr
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [17, 1.402568872, 2.7824406, 12.3] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+
+ Saving activity proxies...
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[33m [WARNING] Skeleton criterion not satisfied ! Metal-rich or poor stars, giants ?[39m
+ [INFO] Effective temperature = 5374 +/- nan K
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+RV_sys       -33.54
+Teff         5975.0
+Log_g          4.42
+Feh           -0.06
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+SNR            72.0
+Nb_night       56.0
+Name: 0, dtype: object
+
+ [INFO] pca_scikit launched with 5 iterations 
+
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] sample size after vs before (3132/291200)=1% 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+RV_sys       -33.54
+Teff         5975.0
+Log_g          4.42
+Feh           -0.06
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+SNR            72.0
+Nb_night       56.0
+Name: 0, dtype: object
+
+ [INFO] pca_scikit launched with 5 iterations 
+
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] sample size after vs before (2919/291200)=1% 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+RV_sys       -33.54
+Teff         5975.0
+Log_g          4.42
+Feh           -0.06
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+SNR            72.0
+Nb_night       56.0
+Name: 0, dtype: object
+
+ [INFO] pca_scikit launched with 5 iterations 
+
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] PCA on 56 x 5200 data
+ [INFO] sample size after vs before (2916/291200)=1% 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+RV_sys       -33.54
+Teff         5975.0
+Log_g          4.42
+Feh           -0.06
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+SNR            72.0
+Nb_night       56.0
+Name: 0, dtype: object
+
+ [INFO] pca_scikit launched with 5 iterations 
+
+ [INFO] PCA on 56 x 800 data
+ [INFO] PCA on 56 x 800 data
+ [INFO] PCA on 56 x 800 data
+ [INFO] PCA on 56 x 800 data
+ [INFO] PCA on 56 x 800 data
+ [INFO] sample size after vs before (274/44800)=1% 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+RV_sys       -33.54
+Teff         5975.0
+Log_g          4.42
+Feh           -0.06
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+SNR            72.0
+Nb_night       56.0
+Name: 0, dtype: object
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Significance of the signal Z = 1.08
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 842
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_cleaned_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 842
+ [INFO] Wave min : 3901 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 31.8 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_cleaned_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h34m56s) 
+
+
+ [INFO] Gravity center wavelength = 4802 AA 
+
+
+
+ CCFs computed (Current time 16h35m39s)
+
+ [INFO] CCF velocity step : 191 m/s
+ [INFO] Beta value of GND = 2.39
+ [INFO] SNR CCF continuum median : 1280
+ [INFO] Photon noise RV median : 3.45 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.80 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 333
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.23']  % (unreliable values = 0)
+
+ [INFO] WPCA on 56 x 167 data
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+ [INFO] Creation of the SRF Kitcat spectrum with RV_sys = -33.54 km/s
+ [INFO] File saved under :  /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/WORKSPACE/Analyse_spectroscopy.p
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [18, 0.854617125, 2.084828994, 12.8] [39m
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 311
+ [INFO] Wave min : 5857 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 12.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h36m6s) 
+
+
+ [INFO] Gravity center wavelength = 6240 AA 
+
+
+
+ CCFs computed (Current time 16h36m12s)
+
+ [INFO] CCF velocity step : 475 m/s
+ [INFO] Beta value of GND = 2.06
+ [INFO] SNR CCF continuum median : 732
+ [INFO] Photon noise RV median : 8.67 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.91 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 135
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 311
+ [INFO] Wave min : 5857 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 12.0 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h36m25s) 
+
+
+ [INFO] Gravity center wavelength = 6240 AA 
+
+
+
+ CCFs computed (Current time 16h36m31s)
+
+ [INFO] CCF velocity step : 475 m/s
+ [INFO] Beta value of GND = 2.06
+ [INFO] SNR CCF continuum median : 739
+ [INFO] Photon noise RV median : 8.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.85 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 135
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 950
+ [INFO] Wave min : 4877 AA | Wave max : 5855 AA
+ [INFO] Percentage of the spectrum used : 25.1 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h36m40s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 16h36m52s)
+
+ [INFO] CCF velocity step : 560 m/s
+ [INFO] Beta value of GND = 1.82
+ [INFO] SNR CCF continuum median : 1477
+ [INFO] Photon noise RV median : 3.55 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.88 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 115
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 950
+ [INFO] Wave min : 4877 AA | Wave max : 5855 AA
+ [INFO] Percentage of the spectrum used : 25.1 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h37m5s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 16h37m17s)
+
+ [INFO] CCF velocity step : 560 m/s
+ [INFO] Beta value of GND = 1.82
+ [INFO] SNR CCF continuum median : 1484
+ [INFO] Photon noise RV median : 3.53 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.86 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 115
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1988
+ [INFO] Wave min : 3901 AA | Wave max : 4876 AA
+ [INFO] Percentage of the spectrum used : 31.3 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h37m26s) 
+
+
+ [INFO] Gravity center wavelength = 4256 AA 
+
+
+
+ CCFs computed (Current time 16h37m38s)
+
+ [INFO] CCF velocity step : 686 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1246
+ [INFO] Photon noise RV median : 4.11 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.33 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 93
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1988
+ [INFO] Wave min : 3901 AA | Wave max : 4876 AA
+ [INFO] Percentage of the spectrum used : 31.3 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h37m51s) 
+
+
+ [INFO] Gravity center wavelength = 4256 AA 
+
+
+
+ CCFs computed (Current time 16h38m3s)
+
+ [INFO] CCF velocity step : 686 m/s
+ [INFO] Beta value of GND = 2.02
+ [INFO] SNR CCF continuum median : 1253
+ [INFO] Photon noise RV median : 4.09 m/s
+ 
+ [INFO] Photon noise RV from calibration : 3.31 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 93
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h38m16s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h38m49s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2029
+ [INFO] Photon noise RV median : 2.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.11 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h39m6s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h39m38s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2070
+ [INFO] Photon noise RV median : 2.54 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.07 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h39m56s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h41m20s)
+
+ [INFO] CCF velocity step : 192 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 1937
+ [INFO] Photon noise RV median : 2.70 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.20 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 333
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.43']  % (unreliable values = 0)
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h41m37s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h42m40s)
+
+ [INFO] CCF velocity step : 191 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1516
+ [INFO] Photon noise RV median : 2.80 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.28 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 333
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.19']  % (unreliable values = 0)
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+[33m [WARNING] Correction map matching_activity does not exist ![39m
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h42m57s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h43m59s)
+
+ [INFO] CCF velocity step : 191 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1516
+ [INFO] Photon noise RV median : 2.80 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.28 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 333
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.19']  % (unreliable values = 0)
+
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h44m17s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h44m49s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2029
+ [INFO] Photon noise RV median : 2.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.11 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_smooth analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h45m2s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h45m34s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2028
+ [INFO] Photon noise RV median : 2.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.12 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_psf analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h45m47s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h46m19s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2055
+ [INFO] Photon noise RV median : 2.56 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.09 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h46m32s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h47m4s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2018
+ [INFO] Photon noise RV median : 2.60 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.13 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_oxygen analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h47m16s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h47m49s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2023
+ [INFO] Photon noise RV median : 2.60 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.12 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_telluric analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h48m1s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h48m34s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2019
+ [INFO] Photon noise RV median : 2.60 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.12 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_blaze analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h48m47s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h49m19s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 1987
+ [INFO] Photon noise RV median : 2.65 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.16 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_fourier analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h49m31s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h50m4s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2029
+ [INFO] Photon noise RV median : 2.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.11 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_cosmics analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h50m17s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h50m49s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 1978
+ [INFO] Photon noise RV median : 2.66 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.17 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h51m2s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h51m34s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 1918
+ [INFO] Photon noise RV median : 2.74 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.23 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico without color correction analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h51m47s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h52m20s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.92
+ [INFO] SNR CCF continuum median : 1835
+ [INFO] Photon noise RV median : 2.87 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.34 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+[33m [WARNING] Correction map matching_activity does not exist ![39m
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 71.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 16h52m32s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h53m5s)
+
+ [INFO] CCF velocity step : 575 m/s
+ [INFO] Beta value of GND = 1.93
+ [INFO] SNR CCF continuum median : 2029
+ [INFO] Photon noise RV median : 2.59 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.11 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h53m17s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h53m41s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1487
+ [INFO] Photon noise RV median : 2.86 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.33 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_smooth analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h53m52s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h54m18s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1486
+ [INFO] Photon noise RV median : 2.86 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.33 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_psf analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h54m29s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h54m53s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1483
+ [INFO] Photon noise RV median : 2.87 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.34 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h55m5s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h55m30s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1509
+ [INFO] Photon noise RV median : 2.82 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.30 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_oxygen analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h55m42s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h56m6s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1512
+ [INFO] Photon noise RV median : 2.81 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.29 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_telluric analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h56m18s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h56m43s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1511
+ [INFO] Photon noise RV median : 2.82 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.29 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_blaze analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h56m54s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h57m17s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1483
+ [INFO] Photon noise RV median : 2.87 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.34 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_fourier analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h57m28s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h57m52s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1487
+ [INFO] Photon noise RV median : 2.86 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.33 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_cosmics analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h58m2s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h58m26s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1470
+ [INFO] Photon noise RV median : 2.90 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.36 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h58m36s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h59m0s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1435
+ [INFO] Photon noise RV median : 2.96 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.41 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ ------ 
+ Dico without color correction analysing 
+ ------ 
+
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h59m10s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 16h59m35s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1190
+ [INFO] Photon noise RV median : 3.58 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.91 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.80 kms
+ [INFO] RV range updated to : 32.0 kms
+ [INFO] RV borders updated to : 21.0 kms
+ [INFO] BISSPAN borders updated to : 3.6 kms
+
+ [INFO] Nb lines in the CCF mask : 1645
+ [INFO] RV sys : -33.54 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KITCAT/kitcat_mask_TOI4499.p
+
+ [INFO] Checking of the lines SNR...
+[33m [WARNING] Correction map matching_activity does not exist ![39m
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 1644
+ [INFO] Wave min : 3903 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 51.2 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_kitcat_mask_TOI4499.fits
+
+ Computing CCFs (Current time 16h59m45s) 
+
+
+ [INFO] Gravity center wavelength = 4822 AA 
+
+
+
+ CCFs computed (Current time 17h0m8s)
+
+ [INFO] CCF velocity step : 573 m/s
+ [INFO] Beta value of GND = 2.03
+ [INFO] SNR CCF continuum median : 1487
+ [INFO] Photon noise RV median : 2.86 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.33 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 111
+
+ [INFO] Summary table updated
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [19, 0.145825143, 2.824658728, 10.2] [39m
+
+
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+sub dico matching_diff being processed...
+sub dico matching_cosmics being processed...
+sub dico matching_blaze being processed...
+sub dico matching_telluric being processed...
+sub dico matching_oxygen being processed...
+sub dico matching_pca being processed...
+sub dico matching_psf being processed...
+sub dico matching_fourier being processed...
+sub dico matching_smooth being processed...
+sub dico matching_mad being processed...
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [20, 0.140135033, 1.516264444, 10.5] [39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [21, 1.3301e-05, 0.000691109, 10.5] [39m
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+ [INFO] LBL for order 0 being extracted...
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+ [INFO] LBL for order 0 being extracted...
+
+ ------ 
+ Dico matching_psf analysing 
+ ------ 
+
+ [INFO] LBL for order 0 being extracted...
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+ [INFO] LBL for order 0 being extracted...
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+
+ [INFO] RV rms : 21.08 m/s
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+
+ [INFO] RV rms : 20.97 m/s
+
+ ------ 
+ Dico matching_psf analysing 
+ ------ 
+
+
+ [INFO] RV rms : 11.91 m/s
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ [INFO] RV rms : 13.44 m/s
+['matching_diff' 'matching_pca' 'matching_psf' 'matching_mad']
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+ [INFO] LBL ITER for order 0 being extracted...
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+ [INFO] LBL ITER for order 0 being extracted...
+
+ ------ 
+ Dico matching_psf analysing 
+ ------ 
+
+ [INFO] LBL ITER for order 0 being extracted...
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+ [INFO] LBL ITER for order 0 being extracted...
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+
+ [INFO] RV rms : 13.23 m/s
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+
+ [INFO] RV rms : 12.80 m/s
+
+ ------ 
+ Dico matching_psf analysing 
+ ------ 
+
+
+ [INFO] RV rms : 11.57 m/s
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ [INFO] RV rms : 11.32 m/s
+
+ [INFO] Nb lines in the mask : 2210
+
+ [INFO] Weight of the mask : 707
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [22, 0.216436185, 3.115723442, 9.9] [39m
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+ [INFO] DBD for order 0 being extracted...
+Nb lines rejected : 1
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+ [INFO] DBD for order 0 being extracted...
+Nb lines rejected : 0
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+ [INFO] DBD for order 0 being extracted...
+Nb lines rejected : 0
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [23, 0.024213526, 1.369998519, 10.3] [39m
+ Production of the grid for asymmetry criterion
+ Production of the master library between -100 and +100 m/s (order 0)
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ ------ 
+ Dico matching_pca analysing 
+ ------ 
+
+[33m
+[WARNING] The RV is out of the calibration curve range[39m
+
+ ------ 
+ Dico matching_diff analysing 
+ ------ 
+
+[33m
+[WARNING] The RV is out of the calibration curve range[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [24, 0.05410696, 4.288378419, 12.5] [39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [25, 1.1572e-05, 0.000692773, 12.5] [39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [26, 1.1085e-05, 0.000693099, 12.5] [39m
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+ [INFO] LBL for order 0 being extracted...
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ [INFO] RV rms : 13.44 m/s
+['matching_mad']
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+ [INFO] LBL ITER for order 0 being extracted...
+
+ ------ 
+ Dico matching_mad analysing 
+ ------ 
+
+
+ [INFO] RV rms : 11.32 m/s
+
+ [INFO] Keplerians models not found for sub dico matching_mad
+
+RMS : old (11.54 m/s) vs new (11.90 m/s)
+
+ ------ 
+ Dico matching_morpho analysing 
+ ------ 
+
+
+ [INFO] RV rms : 11.90 m/s
+
+ [INFO] Keplerians models not found for sub dico matching_mad
+
+RMS : old (11.33 m/s) vs new (11.55 m/s)
+
+ ------ 
+ Dico matching_morpho analysing 
+ ------ 
+
+
+ [INFO] RV rms : 11.55 m/s
+Nb lines used : 0
+Nb lines used : 2109
+Nb lines used : 2109
+Nb lines used : 0
+Nb lines used : 2109
+Nb lines used : 2109
+Nb lines used : 0
+Nb lines used : 2109
+Nb lines used : 2109
+
+ [INFO] Nb 1-year significant lines : 0 (n=0% / w=0%)
+
+ [INFO] Nb valid lines : 2109 (n=95% / w=99%)
+
+ Retropropagation of the valid lines into previous sub_dico...
+Nb lines used : 0
+Nb lines used : 2062
+Nb lines used : 2062
+Nb lines used : 0
+Nb lines used : 2062
+Nb lines used : 2062
+Nb lines used : 0
+Nb lines used : 2062
+Nb lines used : 2062
+
+ [INFO] Nb 1-year significant lines : 0 (n=0% / w=0%)
+
+ [INFO] Nb valid lines : 2124 (n=96% / w=100%)
+
+ Retropropagation of the valid lines into previous sub_dico...
+
+ [INFO] Dictionnary selected for CCF proxy : matching_diff
+
+ [INFO] Mask selected for CCF proxy : CCF_G2
+
+ [INFO] Dictionnary selected for CCF proxy : matching_morpho
+
+ [INFO] Mask selected for CCF proxy : LBL_kitcat_mask_TOI4499
+
+ [INFO] Dictionnary selected for CCF proxy : matching_diff
+
+ [INFO] Mask selected for CCF proxy : CCF_G2
+
+ [INFO] Dictionnary selected for CCF proxy : matching_morpho
+
+ [INFO] Mask selected for CCF proxy : LBL_kitcat_mask_TOI4499
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [27, 0.181064634, 2.855501191, 10.2] [39m
+---- MASK : CCF_G2 ----
+---- MASK : CCF_kitcat_mask_TOI4499 ----
+---- MASK : LBL_ITER_kitcat_mask_TOI4499 ----
+---- MASK : LBL_kitcat_mask_TOI4499 ----
+ ------ 
+ Dico matching_mad imported (last modif : 2024-11-29T16:44:52.724316) 
+ ------ 
+
+ ------ 
+ Dico matching_smooth imported (last modif : 2024-11-29T16:45:37.884510) 
+ ------ 
+
+ ------ 
+ Dico matching_fourier imported (last modif : 2024-11-29T16:50:07.816815) 
+ ------ 
+
+ ------ 
+ Dico matching_psf imported (last modif : 2024-11-29T16:46:22.763561) 
+ ------ 
+
+ ------ 
+ Dico matching_pca imported (last modif : 2024-11-29T16:47:07.327838) 
+ ------ 
+
+ ------ 
+ Dico matching_oxygen imported (last modif : 2024-11-29T16:47:52.344856) 
+ ------ 
+
+ ------ 
+ Dico matching_telluric imported (last modif : 2024-11-29T16:48:37.422740) 
+ ------ 
+
+ ------ 
+ Dico matching_blaze imported (last modif : 2024-11-29T16:49:22.362935) 
+ ------ 
+
+ ------ 
+ Dico matching_cosmics imported (last modif : 2024-11-29T16:50:52.729719) 
+ ------ 
+
+ ------ 
+ Dico matching_diff imported (last modif : 2024-11-29T16:51:37.281092) 
+ ------ 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ ------ 
+ Dico matching_mad imported (last modif : 2024-11-29T16:53:44.836649) 
+ ------ 
+
+ ------ 
+ Dico matching_smooth imported (last modif : 2024-11-29T16:54:21.214683) 
+ ------ 
+
+ ------ 
+ Dico matching_fourier imported (last modif : 2024-11-29T16:57:54.826233) 
+ ------ 
+
+ ------ 
+ Dico matching_psf imported (last modif : 2024-11-29T16:54:56.797592) 
+ ------ 
+
+ ------ 
+ Dico matching_pca imported (last modif : 2024-11-29T16:55:33.636436) 
+ ------ 
+
+ ------ 
+ Dico matching_oxygen imported (last modif : 2024-11-29T16:56:10.144015) 
+ ------ 
+
+ ------ 
+ Dico matching_telluric imported (last modif : 2024-11-29T16:56:46.755867) 
+ ------ 
+
+ ------ 
+ Dico matching_blaze imported (last modif : 2024-11-29T16:57:20.780538) 
+ ------ 
+
+ ------ 
+ Dico matching_cosmics imported (last modif : 2024-11-29T16:58:28.990682) 
+ ------ 
+
+ ------ 
+ Dico matching_diff imported (last modif : 2024-11-29T16:59:03.337128) 
+ ------ 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [28, 0.000935656, 0.106725877, 11.3] [39m
+
+ Determine rotationnal period
+
+ [INFO] Dictionnary selected for CCF proxy : matching_psf
+
+ [INFO] Mask selected for CCF proxy : CCF_G2
+
+ [INFO] Rotationnal period estimated around Prot = 29.4 days 
+
+ [INFO] Rotationnal period estimated by N84 calib around Prot = 9.3 days 
+[33m
+ [WARNING] Conflict of period detected. Prot estimated fixed to the stacked one (4.1 days). Relaunch the recipe a second time.[39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE MASTER MEDIAN SPECTRUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_mad used ----
+
+ [INFO] FWHM of tellurics : 3.9 km/s
+
+ [INFO] 56 spectra inside the specified temporal range can be used for the median
+
+ [INFO] 56 spectra in the final master sample
+
+ [INFO] Percent always contaminated metric1 : 0.000 %
+
+ [INFO] Percent always contaminated metric2 : 0.000 %
+  [None, 50]
+  (293401,) (56, 293401) (293401,) ()
+ [INFO] Removing null values of the spectrum
+ [INFO] Creation of the SRF Kitcat spectrum with RV_sys = -33.54 km/s
+ [INFO] File saved under :  /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/WORKSPACE/Analyse_spectroscopy.p
+[32m
+ [CODE LINE] rm /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KEPLERIAN/Vectors_keplerian_fitted*.p[39m
+[32m
+ [CODE LINE] rm -rf /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/KEPLERIAN/iter*[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [29, 0.174058226, 1.030806955, 10.4] [39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECTION LINE PROFILE ACTIVITY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+---- DICO matching_mad used ----
+
+ [INFO] Reference spectrum : master
+ [INFO] Wave_min fixed to a value of : 3878.27
+ [INFO] Wave_max updated to a value of : 6827.82
+
+ [INFO] Number of pixels used : 98597/253771 (38.9 %)
+
+
+ [INFO] 8.9% of the observations removed with criterion SNR 1.0
+
+ [INFO] 29.5% of the (f,df/dl) grid pixels removed with criterion SNR 1.0
+ [INFO] WPCA on 51 x 43 data
+
+ [AUTO] Nb shells selected by cross-validation above frac 90% : 3
+
+ [AUTO] Nb shells selected by cross-validation above Z 2.00 : 2
+[0 1 2]
+
+ [INFO] Total R pearson between shell model and RV doppler : 0.28 (0.27)
+
+ [INFO] Total Rho spearman between shell model and RV doppler : 0.28
+
+ [INFO] RV rms : 11.32 [m/s]
+
+ [INFO] RV residuals rms : 11.24 [m/s]
+
+ [INFO] Dictionnary selected for CCF proxy : matching_pca
+
+ [INFO] Mask selected for CCF proxy : CCF_G2
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] 2 components detected as significant for matching_shell
+
+ [INFO] Thin simulation grid selected (slower)
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+ [INFO] Keplerians models not found
+
+RMS : old (0.01 m/s) vs new (0.00 m/s)
+      r_proxy_1  r_proxy_2
+1     -0.460367  -0.412579
+2     -0.614648  -0.541703
+3     -0.292177  -0.157437
+4     -0.515255  -0.534312
+5     -1.876924  -2.047073
+...         ...        ...
+2205  -0.123393  -0.205341
+2206   0.061389   0.165402
+2207  -0.159189  -0.152116
+2208  -0.205975  -0.132884
+2209  -0.922660  -0.651138
+
+[2207 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.150917   0.148432
+50%   0.313554   0.309402
+75%   0.540905   0.544355
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.16
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=11.4)
+Nb lines group corr : 189 (weight=10.4)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 455 elements
+classe 2 : 803 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.15
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=11.0)
+Nb lines group corr : 189 (weight=10.7)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 439 elements
+classe 2 : 819 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.16
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=6.4)
+Nb lines group corr : 189 (weight=4.6)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 822 elements
+classe 2 : 436 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.15
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=6.2)
+Nb lines group corr : 189 (weight=4.9)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 535 elements
+classe 2 : 723 elements
+
+
+
+-------- DICO matching_mad --------
+['G2', 'kitcat_mask_TOI4499']
+G2
+
+---- Mask CCF_G2 (gaussian) ----
+old rms : 12.56
+new rms : 12.04
+kitcat_mask_TOI4499
+
+---- Mask CCF_kitcat_mask_TOI4499 (gaussian) ----
+old rms : 11.71
+new rms : 11.24
+
+ [INFO] Summary table updated
+
+RMS : old (11.32 m/s) vs new (10.77 m/s)
+      r_proxy_1  r_proxy_2
+1     -0.608836  -0.691244
+2      0.071409   0.332097
+3      0.232406   0.179509
+4      0.682887   0.456398
+6      0.279686  -0.059650
+...         ...        ...
+2205   0.081933  -0.052949
+2206   0.096790  -0.055809
+2207  -0.192668  -0.125558
+2208  -0.468513  -0.470693
+2209   0.841619   0.898751
+
+[2124 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.151987   0.157091
+50%   0.314572   0.332419
+75%   0.545862   0.554436
+
+ ------ 
+ Dico matching_shell analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.77 m/s
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.16
+Sample size after R cutoff reduced from 1259 to 915
+Sample size after invalid lines rejected : 1220
+Nb lines group anticorr : 183 (weight=8.0)
+Nb lines group corr : 183 (weight=13.0)
+
+classe 1 (label=0) : 183 elements
+classe 2 (label=1) : 183 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 777 elements
+classe 2 : 443 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.16
+Sample size after R cutoff reduced from 1259 to 915
+Sample size after invalid lines rejected : 1220
+Nb lines group anticorr : 183 (weight=7.6)
+Nb lines group corr : 183 (weight=12.1)
+
+classe 1 (label=0) : 183 elements
+classe 2 (label=1) : 183 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 448 elements
+classe 2 : 772 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.16
+Sample size after R cutoff reduced from 1259 to 915
+Sample size after invalid lines rejected : 1220
+Nb lines group anticorr : 183 (weight=3.8)
+Nb lines group corr : 183 (weight=3.8)
+
+classe 1 (label=0) : 183 elements
+classe 2 (label=1) : 183 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 477 elements
+classe 2 : 743 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.16
+Sample size after R cutoff reduced from 1259 to 915
+Sample size after invalid lines rejected : 1220
+Nb lines group anticorr : 183 (weight=3.7)
+Nb lines group corr : 183 (weight=4.1)
+
+classe 1 (label=0) : 183 elements
+classe 2 (label=1) : 183 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 432 elements
+classe 2 : 788 elements
+
+
+
+RMS : old (11.32 m/s) vs new (10.77 m/s)
+      r_proxy_1  r_proxy_2
+1     -0.608836  -0.691244
+2      0.071409   0.332097
+3      0.232406   0.179509
+4      0.682887   0.456398
+6      0.279686  -0.059650
+...         ...        ...
+2205   0.081933  -0.052949
+2206   0.096790  -0.055809
+2207  -0.192668  -0.125558
+2208  -0.468513  -0.470693
+2209   0.841619   0.898751
+
+[2124 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.151987   0.157091
+50%   0.314572   0.332419
+75%   0.545862   0.554436
+
+ ------ 
+ Dico matching_shell analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.77 m/s
+
+RMS : old (11.51 m/s) vs new (10.95 m/s)
+
+ ------ 
+ Dico matching_shell analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.95 m/s
+
+RMS : old (11.33 m/s) vs new (10.64 m/s)
+
+ ------ 
+ Dico matching_shell analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.64 m/s
+
+ [INFO] Best mask for sub dico matching_morpho : LBL_ITER_kitcat_mask_TOI4499 
+
+Size of the simulation grid = 180000
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [30, 0.328666109, 1.996383558, 13.9] [39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [31, 1.139e-05, 0.000695737, 13.9] [39m
+ [INFO] Cutoff : 105.61
+ [INFO] Percentage rejected = 28.32 %
+ [WARNING] Too much outliers rejected, classical sigma clipping recipe launched
+
+ [INFO] 746 lines rejected with a RV rms smaller than 10 cm/s
+
+ [INFO] Sample size : 9
+
+ [INFO] 0.0% of the observations removed with criterion SNR 0.0
+
+ [INFO] 0.0% of the wavelength bins 0 AA removed with criterion SNR 0.0
+ [INFO] WPCA on 9 x 56 data
+(56, 5) (56, 5)
+
+ [AUTO] Nb components selected by cross-validation above frac 90 % : 1
+
+ [AUTO] Nb components selected by cross-validation above Z 1.00 : 1
+Number of PCA vectors kept : 4
+Vectors selected :  [1, 2, 3, 4]
+ [INFO] Cutoff : 105.61
+ [INFO] Percentage rejected = 28.32 %
+ [WARNING] Too much outliers rejected, classical sigma clipping recipe launched
+
+ [INFO] 746 lines rejected with a RV rms smaller than 10 cm/s
+
+ [INFO] Sample size : 9
+
+ [INFO] 0.0% of the observations removed with criterion SNR 0.0
+
+ [INFO] 0.0% of the wavelength bins 0 AA removed with criterion SNR 0.0
+ [INFO] WPCA on 9 x 56 data
+(56, 5) (56, 5)
+
+ [AUTO] Nb components selected by cross-validation above frac 90 % : 1
+
+ [AUTO] Nb components selected by cross-validation above Z 1.00 : 1
+Number of PCA vectors kept : 4
+Vectors selected :  [1, 2, 3, 4]
+ [INFO] Cutoff : 105.61
+ [INFO] Percentage rejected = 28.32 %
+ [WARNING] Too much outliers rejected, classical sigma clipping recipe launched
+
+ [INFO] 746 lines rejected with a RV rms smaller than 10 cm/s
+
+ [INFO] Sample size : 9
+
+ [INFO] 0.0% of the observations removed with criterion SNR 0.0
+
+ [INFO] 0.0% of the wavelength bins 0 AA removed with criterion SNR 0.0
+ [INFO] WPCA on 9 x 56 data
+(56, 5) (56, 5)
+
+ [AUTO] Nb components selected by cross-validation above frac 90 % : 1
+
+ [AUTO] Nb components selected by cross-validation above Z 1.00 : 0
+Number of PCA vectors kept : 4
+Vectors selected :  [1, 2, 3, 4]
+
+ [INFO] 2 components detected as significant for matching_slice
+
+ [INFO] Thin simulation grid selected (slower)
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+RMS : old (0.01 m/s) vs new (0.00 m/s)
+      r_proxy_1  r_proxy_2
+1      0.208072   0.153025
+2     -0.131368   0.113247
+3     -0.113810  -0.175174
+4      0.133764   0.065929
+5     -0.610480   0.226824
+...         ...        ...
+2205   0.031487  -0.019837
+2206  -0.015969   0.125940
+2207  -0.032454   0.173687
+2208  -0.091808  -0.028999
+2209  -0.083692  -0.227687
+
+[2207 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.045956   0.051141
+50%   0.100557   0.110512
+75%   0.168990   0.185850
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.05
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=10.8)
+Nb lines group corr : 189 (weight=9.4)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 779 elements
+classe 2 : 479 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.05
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=8.9)
+Nb lines group corr : 189 (weight=10.1)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 781 elements
+classe 2 : 477 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.05
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=4.6)
+Nb lines group corr : 189 (weight=4.9)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 479 elements
+classe 2 : 779 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.05
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=5.0)
+Nb lines group corr : 189 (weight=5.2)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 438 elements
+classe 2 : 820 elements
+
+
+
+-------- DICO matching_shell --------
+['G2', 'kitcat_mask_TOI4499']
+G2
+
+---- Mask CCF_G2 (gaussian) ----
+old rms : 12.04
+new rms : 11.45
+kitcat_mask_TOI4499
+
+---- Mask CCF_kitcat_mask_TOI4499 (gaussian) ----
+old rms : 11.24
+new rms : 10.62
+
+ [INFO] Summary table updated
+
+RMS : old (10.63 m/s) vs new (9.99 m/s)
+      r_proxy_1  r_proxy_2
+1     -0.187630   0.002612
+2     -0.271126  -0.032672
+3      0.029411  -0.148085
+4      0.102857   0.073845
+6     -0.089514   0.055591
+...         ...        ...
+2205  -0.257030   0.020736
+2206  -0.008302  -0.046777
+2207  -0.152437  -0.015091
+2208   0.054662   0.085782
+2209  -0.086060  -0.167779
+
+[2100 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.047641   0.060418
+50%   0.101388   0.115306
+75%   0.170591   0.191980
+
+ ------ 
+ Dico matching_slice analysing 
+ ------ 
+
+
+ [INFO] RV rms : 9.99 m/s
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 903
+Sample size after invalid lines rejected : 1204
+Nb lines group anticorr : 181 (weight=8.6)
+Nb lines group corr : 181 (weight=11.8)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 768 elements
+classe 2 : 436 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.05
+Sample size after R cutoff reduced from 1259 to 903
+Sample size after invalid lines rejected : 1204
+Nb lines group anticorr : 181 (weight=8.4)
+Nb lines group corr : 181 (weight=11.0)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 453 elements
+classe 2 : 751 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 903
+Sample size after invalid lines rejected : 1204
+Nb lines group anticorr : 181 (weight=4.3)
+Nb lines group corr : 181 (weight=4.5)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 745 elements
+classe 2 : 459 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.05
+Sample size after R cutoff reduced from 1259 to 903
+Sample size after invalid lines rejected : 1204
+Nb lines group anticorr : 181 (weight=3.8)
+Nb lines group corr : 181 (weight=4.6)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 743 elements
+classe 2 : 461 elements
+
+
+
+RMS : old (11.32 m/s) vs new (10.27 m/s)
+      r_proxy_1  r_proxy_2  r_proxy_3  r_proxy_4
+1     -0.599444  -0.699672  -0.219120  -0.071959
+2      0.099780   0.347275  -0.166589   0.068601
+3      0.228487   0.177067   0.020872  -0.020357
+4      0.693901   0.456518  -0.133736  -0.040129
+6      0.254133  -0.079937   0.066267  -0.124038
+...         ...        ...        ...        ...
+2205   0.086890  -0.055959  -0.080296  -0.079062
+2206   0.098585  -0.058897  -0.053434   0.129310
+2207  -0.181169  -0.127864  -0.135237  -0.023445
+2208  -0.468837  -0.472892  -0.023376   0.025806
+2209   0.851208   0.894050  -0.125638  -0.165191
+
+[2124 rows x 4 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_4  r_proxy_3  r_proxy_2  r_proxy_1
+25%   0.047337   0.051583   0.152300   0.156812
+50%   0.099006   0.107799   0.314390   0.331327
+75%   0.166500   0.183653   0.543884   0.553419
+
+ ------ 
+ Dico matching_slice analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.27 m/s
+
+RMS : old (11.51 m/s) vs new (10.30 m/s)
+
+ ------ 
+ Dico matching_slice analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.30 m/s
+
+RMS : old (11.33 m/s) vs new (10.00 m/s)
+
+ ------ 
+ Dico matching_slice analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.00 m/s
+
+ [INFO] Best mask for sub dico matching_morpho : LBL_ITER_kitcat_mask_TOI4499 
+
+Size of the simulation grid = 180000
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [32, 0.16626786, 1.570128068, 10.1] [39m
+ [INFO] Cutoff : 486.66
+ [INFO] Percentage rejected = 0.82 %
+
+ [INFO] 249 lines rejected with a RV rms smaller than 10 cm/s
+
+ [INFO] Nb groups = 732
+
+ [INFO] Nb groups populated = 572
+
+ [INFO] Nb elements with a group = 1851
+
+ [INFO] Sample size : 732
+
+ [INFO] Number sample element completed by median : 160
+
+ [INFO] 0.0% of the observations removed with criterion SNR 0.5
+
+ [INFO] 42.6% of the wavelength bins 4 AA removed with criterion SNR 0.5
+ [INFO] WPCA on 420 x 56 data
+(56, 10) (56, 10)
+
+ [AUTO] Nb components selected by cross-validation above frac 95 % : 3
+
+ [AUTO] Nb components selected by cross-validation above Z 1.00 : 2
+Number of PCA vectors kept : 3
+Vectors selected :  [1, 2, 3]
+
+ [INFO] 2 components detected as significant for matching_color
+
+ [INFO] Thin simulation grid selected (slower)
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+RMS : old (0.01 m/s) vs new (0.00 m/s)
+      r_proxy_1  r_proxy_2
+1      0.457834   0.001820
+2      0.007168   0.046987
+3     -0.262299   0.371003
+4      0.150524  -0.042477
+5      1.193344  -0.254387
+...         ...        ...
+2205  -0.348129  -0.036552
+2206   0.279171  -0.113695
+2207  -0.249287  -0.315944
+2208  -0.231795  -0.185778
+2209  -0.085839   0.051121
+
+[2207 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.060125   0.066581
+50%   0.128339   0.145455
+75%   0.214774   0.254619
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=8.7)
+Nb lines group corr : 189 (weight=11.3)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 463 elements
+classe 2 : 795 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=12.0)
+Nb lines group corr : 189 (weight=8.8)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 478 elements
+classe 2 : 780 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=5.1)
+Nb lines group corr : 189 (weight=5.4)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 460 elements
+classe 2 : 798 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=5.7)
+Nb lines group corr : 189 (weight=5.1)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 819 elements
+classe 2 : 439 elements
+
+
+
+-------- DICO matching_slice --------
+['G2', 'kitcat_mask_TOI4499']
+G2
+
+---- Mask CCF_G2 (gaussian) ----
+old rms : 11.45
+new rms : 11.33
+kitcat_mask_TOI4499
+
+---- Mask CCF_kitcat_mask_TOI4499 (gaussian) ----
+old rms : 10.62
+new rms : 10.47
+
+ [INFO] Summary table updated
+
+RMS : old (9.99 m/s) vs new (9.93 m/s)
+      r_proxy_1  r_proxy_2
+1     -0.245882  -0.057749
+2      0.064129   0.186164
+3      0.285360  -0.171507
+4     -0.000699  -0.245277
+6      0.168403   0.257233
+...         ...        ...
+2205  -0.100491   0.050998
+2206   0.212241   0.006771
+2207   0.015088   0.076236
+2208   0.362147   0.070267
+2209   0.056454   0.213636
+
+[2101 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.063327   0.070655
+50%   0.133242   0.148782
+75%   0.226122   0.260463
+
+ ------ 
+ Dico matching_color analysing 
+ ------ 
+
+
+ [INFO] RV rms : 9.94 m/s
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 904
+Sample size after invalid lines rejected : 1205
+Nb lines group anticorr : 181 (weight=10.2)
+Nb lines group corr : 181 (weight=10.9)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 490 elements
+classe 2 : 715 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 904
+Sample size after invalid lines rejected : 1205
+Nb lines group anticorr : 181 (weight=10.5)
+Nb lines group corr : 181 (weight=10.9)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 762 elements
+classe 2 : 443 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 904
+Sample size after invalid lines rejected : 1205
+Nb lines group anticorr : 181 (weight=4.5)
+Nb lines group corr : 181 (weight=4.2)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 451 elements
+classe 2 : 754 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 904
+Sample size after invalid lines rejected : 1205
+Nb lines group anticorr : 181 (weight=3.6)
+Nb lines group corr : 181 (weight=5.0)
+
+classe 1 (label=0) : 181 elements
+classe 2 (label=1) : 181 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 381 elements
+classe 2 : 824 elements
+
+
+
+RMS : old (11.32 m/s) vs new (10.17 m/s)
+      r_proxy_1  r_proxy_2  r_proxy_3  r_proxy_4  r_proxy_5  r_proxy_6
+1     -0.594757  -0.697404  -0.221608  -0.066461  -0.297078  -0.043246
+2      0.100680   0.346672  -0.166708   0.068596   0.143604   0.123803
+3      0.228056   0.178875   0.018682  -0.030157   0.154097  -0.294588
+4      0.693008   0.455528  -0.133783  -0.040594  -0.048714  -0.040863
+6      0.253950  -0.076816   0.063934  -0.128240   0.158238  -0.079220
+...         ...        ...        ...        ...        ...        ...
+2205   0.087673  -0.055811  -0.081355  -0.075279   0.037705   0.006202
+2206   0.088150  -0.067883  -0.054560   0.127347   0.021951  -0.065871
+2207  -0.175466  -0.122921  -0.134127  -0.025788  -0.035206   0.022226
+2208  -0.482917  -0.485021  -0.037659   0.055047   0.305970  -0.067328
+2209   0.864495   0.902382  -0.127855  -0.151367   0.114240   0.070818
+
+[2124 rows x 6 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_4  r_proxy_3  r_proxy_6  r_proxy_5  r_proxy_2  r_proxy_1
+25%   0.047636   0.051380   0.062057   0.074147   0.155755   0.158962
+50%   0.098077   0.108223   0.129450   0.148752   0.315710   0.332083
+75%   0.166221   0.183414   0.217990   0.249158   0.545246   0.552819
+
+ ------ 
+ Dico matching_color analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.17 m/s
+
+RMS : old (11.52 m/s) vs new (10.20 m/s)
+
+ ------ 
+ Dico matching_color analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.20 m/s
+
+RMS : old (11.33 m/s) vs new (9.89 m/s)
+
+ ------ 
+ Dico matching_color analysing 
+ ------ 
+
+
+ [INFO] RV rms : 9.89 m/s
+
+ [INFO] Best mask for sub dico matching_morpho : LBL_ITER_kitcat_mask_TOI4499 
+
+Size of the simulation grid = 180000
+ [INFO] Nb LBL RVs 2195
+ [INFO] Nb LBL RVs in 4.0-sigma KDE contour : 2195 (99.3%)
+ [INFO] Nb LBL RVs in 3.5-sigma KDE contour : 2195 (99.3%)
+ [INFO] Nb LBL RVs in 3.0-sigma KDE contour : 2183 (98.8%)
+[32m [INFO] Nb LBL RVs in 2.5-sigma KDE contour : 2124 (96.1%)[39m
+ [INFO] Nb LBL RVs in 2.0-sigma KDE contour : 1954 (88.4%)
+ [INFO] Nb LBL RVs in 1.5-sigma KDE contour : 1556 (70.4%)
+ [INFO] Nb LBL RVs in 1.0-sigma KDE contour : 919 (41.6%)
+ [INFO] Nb LBL RVs 2200
+ [INFO] Nb LBL RVs in 4.0-sigma KDE contour : 2200 (99.5%)
+ [INFO] Nb LBL RVs in 3.5-sigma KDE contour : 2200 (99.5%)
+ [INFO] Nb LBL RVs in 3.0-sigma KDE contour : 2191 (99.1%)
+[32m [INFO] Nb LBL RVs in 2.5-sigma KDE contour : 2127 (96.2%)[39m
+ [INFO] Nb LBL RVs in 2.0-sigma KDE contour : 1969 (89.1%)
+ [INFO] Nb LBL RVs in 1.5-sigma KDE contour : 1552 (70.2%)
+ [INFO] Nb LBL RVs in 1.0-sigma KDE contour : 931 (42.1%)
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [33, 0.197197508, 1.816476408, 12.7] [39m
+ [INFO] Cutoff : 818.95
+ [INFO] Percentage rejected = 0.23 %
+
+ [INFO] 54 lines rejected with a RV rms smaller than 10 cm/s
+
+ [INFO] 0.0% of the observations removed with criterion SNR 0.5
+
+ [INFO] 43.7% of the wavelength bins 0 AA removed with criterion SNR 0.5
+ [INFO] WPCA on 1166 x 56 data
+(56, 10) (56, 10)
+
+ [AUTO] Nb components selected by cross-validation above frac 95 % : 3
+
+ [AUTO] Nb components selected by cross-validation above Z 1.00 : 2
+Number of PCA vectors kept : 3
+Vectors selected :  [1, 2, 3]
+
+ [INFO] 2 components detected as significant for matching_empca
+
+ [INFO] Thin simulation grid selected (slower)
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+RMS : old (0.01 m/s) vs new (0.00 m/s)
+      r_proxy_1  r_proxy_2
+1     -0.028249  -0.184272
+2      0.077874  -0.121799
+3      0.002292  -0.302358
+4      0.214158  -0.120338
+5      0.478928  -0.649843
+...         ...        ...
+2205   0.149343  -0.120622
+2206  -0.090574  -0.162393
+2207   0.012356  -0.038648
+2208  -0.132258  -0.182973
+2209   0.047486  -0.204922
+
+[2207 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.062869   0.067401
+50%   0.129973   0.140222
+75%   0.215482   0.236113
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=10.9)
+Nb lines group corr : 189 (weight=8.8)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 482 elements
+classe 2 : 776 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=9.5)
+Nb lines group corr : 189 (weight=10.2)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 494 elements
+classe 2 : 764 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=6.5)
+Nb lines group corr : 189 (weight=4.6)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 556 elements
+classe 2 : 702 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 943
+Sample size after invalid lines rejected : 1258
+Nb lines group anticorr : 189 (weight=5.5)
+Nb lines group corr : 189 (weight=4.9)
+
+classe 1 (label=0) : 189 elements
+classe 2 (label=1) : 189 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 574 elements
+classe 2 : 684 elements
+
+
+
+-------- DICO matching_color --------
+['G2', 'kitcat_mask_TOI4499']
+G2
+
+---- Mask CCF_G2 (gaussian) ----
+old rms : 11.33
+new rms : 11.23
+kitcat_mask_TOI4499
+
+---- Mask CCF_kitcat_mask_TOI4499 (gaussian) ----
+old rms : 10.47
+new rms : 10.43
+
+ [INFO] Summary table updated
+
+RMS : old (9.93 m/s) vs new (9.89 m/s)
+      r_proxy_1  r_proxy_2
+1      0.001651   0.223262
+2     -0.162270  -0.076584
+3     -0.446786  -0.275370
+4     -0.051279   0.088426
+6     -0.055893  -0.196406
+...         ...        ...
+2205  -0.096941   0.073344
+2206   0.116341  -0.112284
+2207   0.127195   0.078801
+2208   0.130661   0.210363
+2209   0.022589  -0.017735
+
+[2124 rows x 2 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_2  r_proxy_1
+25%   0.066188   0.073754
+50%   0.141792   0.150111
+75%   0.241449   0.256141
+
+ ------ 
+ Dico matching_empca analysing 
+ ------ 
+
+
+ [INFO] RV rms : 9.89 m/s
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 906
+Sample size after invalid lines rejected : 1208
+Nb lines group anticorr : 182 (weight=8.3)
+Nb lines group corr : 182 (weight=10.0)
+
+classe 1 (label=0) : 182 elements
+classe 2 (label=1) : 182 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 450 elements
+classe 2 : 758 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 906
+Sample size after invalid lines rejected : 1208
+Nb lines group anticorr : 182 (weight=9.4)
+Nb lines group corr : 182 (weight=9.6)
+
+classe 1 (label=0) : 182 elements
+classe 2 (label=1) : 182 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 769 elements
+classe 2 : 439 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.07
+Sample size after R cutoff reduced from 1259 to 906
+Sample size after invalid lines rejected : 1208
+Nb lines group anticorr : 182 (weight=3.8)
+Nb lines group corr : 182 (weight=3.9)
+
+classe 1 (label=0) : 182 elements
+classe 2 (label=1) : 182 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 450 elements
+classe 2 : 758 elements
+
+
+Nominal sample size 2210
+Noise precision criterion : 1359
+Outiers rejection performed on :  ['E_low', 'asym_ddflux_norm', 'contrast_deri_norm', 'depth_rel', 'diff_continuum_signed', 'dist_continuum', 'lande_mean', 'log_gf', 'wave', 'zeeman']
+Sample size after outliers rejection : 1259
+Min R corr accepted : 0.06
+Sample size after R cutoff reduced from 1259 to 906
+Sample size after invalid lines rejected : 1208
+Nb lines group anticorr : 182 (weight=3.6)
+Nb lines group corr : 182 (weight=3.7)
+
+classe 1 (label=0) : 182 elements
+classe 2 (label=1) : 182 elements
+logloss
+
+
+Number of prediction in each classes: 
+
+classe 1 : 468 elements
+classe 2 : 740 elements
+
+
+
+RMS : old (11.32 m/s) vs new (10.15 m/s)
+      r_proxy_1  r_proxy_2  r_proxy_3  ...  r_proxy_6  r_proxy_7  r_proxy_8
+1     -0.590610  -0.698278  -0.224233  ...  -0.043117  -0.005433   0.235618
+2      0.112050   0.360716  -0.168244  ...   0.126260   0.204987  -0.032498
+3      0.238312   0.185500   0.019168  ...  -0.298567  -0.000063  -0.292742
+4      0.705949   0.473296  -0.130845  ...  -0.037740   0.165380  -0.174474
+6      0.250794  -0.084746   0.062425  ...  -0.084321  -0.178156  -0.117042
+...         ...        ...        ...  ...        ...        ...        ...
+2205   0.078488  -0.057527  -0.077509  ...   0.009720  -0.047620   0.096797
+2206   0.116544  -0.050281  -0.062538  ...  -0.087196   0.186624  -0.167418
+2207  -0.180433  -0.120375  -0.135866  ...   0.016535   0.056406   0.103104
+2208  -0.480896  -0.474521  -0.040073  ...  -0.081912   0.163540   0.144368
+2209   0.864365   0.911771  -0.133595  ...   0.057859   0.128650   0.126352
+
+[2124 rows x 8 columns]
+
+STATISTIC TABLE ABS R
+      r_proxy_4  r_proxy_3  r_proxy_6  ...  r_proxy_5  r_proxy_2  r_proxy_1
+25%   0.047817   0.051658   0.063491  ...   0.074755   0.155938   0.157428
+50%   0.098892   0.108019   0.130326  ...   0.150412   0.317745   0.332234
+75%   0.166000   0.183410   0.217767  ...   0.247934   0.544135   0.552942
+
+[3 rows x 8 columns]
+
+ ------ 
+ Dico matching_empca analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.15 m/s
+
+RMS : old (11.52 m/s) vs new (10.14 m/s)
+
+ ------ 
+ Dico matching_empca analysing 
+ ------ 
+
+
+ [INFO] RV rms : 10.14 m/s
+
+RMS : old (11.31 m/s) vs new (9.83 m/s)
+
+ ------ 
+ Dico matching_empca analysing 
+ ------ 
+
+
+ [INFO] RV rms : 9.83 m/s
+
+ [INFO] Best mask for sub dico matching_morpho : LBL_ITER_kitcat_mask_TOI4499 
+
+Size of the simulation grid = 180000
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [34, 0.208170504, 2.056288491, 12.5] [39m
+
+ [INFO] Dictionnary selected for CCF proxy : matching_psf
+
+ [INFO] Mask selected for CCF proxy : CCF_G2
+
+ [INFO] Rotationnal period estimated around Prot = 4.1 days 
+
+ [INFO] Rotationnal period estimated by N84 calib around Prot = 9.3 days 
+
+ [INFO] No conflict detected in period detected (4.1 vs 4.1 days)
+ [INFO] Number of lines used : 31
+ [INFO] vsini= 6.44 km/s for element 6000_6200_Fe1
+ [INFO] Number of lines used : 30
+ [INFO] vsini= 6.66 km/s for element 6200_6400_Fe1
+ [INFO] Number of lines used : 23
+ [INFO] vsini= 6.44 km/s for element 6400_6600_Fe1
+ [INFO] Number of lines used : 23
+ [INFO] vsini= 6.88 km/s for element 6600_6800_Fe1
+ [INFO] Number of lines used : 107
+ [INFO] vsini= 6.44 km/s for element 6000_6800_Fe1
+ [INFO] Number of lines used : 25
+ [INFO] vsini= 6.44 km/s for element 6000_6800_Ni1
+ [INFO] Number of lines used : 11
+ [INFO] vsini= 6.22 km/s for element 6000_6800_V1
+ [INFO] vsini = 6.23 [6.14 - 6.35] km/s
+ [INFO] Prot estimated = 8.3 [8.1 - 8.6] days (if i=90°)
+ [INFO] Number of lines used : 31
+ [INFO] vsini= 6.66 km/s for element 6000_6200_Fe1
+ [INFO] Number of lines used : 30
+ [INFO] vsini= 6.88 km/s for element 6200_6400_Fe1
+ [INFO] Number of lines used : 23
+ [INFO] vsini= 6.44 km/s for element 6400_6600_Fe1
+ [INFO] Number of lines used : 23
+ [INFO] vsini= 7.32 km/s for element 6600_6800_Fe1
+ [INFO] Number of lines used : 107
+ [INFO] vsini= 6.66 km/s for element 6000_6800_Fe1
+ [INFO] Number of lines used : 25
+ [INFO] vsini= 6.66 km/s for element 6000_6800_Ni1
+ [INFO] Number of lines used : 11
+ [INFO] vsini= 7.76 km/s for element 6000_6800_V1
+ [INFO] vsini = 6.24 [6.15 - 6.35] km/s
+ [INFO] Prot estimated = 8.3 [8.1 - 8.5] days (if i=90°)
+
+ [INFO] Mamajek+08 Gyrochronology with Prot and BV
+ [INFO] BV found by YARARA : 0.60
+ [INFO] Prot found by VSINI : 7.2 days
+ [INFO] Prot found by YARARA : 4.1 days
+ [INFO] Log Age estimated 8.75 +/- 0.34 yr
+ [INFO] Log Age estimated 8.33 +/- 0.15 yr
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+Nb vec fitted between V1 and V2 : 8 (0 planets)
+stage : matching_shell, nb comp : 2
+stage : matching_slice, nb comp : 2
+stage : matching_color, nb comp : 2
+stage : matching_empca, nb comp : 2
+---- MASK : CCF_G2 ----
+---- MASK : CCF_kitcat_mask_TOI4499 ----
+---- MASK : LBL_ITER_kitcat_mask_TOI4499 ----
+---- MASK : LBL_kitcat_mask_TOI4499 ----
+
+ [INFO] Nb groups = 64
+
+ [INFO] Nb groups populated = 64
+
+ [INFO] Nb elements with a group = 3228
+ [INFO] RV of detector region saved : 
+ /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/WORKSPACE/Analyse_line_by_line_detector_region.p
+
+ [INFO] Nb groups = 64
+
+ [INFO] Nb groups populated = 64
+
+ [INFO] Nb elements with a group = 3102
+ [INFO] RV of detector region saved : 
+ /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/WORKSPACE/Analyse_line_by_line_detector_region.p
+
+ [INFO] Nb groups = 64
+
+ [INFO] Nb groups populated = 64
+
+ [INFO] Nb elements with a group = 3057
+ [INFO] RV of detector region saved : 
+ /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/WORKSPACE/Analyse_line_by_line_detector_region.p
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ ------ 
+ Dico matching_empca imported (last modif : 2024-11-29T17:44:24.357720) 
+ ------ 
+
+ ------ 
+ Dico matching_color imported (last modif : 2024-11-29T17:38:10.496341) 
+ ------ 
+
+ ------ 
+ Dico matching_slice imported (last modif : 2024-11-29T17:32:36.767122) 
+ ------ 
+
+ ------ 
+ Dico matching_shell imported (last modif : 2024-11-29T17:27:01.719737) 
+ ------ 
+
+ ------ 
+ Dico matching_morpho imported (last modif : 2024-11-29T17:18:18.798667) 
+ ------ 
+
+ ------ 
+ Dico matching_mad imported (last modif : 2024-11-29T17:17:32.634186) 
+ ------ 
+
+ ------ 
+ Dico matching_psf imported (last modif : 2024-11-29T17:09:46.477371) 
+ ------ 
+
+ ------ 
+ Dico matching_pca imported (last modif : 2024-11-29T17:09:46.473856) 
+ ------ 
+
+ ------ 
+ Dico matching_diff imported (last modif : 2024-11-29T17:09:46.470514) 
+ ------ 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [36, 0.352378995, 2.696899352, 12.7] [39m
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+Creating dictionary
+Projection matrix set, dimension of the unconstrained space (number of MH0 columns): 1
+Model creation duration 0.10454583168029785 seconds
+--------- l1 periodogram: start ---------
+Setting minimization input
+Weighting the dictionary
+Weighting dictionary duration 0.006002902984619141 seconds
+Dictionary columns centred
+Dictionary columns normalized
+Computing LARS path
+Number of lasso modifications in lars:  34 in 114 iterations
+LARS duration 0.16959905624389648 seconds
+Smoothing lasso solution
+Smoothing duration  0.05495619773864746 seconds
+Find peaks duration 0.0020008087158203125 seconds
+Plot (clean) duration  0.7553341388702393 seconds
+Evaluating peaks significance
+Significance evaluation 1 / 9
+Significance evaluation 2 / 9
+Significance evaluation 3 / 9
+Significance evaluation 4 / 9
+Significance evaluation 5 / 9
+Significance evaluation 6 / 9
+Significance evaluation 7 / 9
+Significance evaluation 8 / 9
+Significance evaluation 9 / 9
+Significance evaluation duration 2.9474945068359375 seconds
+Plot (with list) duration  0.8190839290618896 seconds
+--------- l1 periodogram: end ----------
+Total time:  4.7836761474609375  seconds
+----------------------------------------
+
+TABLE OF SIGNALS
+----------------
+           period    peak_amp     log10faps  log10_bayesf_laplace
+peak1  147.066667  108.909089 -1.843694e+01           5044.467203
+peak2   71.161290   30.988990 -9.523698e+00            616.606191
+peak3   50.136364   12.856023 -4.262264e+00            142.055769
+peak4   10.073059    6.190499 -1.144197e+00             38.416874
+peak5    3.277860    2.420351 -3.342903e-01             13.395446
+peak6   15.985507    3.629038 -1.049809e-01             17.470447
+peak7   35.580645    6.554016 -2.242334e-02             24.537045
+peak8    2.929615    2.500670 -2.012946e-03              9.443733
+peak9    8.021818    2.670620 -5.778617e-11              4.644925
+
+TABLE OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period    peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  108.909089 -18.436943           5044.467203
+peak2   71.161290   30.988990  -9.523698            616.606191
+peak3   50.136364   12.856023  -4.262264            142.055769
+
+PARAMETERS OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period         amp       phi  log10faps
+peak1  147.066667  224.901902 -2.363318 -18.436943
+peak2   71.161290   26.567027  2.180101  -9.523698
+peak3   50.136364   15.279602 -2.159357  -4.262264
+
+SIGNALS AFTER HARMONICS FILTERING ((P1/P2)%P2 < 3%)
+ ---------------------------------
+           period    peak_amp         amp       phi  log10faps
+peak1  147.066667  108.909089  224.901902 -2.363318 -18.436943
+peak2   71.161290   30.988990   26.567027  2.180101  -9.523698
+peak3   50.136364   12.856023   15.279602 -2.159357  -4.262264
+
+
+Creating dictionary
+Projection matrix set, dimension of the unconstrained space (number of MH0 columns): 1
+Model creation duration 0.11033201217651367 seconds
+--------- l1 periodogram: start ---------
+Setting minimization input
+Weighting the dictionary
+Weighting dictionary duration 0.004990339279174805 seconds
+Dictionary columns centred
+Dictionary columns normalized
+Computing LARS path
+Number of lasso modifications in lars:  42 in 129 iterations
+LARS duration 0.2110915184020996 seconds
+Smoothing lasso solution
+Smoothing duration  0.05532240867614746 seconds
+Find peaks duration 0.0020499229431152344 seconds
+Plot (clean) duration  0.7832200527191162 seconds
+Evaluating peaks significance
+Significance evaluation 1 / 9
+Significance evaluation 2 / 9
+Significance evaluation 3 / 9
+Significance evaluation 4 / 9
+Significance evaluation 5 / 9
+Significance evaluation 6 / 9
+Significance evaluation 7 / 9
+Significance evaluation 8 / 9
+Significance evaluation 9 / 9
+Significance evaluation duration 2.8630950450897217 seconds
+Plot (with list) duration  0.792048454284668 seconds
+--------- l1 periodogram: end ----------
+Total time:  4.718667268753052  seconds
+----------------------------------------
+
+TABLE OF SIGNALS
+----------------
+           period    peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  107.843280 -18.392512          10129.205855
+peak2   71.161290   31.579937  -9.918225           1267.660833
+peak3   50.136364   13.231519  -4.982464            298.324056
+peak4    4.333988    3.453747  -1.248448             36.671897
+peak5   10.027273    5.784760  -0.920651             64.249699
+peak6   35.580645    8.485819  -0.122392             53.781884
+peak7    8.021818    3.922263  -0.025563             27.453723
+peak8    3.282738    3.478545  -0.007930             21.018235
+peak9   16.102190    3.108639  -0.000034              8.829810
+
+TABLE OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period    peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  107.843280 -18.392512          10129.205855
+peak2   71.161290   31.579937  -9.918225           1267.660833
+peak3   50.136364   13.231519  -4.982464            298.324056
+
+PARAMETERS OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period         amp       phi  log10faps
+peak1  147.066667  147.392371 -2.373260 -18.392512
+peak2   71.161290   29.379698  3.003293  -9.918225
+peak3   50.136364    6.163376 -2.590711  -4.982464
+
+SIGNALS AFTER HARMONICS FILTERING ((P1/P2)%P2 < 3%)
+ ---------------------------------
+           period    peak_amp         amp       phi  log10faps
+peak1  147.066667  107.843280  147.392371 -2.373260 -18.392512
+peak2   71.161290   31.579937   29.379698  3.003293  -9.918225
+peak3   50.136364   13.231519    6.163376 -2.590711  -4.982464
+
+
+Creating dictionary
+Projection matrix set, dimension of the unconstrained space (number of MH0 columns): 3
+Model creation duration 0.10936236381530762 seconds
+--------- l1 periodogram: start ---------
+Setting minimization input
+Weighting the dictionary
+Weighting dictionary duration 0.004677772521972656 seconds
+Dictionary columns centred
+Dictionary columns normalized
+Computing LARS path
+Number of lasso modifications in lars:  32 in 107 iterations
+LARS duration 0.15936279296875 seconds
+Smoothing lasso solution
+Smoothing duration  0.052294254302978516 seconds
+Find peaks duration 0.00202178955078125 seconds
+Plot (clean) duration  0.7772219181060791 seconds
+Evaluating peaks significance
+Significance evaluation 1 / 9
+Significance evaluation 2 / 9
+Significance evaluation 3 / 9
+Significance evaluation 4 / 9
+Significance evaluation 5 / 9
+Significance evaluation 6 / 9
+Significance evaluation 7 / 9
+Significance evaluation 8 / 9
+Significance evaluation 9 / 9
+Significance evaluation duration 3.1746394634246826 seconds
+Plot (with list) duration  0.7915480136871338 seconds
+--------- l1 periodogram: end ----------
+Total time:  4.9662628173828125  seconds
+----------------------------------------
+
+TABLE OF SIGNALS
+----------------
+           period    peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  103.449745 -18.545337          10228.699778
+peak2   71.161290   28.196938  -8.919272           1127.139151
+peak3   49.022222   13.466903  -5.157078            298.066765
+peak4   16.102190    5.000269  -1.018171             60.832791
+peak5    7.633218    3.182814  -0.628307             29.302245
+peak6   10.027273    4.211853  -0.263038             32.124234
+peak7   35.580645    8.420119  -0.208823             54.744141
+peak8    2.239594    2.594139  -0.053673             14.018180
+peak9    8.021818    2.504257   0.000000              5.993930
+
+TABLE OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period    peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  103.449745 -18.545337          10228.699778
+peak2   71.161290   28.196938  -8.919272           1127.139151
+peak3   49.022222   13.466903  -5.157078            298.066765
+
+PARAMETERS OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period         amp       phi  log10faps
+peak1  147.066667  168.095634 -2.385871 -18.545337
+peak2   71.161290   25.533729  2.504241  -8.919272
+peak3   49.022222   23.884731  2.630264  -5.157078
+
+SIGNALS AFTER HARMONICS FILTERING ((P1/P2)%P2 < 3%)
+ ---------------------------------
+           period    peak_amp         amp       phi  log10faps
+peak1  147.066667  103.449745  168.095634 -2.385871 -18.545337
+peak2   71.161290   28.196938   25.533729  2.504241  -8.919272
+peak3   49.022222   13.466903   23.884731  2.630264  -5.157078
+
+
+Creating dictionary
+Projection matrix set, dimension of the unconstrained space (number of MH0 columns): 7
+Model creation duration 0.10676217079162598 seconds
+--------- l1 periodogram: start ---------
+Setting minimization input
+Weighting the dictionary
+Weighting dictionary duration 0.005215167999267578 seconds
+Dictionary columns centred
+Dictionary columns normalized
+Computing LARS path
+Number of lasso modifications in lars:  22 in 81 iterations
+LARS duration 0.12135767936706543 seconds
+Smoothing lasso solution
+Smoothing duration  0.04622960090637207 seconds
+Find peaks duration 0.001979351043701172 seconds
+Plot (clean) duration  0.7284796237945557 seconds
+Evaluating peaks significance
+Significance evaluation 1 / 9
+Significance evaluation 2 / 9
+Significance evaluation 3 / 9
+Significance evaluation 4 / 9
+Significance evaluation 5 / 9
+Significance evaluation 6 / 9
+Significance evaluation 7 / 9
+Significance evaluation 8 / 9
+Significance evaluation 9 / 9
+Significance evaluation duration 2.739919662475586 seconds
+Plot (with list) duration  0.80586838722229 seconds
+--------- l1 periodogram: end ----------
+Total time:  4.454315900802612  seconds
+----------------------------------------
+
+TABLE OF SIGNALS
+----------------
+           period   peak_amp     log10faps  log10_bayesf_laplace
+peak1  147.066667  96.127696 -1.674430e+01           9081.306430
+peak2   35.580645   9.573464 -3.574240e-01            360.373600
+peak3   49.022222   9.041325 -1.155898e-01            242.762589
+peak4    2.239594   3.438951 -1.008935e-05            113.895841
+peak5    4.025547   1.778803 -2.462541e-06             80.685364
+peak6    3.501587   1.850195 -1.361685e-09             66.654134
+peak7    7.606897   3.124681 -1.217837e-09             74.464940
+peak8    3.404321   2.311102 -7.008359e-10             69.340181
+peak9   15.985507   3.332051 -2.184202e-14             52.438976
+
+TABLE OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period   peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  96.127696 -16.744298            9081.30643
+
+PARAMETERS OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period        amp       phi  log10faps
+peak1  147.066667  83.793811 -2.990593 -16.744298
+
+SIGNALS AFTER HARMONICS FILTERING ((P1/P2)%P2 < 3%)
+ ---------------------------------
+           period   peak_amp        amp       phi  log10faps
+peak1  147.066667  96.127696  83.793811 -2.990593 -16.744298
+
+
+Creating dictionary
+Projection matrix set, dimension of the unconstrained space (number of MH0 columns): 9
+Model creation duration 0.10114073753356934 seconds
+--------- l1 periodogram: start ---------
+Setting minimization input
+Weighting the dictionary
+Weighting dictionary duration 0.0063991546630859375 seconds
+Dictionary columns centred
+Dictionary columns normalized
+Computing LARS path
+Number of lasso modifications in lars:  36 in 112 iterations
+LARS duration 0.2072148323059082 seconds
+Smoothing lasso solution
+Smoothing duration  0.05168914794921875 seconds
+Find peaks duration 0.002023458480834961 seconds
+Plot (clean) duration  0.8215949535369873 seconds
+Evaluating peaks significance
+Significance evaluation 1 / 9
+Significance evaluation 2 / 9
+Significance evaluation 3 / 9
+Significance evaluation 4 / 9
+Significance evaluation 5 / 9
+Significance evaluation 6 / 9
+Significance evaluation 7 / 9
+Significance evaluation 8 / 9
+Significance evaluation 9 / 9
+Significance evaluation duration 3.4821298122406006 seconds
+Plot (with list) duration  0.7630527019500732 seconds
+--------- l1 periodogram: end ----------
+Total time:  5.339478254318237  seconds
+----------------------------------------
+
+TABLE OF SIGNALS
+----------------
+           period   peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  90.584832 -16.169435           9077.856701
+peak2   68.937500  25.194373  -8.508278           1033.812976
+peak3   49.022222   8.575726  -4.113491            196.982174
+peak4    7.606897   3.217529  -1.804009             45.843820
+peak5    4.025547   2.067242  -0.094110             11.858963
+peak6    2.235056   3.591787  -0.057318             34.178784
+peak7   35.580645   9.363558  -0.006462             73.466138
+peak8    3.496038   2.177764  -0.000133              8.761734
+peak9   15.985507   3.503493  -0.000041             17.823242
+
+TABLE OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period   peak_amp  log10faps  log10_bayesf_laplace
+peak1  147.066667  90.584832 -16.169435           9077.856701
+peak2   68.937500  25.194373  -8.508278           1033.812976
+peak3   49.022222   8.575726  -4.113491            196.982174
+
+PARAMETERS OF SIGNALS SIGNIFICANT (FAP < 1.0%)
+----------------------------
+           period         amp       phi  log10faps
+peak1  147.066667  132.771990 -2.362635 -16.169435
+peak2   68.937500   29.436668 -1.737724  -8.508278
+peak3   49.022222   19.844715  0.066268  -4.113491
+
+SIGNALS AFTER HARMONICS FILTERING ((P1/P2)%P2 < 3%)
+ ---------------------------------
+           period   peak_amp         amp       phi  log10faps
+peak1  147.066667  90.584832  132.771990 -2.362635 -16.169435
+peak2   68.937500  25.194373   29.436668 -1.737724  -8.508278
+peak3   49.022222   8.575726   19.844715  0.066268  -4.113491
+
+
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+ [INFO] Planet with period 50.72 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+ [INFO] Planet with period 50.14 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.85>0.33)
+ [INFO] Planet with period 49.03 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.85>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+ [INFO] Planet with period 49.58 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+
+ [INFO] Assessing significance of the 144 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Keplerian table V1 
+
+                   p  p_std           k  ...  Tc_std            Tp  Tp_std
+planet 1  145.337428      0  130.491379  ...       0  55471.399112       0
+
+[1 rows x 25 columns]
+
+ [INFO] Keplerian table V2 
+
+                   p  p_std           k  k_std  ...  QC1  QC2  QC3  QC4
+planet 1  144.227128      0  130.056516      0  ...    1    1    1    1
+
+[1 rows x 29 columns]
+
+ [INFO] 1 Keplerians detected in V1 and V2 at :  ['144.78']  days
+
+ [INFO] Planets added in the model and will be used if rerunning the pipeline
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [37, 0.030249206, 0.101859555, 12.7] [39m
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.59>0.33)
+ [INFO] Planet with period 46.94 has a higher FAP than 1.0 % (0.46>0.33)
+ [INFO] Planet with period 15.76 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.59>0.33)
+ [INFO] Planet with period 46.94 has a higher FAP than 1.0 % (0.46>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.61>0.33)
+ [INFO] Planet with period 46.45 has a higher FAP than 1.0 % (0.49>0.33)
+ [INFO] Planet with period 15.76 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.84>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.61>0.33)
+ [INFO] Planet with period 46.45 has a higher FAP than 1.0 % (0.49>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.85>0.33)
+ [INFO] Planet with period 71.17 has a higher FAP than 1.0 % (0.61>0.33)
+ [INFO] Planet with period 46.45 has a higher FAP than 1.0 % (0.51>0.33)
+ [INFO] Planet with period 15.81 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.85>0.33)
+ [INFO] Planet with period 71.17 has a higher FAP than 1.0 % (0.61>0.33)
+ [INFO] Planet with period 46.45 has a higher FAP than 1.0 % (0.51>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.63>0.33)
+ [INFO] Planet with period 45.96 has a higher FAP than 1.0 % (0.51>0.33)
+ [INFO] Planet with period 7.57 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.63>0.33)
+ [INFO] Planet with period 45.96 has a higher FAP than 1.0 % (0.51>0.33)
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.63>0.33)
+ [INFO] Planet with period 45.96 has a higher FAP than 1.0 % (0.51>0.33)
+ [INFO] Planet with period 7.57 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.04...
+ [WARNING] Power at long period found, power detrending increased to : 1
+ [INFO] Planet with period 137.88 has a higher FAP than 1.0 % (0.86>0.33)
+ [INFO] Planet with period 70.04 has a higher FAP than 1.0 % (0.63>0.33)
+ [INFO] Planet with period 45.96 has a higher FAP than 1.0 % (0.51>0.33)
+
+ [INFO] Assessing significance of the 46 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Assessing significance of the 71 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Assessing significance of the 147 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Keplerian table after QC filtering performed !
+
+ [INFO] Keplerian table V1 
+
+                   p  p_std           k  ...  Tc_std            Tp  Tp_std
+planet 1   46.247000      0   17.105068  ...       0  55478.751294       0
+planet 2   70.814397      0   39.941168  ...       0  55472.470075       0
+planet 3  147.441481      0  120.886157  ...       0  55424.807609       0
+
+[3 rows x 25 columns]
+
+ [INFO] Keplerian table V2 
+
+                   p  p_std           k  k_std    e  ...  Tp_std  QC1  QC2  QC3  QC4
+planet 1   45.510619      0   16.056684      0  0.0  ...       0    1    1    1    1
+planet 2   70.609061      0   39.465149      0  0.0  ...       0    1    1    1    1
+planet 3  146.688280      0  120.888694      0  0.0  ...       0    1    1    1    1
+
+[3 rows x 29 columns]
+
+ [INFO] 3 Keplerians detected in V1 and V2 at :  ['45.88', '70.71', '147.06']  days
+
+ [INFO] Planets added in the model and will be used if rerunning the pipeline
+
+ [INFO] Keplerians model already converged, changing from V1&V2 to V2 model
+
+ [INFO] 3 Keplerians detected in V2 at :  ['45.51', '70.61', '146.69']  days
+
+ [INFO] Lightcurve found for instrument : TESS 
+
+ [INFO] Light_curve_periodogram planet : 1
+ [INFO] Light_curve_periodogram planet : 2
+ [INFO] Light_curve_periodogram planet : 3
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : FINCH MAGNETIC CYCLE PERIOD ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+[INFO] Table HARPN loaded
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [38, 0.134875263, 1.975964303, 12.8] [39m
+[31m ==============================================================================
+ [INFO] Intermediate time : 1h 50m 49s 
+ ==============================================================================
+[39m

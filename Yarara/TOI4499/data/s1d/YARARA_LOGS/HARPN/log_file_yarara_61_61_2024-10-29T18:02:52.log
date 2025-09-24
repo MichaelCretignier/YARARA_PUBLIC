@@ -1,0 +1,102 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 1s 
+ ==============================================================================
+[39m
+ [INFO] Rough RV_sys estimation = -33.04 km/s
+
+ [INFO] Percentage of the spectrum used : 10.2 [%] 
+
+
+ [INFO] FWHM value fitted as 10.00 kms
+
+ [INFO] RV_sys value fitted as -33.55 kms
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Sigma FWHM selected from MAGICAT
+ [INFO] FWHM = 10.00 km/s
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 4.358 
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 1.425 
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.621 
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 0.977 
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 0.509 
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 3.765 
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 0.824 
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.729 
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.584 
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 1.857 
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.615 
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.128 
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 1.876 
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 5.944 
+
+ [INFO] Percentage of the spectrum used : 37.1 [%] 
+
+
+ [INFO] Contrast LiI = 3.325 

@@ -1,0 +1,117 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/G2.txt
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 3249
+ [INFO] Wave min : 3901 AA | Wave max : 6798 AA
+ [INFO] Percentage of the spectrum used : 70.4 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_G2.fits
+
+ Computing CCFs (Current time 15h59m20s) 
+
+
+ [INFO] Gravity center wavelength = 4549 AA 
+
+
+
+ CCFs computed (Current time 16h2m29s)
+
+ [INFO] CCF velocity step : 192 m/s
+ [INFO] Beta value of GND = 1.94
+ [INFO] SNR CCF continuum median : 2135
+ [INFO] Photon noise RV median : 2.45 m/s
+ 
+ [INFO] Photon noise RV from calibration : 2.01 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 11.06 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : No name
+
+ [INFO] Checking of the lines SNR...
+
+ [INFO] Reference color : median of color
+
+ [INFO] Nb lines in the mask : 300
+ [INFO] Wave min : 3902 AA | Wave max : 6803 AA
+ [INFO] Percentage of the spectrum used : 12.1 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ Computing CCFs (Current time 16h3m22s) 
+
+
+ [INFO] Gravity center wavelength = 5016 AA 
+
+
+
+ CCFs computed (Current time 16h3m48s)
+
+ [INFO] CCF velocity step : 191 m/s
+ [INFO] Beta value of GND = 2.36
+ [INFO] SNR CCF continuum median : 1033
+ [INFO] Photon noise RV median : 7.60 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.07 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 315
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.23']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 10.52 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms

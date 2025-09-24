@@ -1,0 +1,542 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from YARARA
+ [INFO] FWHM = 10.00 km/s
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 4.400 kms | EW = 94.5 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 1.487 kms | EW = 32.8 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.666 kms | EW = 51.8 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 1.082 kms | EW = 22.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 0.658 kms | EW = 13.1 mA
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 3.760 kms | EW = 64.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 0.901 kms | EW = 14.8 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.816 kms | EW = 31.5 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.645 kms | EW = 12.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 1.985 kms | EW = 41.4 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.616 kms | EW = 11.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.161 kms | EW = 86.6 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 1.891 kms | EW = 39.2 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 5.973 kms | EW = 93.0 mA
+
+ [INFO] Percentage of the spectrum used : 29.1 [%] 
+
+
+ [INFO] Contrast CaH = 0.211 kms | EW = 4.3 mA
+
+ [INFO] Percentage of the spectrum used : 37.1 [%] 
+
+
+ [INFO] Contrast LiI = 3.536 kms | EW = 79.1 mA
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.26 0.5  0.66 0.26 4.4  1.49 2.67 1.08 0.66 3.76 0.9  1.82 0.21]
+ [INFO] Effective temperature = 6121 +/- 70 K
+ [INFO] Metallicity [Fe/H] = 0.03 +/- 0.07 dex
+ [INFO] Log(g) = 4.48 +/- 0.07 dex
+ [INFO] Ms = 1.07 +/- 0.02 Msol
+ [INFO] Rs = 1.02 +/- 0.08 Rsol
+ [INFO] BV = 0.56 +/- 0.02
+ [INFO] Atmospheric model set to : ATLAS_T6100_g4.5
+
+ [INFO] Metallicity abundances recipe launched
+ [INFO] Sigma FWHM selected from YARARA
+ [INFO] FWHM = 10.00 km/s
+
+ [INFO] Percentage of the spectrum used : 2.7 [%] 
+
+
+ [INFO] Contrast FeIU = 4.358 kms | EW = 93.6 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast FeIS = 1.425 kms | EW = 31.5 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast FeIIS = 2.621 kms | EW = 50.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.8 [%] 
+
+
+ [INFO] Contrast TiI = 0.977 kms | EW = 20.6 mA
+
+ [INFO] Percentage of the spectrum used : 1.5 [%] 
+
+
+ [INFO] Contrast VI = 0.509 kms | EW = 10.2 mA
+
+ [INFO] Percentage of the spectrum used : 1.3 [%] 
+
+
+ [INFO] Contrast MnI = 3.765 kms | EW = 64.3 mA
+
+ [INFO] Percentage of the spectrum used : 0.5 [%] 
+
+
+ [INFO] Contrast NdII = 0.824 kms | EW = 13.5 mA
+
+ [INFO] Percentage of the spectrum used : 0.8 [%] 
+
+
+ [INFO] Contrast TiII = 1.729 kms | EW = 30.0 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast CrI = 0.584 kms | EW = 11.7 mA
+
+ [INFO] Percentage of the spectrum used : 1.4 [%] 
+
+
+ [INFO] Contrast NiI = 1.857 kms | EW = 38.7 mA
+
+ [INFO] Percentage of the spectrum used : 0.9 [%] 
+
+
+ [INFO] Contrast CoI = 0.615 kms | EW = 11.9 mA
+
+ [INFO] Percentage of the spectrum used : 1.6 [%] 
+
+
+ [INFO] Contrast CaI = 4.128 kms | EW = 85.9 mA
+
+ [INFO] Percentage of the spectrum used : 2.4 [%] 
+
+
+ [INFO] Contrast SiI = 1.876 kms | EW = 38.9 mA
+
+ [INFO] Percentage of the spectrum used : 0.6 [%] 
+
+
+ [INFO] Contrast ScII = 5.944 kms | EW = 92.6 mA
+
+ [INFO] Percentage of the spectrum used : 29.1 [%] 
+
+
+ [INFO] Contrast CaH = 0.157 kms | EW = 3.2 mA
+
+ [INFO] Percentage of the spectrum used : 37.1 [%] 
+
+
+ [INFO] Contrast LiI = 3.325 kms | EW = 74.3 mA
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ATMOS XGB DETERMINATION YARARA ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] EW: [0.26 0.5  0.66 0.26 4.36 1.43 2.62 0.98 0.51 3.77 0.82 1.73 0.16]
+ [INFO] Effective temperature = 6123 +/- 70 K
+ [INFO] Metallicity [Fe/H] = 0.02 +/- 0.07 dex
+ [INFO] Log(g) = 4.48 +/- 0.07 dex
+ [INFO] Ms = 1.07 +/- 0.02 Msol
+ [INFO] Rs = 1.01 +/- 0.08 Rsol
+ [INFO] BV = 0.56 +/- 0.02
+ [INFO] Atmospheric model set to : ATLAS_T6100_g4.5
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Garfield.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 887
+ [INFO] Wave min : 4112 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 31.3 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ [INFO] CCF mask saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Garfield.fits
+
+ Computing CCFs (Current time 21h2m30s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 21h3m42s)
+
+ [INFO] CCF velocity step : 187 m/s
+ [INFO] Beta value of GND = 2.64
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 1662
+ [INFO] Photon noise RV median : 5.75 m/s
+ 
+ [INFO] Photon noise RV from calibration : 4.62 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 321
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.21']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 9.84 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Kitty.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 1180
+ [INFO] Wave min : 4256 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 38.6 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ [INFO] CCF mask saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Kitty.fits
+
+ Computing CCFs (Current time 21h4m45s) 
+
+
+ [INFO] Gravity center wavelength = 5345 AA 
+
+
+
+ CCFs computed (Current time 21h6m6s)
+
+ [INFO] CCF velocity step : 184 m/s
+ [INFO] Beta value of GND = 2.81
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 1947
+ [INFO] Photon noise RV median : 8.47 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.75 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 327
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.12']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 9.58 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Merlin.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 2219
+ [INFO] Wave min : 4500 AA | Wave max : 6833 AA
+ [INFO] Percentage of the spectrum used : 54.7 [%] (293401)
+
+ [INFO] CCF mask reduced for the first time, wait for the static mask producing... 
+
+
+ [INFO] CCF mask saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Merlin.fits
+
+ Computing CCFs (Current time 21h7m48s) 
+
+
+ [INFO] Gravity center wavelength = 5556 AA 
+
+
+
+ CCFs computed (Current time 21h9m48s)
+
+ [INFO] CCF velocity step : 179 m/s
+ [INFO] Beta value of GND = 3.12
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 2770
+ [INFO] Photon noise RV median : 35.63 m/s
+ 
+ [INFO] Photon noise RV from calibration : 27.59 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 333
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.15']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 8.99 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Garfield.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 887
+ [INFO] Wave min : 4112 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 31.3 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Garfield.fits
+
+ Computing CCFs (Current time 21h10m6s) 
+
+
+ [INFO] Gravity center wavelength = 5231 AA 
+
+
+
+ CCFs computed (Current time 21h11m10s)
+
+ [INFO] CCF velocity step : 187 m/s
+ [INFO] Beta value of GND = 2.64
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 1883
+ [INFO] Photon noise RV median : 5.08 m/s
+ 
+ [INFO] Photon noise RV from calibration : 4.09 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 321
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.16']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 9.82 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Kitty.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 1180
+ [INFO] Wave min : 4256 AA | Wave max : 6828 AA
+ [INFO] Percentage of the spectrum used : 38.6 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Kitty.fits
+
+ Computing CCFs (Current time 21h11m28s) 
+
+
+ [INFO] Gravity center wavelength = 5345 AA 
+
+
+
+ CCFs computed (Current time 21h12m53s)
+
+ [INFO] CCF velocity step : 184 m/s
+ [INFO] Beta value of GND = 2.81
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 2158
+ [INFO] Photon noise RV median : 7.64 m/s
+ 
+ [INFO] Photon noise RV from calibration : 6.10 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 327
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.11']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 9.56 km/s
+
+ [INFO] FWHM: 10.00 kms
+ [INFO] RV range updated to : 30.0 kms
+ [INFO] RV borders updated to : 20.0 kms
+ [INFO] BISSPAN borders updated to : 3.3 kms
+ [INFO] RV sys : -33.55 [km/s] 
+
+ [INFO] CCF mask selected : /srv/scratch/cretigni/Python/MASK_CCF/Merlin.txt
+
+ [INFO] Check of the lines SNR skiped
+
+ [INFO] Reference color : flat normalised continuum
+
+ [INFO] Nb lines in the mask : 2219
+ [INFO] Wave min : 4500 AA | Wave max : 6833 AA
+ [INFO] Percentage of the spectrum used : 54.7 [%] (293401)
+
+ [INFO] CCF mask found : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/CCF_MASK/CCF_Merlin.fits
+
+ Computing CCFs (Current time 21h13m12s) 
+
+
+ [INFO] Gravity center wavelength = 5556 AA 
+
+
+
+ CCFs computed (Current time 21h15m5s)
+
+ [INFO] CCF velocity step : 179 m/s
+ [INFO] Beta value of GND = 3.17
+[33m 
+[WARNING] Significant Kurtosis detected.[39m
+ [INFO] SNR CCF continuum median : 3167
+ [INFO] Photon noise RV median : 31.06 m/s
+ 
+ [INFO] Photon noise RV from calibration : 24.12 m/s 
+ [INFO] All the core values smaller than |V|<0.00 km/s removed from the fit
+ [INFO] Number of velocity bin = 333
+
+ [INFO] Summary table updated
+
+ [INFO] Treshold contrast about  ['0.14']  % (unreliable values = 0)
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MASTER CCF ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Master CCF FWHM : 8.99 km/s

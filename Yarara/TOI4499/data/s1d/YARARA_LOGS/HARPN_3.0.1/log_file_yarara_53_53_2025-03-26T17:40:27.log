@@ -1,0 +1,247 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN_3.0.1 with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : CORRECT ABSORPTION CONTINUUM ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+Model selected : ATLAS (T5900_g4.4)
+
+ [INFO] Resolution found R=60000 
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+mv            10.87
+RV_sys       -33.53
+Teff         5926.0
+Log_g          4.37
+Feh           -0.05
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+RHK             NaN
+SNR            71.0
+Nb_night       58.0
+Name: 0, dtype: object
+ [INFO] Spectra will be shifted by the planetary candidates
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+mv            10.87
+RV_sys       -33.53
+Teff         5926.0
+Log_g          4.37
+Feh           -0.05
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+RHK             NaN
+SNR            71.0
+Nb_night       58.0
+Name: 0, dtype: object
+ [INFO] Spectra will be shifted by the planetary candidates
+
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : ACTIVITY PROXIES PCA_SCIKIT EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+mv            10.87
+RV_sys       -33.53
+Teff         5926.0
+Log_g          4.37
+Feh           -0.05
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+RHK             NaN
+SNR            71.0
+Nb_night       58.0
+Name: 0, dtype: object
+ [INFO] Spectra will be shifted by the planetary candidates
+
+ [INFO] Spectra will be shifted by the planetary candidates
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : NEW MHK EXTRACTION ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+ [INFO] Reading the YARARA database for the Teff...
+ [INFO] References values selected in the database:
+Starname    TOI4499
+Ins           HARPN
+Sp_type     Unfound
+mv            10.87
+RV_sys       -33.53
+Teff         5926.0
+Log_g          4.37
+Feh           -0.05
+FWHM_tel      3.398
+FWHM_mgk     10.591
+FWHM_hrp     10.857
+FWHM_ktk       10.3
+Vsini           NaN
+Prot            NaN
+Pmag            NaN
+RHK             NaN
+SNR            71.0
+Nb_night       58.0
+Name: 0, dtype: object
+ [INFO] Spectra will be shifted by the planetary candidates
+
+
+ [INFO] Analysis of CaII(CaIIK)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.98%
+ [INFO] Med filling uncertainties (precision) = 2.51%
+ [INFO] Med filling uncertainties (accuracy) = 2.51%
+
+ [INFO] Analysis of CaII(CaIIH)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.09%
+ [INFO] Med filling uncertainties (precision) = 2.89%
+ [INFO] Med filling uncertainties (accuracy) = 2.89%
+
+ [INFO] Analysis of Balmer(Ha)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.64%
+ [INFO] Med filling uncertainties (precision) = 0.13%
+ [INFO] Med filling uncertainties (accuracy) = 0.10%
+
+ [INFO] Analysis of Balmer(Hb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.33%
+ [INFO] Med filling uncertainties (precision) = 0.11%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] Analysis of NaD(NaD1)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.01%
+ [INFO] Med filling uncertainties (precision) = 0.16%
+ [INFO] Med filling uncertainties (accuracy) = 0.13%
+
+ [INFO] Analysis of NaD(NaD2)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 2.10%
+ [INFO] Med filling uncertainties (precision) = 0.17%
+ [INFO] Med filling uncertainties (accuracy) = 0.14%
+
+ [INFO] Analysis of MgI(MgIa)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.67%
+ [INFO] Med filling uncertainties (precision) = 0.13%
+ [INFO] Med filling uncertainties (accuracy) = 0.11%
+
+ [INFO] Analysis of MgI(MgIb)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.86%
+ [INFO] Med filling uncertainties (precision) = 0.15%
+ [INFO] Med filling uncertainties (accuracy) = 0.12%
+
+ [INFO] Analysis of MgI(MgIc)
+[33m [WARNING] Correction map matching_ghost_a does not exist ![39m
+[33m [WARNING] Correction map matching_ghost_b does not exist ![39m
+ [INFO] Med flux uncertainties = 1.38%
+ [INFO] Med filling uncertainties (precision) = 0.11%
+ [INFO] Med filling uncertainties (accuracy) = 0.09%
+
+ [INFO] M-index = 58.00 +/- 1.90%
+
+ [INFO] M-index = 58.00 +/- 1.90 [52.75 -> 64.97] 
+
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated
+ [INFO] Proxies from HARPN_3.0.1 added to the Finch table
+ [INFO] All instruments available: ['HARPN_3.0.1']
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : FINCH MAGNETIC CYCLE PERIOD ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+
+[INFO] Fitting GP with Period boundaries 0.0 - 0.0 years
+[INFO] GP Pmag = 0.00 years

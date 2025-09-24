@@ -1,0 +1,169 @@
+ [INFO] Table founded
+ [INFO] Number of new spectra to preprocess : 2
+ Number of files to preprocess 2
+
+ [INFO] Table not founded
+ Number of files to match 2
+Loading the data, wait... 
+
+ [INFO] Number of files processed : 0/2 (0.0 %)
+
+ [INFO] Spectra borders are found between : 3874.2400 and 6909.0200
+
+ [INFO] Spectra dwave is : 0.0100 
+
+
+
+ [INFO] Spectra dwave is : 0.010000 
+
+Extraction of the new spectra, wait... 
+
+ [INFO] Table not founded
+ Number of files to reduce 2
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-23T06:24:46.685.p (SNR at 5500 : 49)
+Output file saved under : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-26T06:38:32.669.p (SNR at 5500 : 68)
+
+ Output directory is : /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/
+ [INFO] A previous master spectrum has been found.
+ [STEP INFO] Preprocessing...
+ [INFO] Table correctly specified
+ [STEP INFO] Matching frame...
+ [STEP INFO] Stacking frame...
+Loading the data, wait... 
+
+Number of bins : 2
+SNR 5500 statistic (Q1/Q2/Q3) : Q1 = 54 / Q2 = 59 / Q3 = 63
+
+ [STEP INFO] Normalisation frame...
+ [STEP INFO] Normalisation clustering algorithm
+Loading of the files, wait ... 
+
+ [INFO] Table not founded
+ Number of files to reduce 2
+
+Extraction of the new continua, wait... 
+
+
+Modification of file (1/3): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/MASTER/RASSINE_Master_spectrum_2024-12-06T13:04:19.p 
+# of anchor before : 706 
+# of anchor after out-of-cluster filtering : 704 
+# of anchor after twin filtering : 704 
+# of anchor after adding : 704
+
+Modification of file (2/3): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-23T06:24:46.685.p 
+# of anchor before : 498 
+# of anchor after out-of-cluster filtering : 225 
+# of anchor after twin filtering : 224 
+# of anchor after adding : 696
+
+Modification of file (3/3): /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/STACKED/RASSINE_Stacked_spectrum_B1.00_D2025-02-26T06:38:32.669.p 
+# of anchor before : 594 
+# of anchor after out-of-cluster filtering : 302 
+# of anchor after twin filtering : 297 
+# of anchor after adding : 701
+ [INFO] Table not founded
+ Number of files to reduce 2
+
+You have to specify the number of copy of the master file you want as argument.
+[33m [WARNING] Default value of master copies fixed at 4.[37m
+Computation of the intersection of the anchors points, wait ... 
+
+ [STEP INFO] Normalisation diff continuum
+
+[32m
+ [CODE LINE] python Rassine_trigger.py -s TOI4499 -i ESPRESSO -a 1 -b 1.0 -d HARPN -l 0.01 -o /srv/scratch/cretigni/Yarara/TOI4499/data/s1d/HARPN/[39m
+
+ [INFO] Venting parameters 
+
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [-1, 0.00011775, 0.030151834, 5.3] [39m
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN without reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 1m 38s 
+ ==============================================================================
+[39m
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN without reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ [INFO] Summary table updated
+
+ [INFO] Star found in the SIMBAD table
+
+Value after SIMBAD query
+----------------
+
+                                                            TOI4499
+Simbad_name                                            TIC120183168
+Sp_type                                                     Unfound
+Ra                                                    18 57 26.8230
+Dec                                                   +39 04 33.810
+Pma                                                          22.425
+Pmd                                                          29.132
+Rv_sys                                                       -34.11
+Mstar                                                             1
+Rstar                                                             1
+magU                                                            NaN
+magB                                                          11.15
+magV                                                          10.61
+magR                                                            NaN
+UB                                                              NaN
+BV                                                             0.54
+VR                                                              NaN
+Dist_pc                                                      176.19
+Teff                                                         6356.0
+Log_g                                                           NaN
+FeH                                                             NaN
+Ruwe                                                            1.0
+Age                                                             4.5
+Vsini                                                           2.0
+Vmicro                                                          1.0
+Vmacro                                                          1.0
+RHK                                                            -5.0
+SG                                                              0.7
+Prot                                                           10.5
+Pmag                                                             11
+FWHM                                                            6.0
+Contrast                                                      0.264
+EW                                                              0.0
+CCF_delta                                                         5
+stellar_template                                   MARCS_T5750_g4.5
+Contam_BERV                                                       0
+wave_min                                                          0
+wave_max                                                     100000
+FluxD                                                           0.0
+seasons_t0        [59254.02161602749, 59243.61585175343, 59236.8...
+seasons_t1        [59551.186230390646, 59559.99110785329, 59565....
+RV_rms                                                          0.0
+ [INFO] Simbad and header (284.3618,39.0761) sky coordinates are compatible (Δtheta = 0.00 arcmin)
+
+ [INFO] Reference name for the search : TIC120183168
+ [INFO] All names of the star : [nan, nan, nan, nan, nan, nan, nan]
+ [INFO] Star missing from the database Valenti_2005
+ [INFO] Star missing from the database Gray_2006
+ [INFO] Star missing from the database Takeda_2007
+ [INFO] Star missing from the database Adibekyan_2012
+ [INFO] Star missing from the database Brewer_2016
+ [INFO] Star missing from the database Hinkel_2017
+ [INFO] Star missing from the database Delgado_2019
+ [INFO] Star missing from the database Delgado_2021
+ [INFO] Star missing from the database GomesDaSilva_2021
+ [INFO] Star missing from the database Soubiran_2022
+ [INFO] Storage of the information...
+ [INFO] Storage of the information done
+
+ [INFO] Summary table updated

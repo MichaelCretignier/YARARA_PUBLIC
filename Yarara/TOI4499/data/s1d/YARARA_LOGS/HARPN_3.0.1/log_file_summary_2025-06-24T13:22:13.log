@@ -1,0 +1,49 @@
+
+ [INFO] Parameters used : star(TOI4499), instrument(HARPN), sig_clipping(3.0), DRS(3.0.1)
+------------------------------------------------
+ STAR LOADED FROM DACE : TOI4499 (HARPN)
+------------------------------------------------
+ [INFO] Query command line launched : Spectroscopy.get_timeseries('TOI4499')['HARPN']['3.0.1']['HARPN']
+ [INFO] 89 observations found with instrument mode HARPN
+
+       texp     bispan  bispan_err  ...     th_ar    th_ar1    th_ar2
+0   1800.0  11.774911    9.527352  ...  3.514200  3.253320  2.809953
+1   1800.0  31.975077    6.430575  ...  3.361918  3.191978  2.822367
+2   1800.0  -7.532724    5.495811  ...  3.445903  3.288602  2.978609
+3   1800.0 -25.867820    5.994929  ...  3.376865  3.172674  2.877079
+4   1800.0  -5.394324    6.152692  ...  3.366983  3.189350  2.677765
+..     ...        ...         ...  ...       ...       ...       ...
+84  1800.0  20.609433    6.622911  ...  3.458145  3.080862  2.833276
+85  1800.0   1.816372    7.492132  ...  3.283575  3.058156  2.641158
+86  1800.0  19.096427    8.577488  ...  3.279548  3.056435  2.572937
+87  1800.0   3.044371    5.969026  ...  3.375321  3.026744  2.757585
+88  1800.0 -12.761000    6.544737  ...  3.328599  3.103315  2.563008
+
+[89 rows x 45 columns] 
+
+ [INFO] The Keplerian solution below was found and will be removed:
+                p        k       e    peri   long     t0 status
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500      P
+ [INFO] A NZP model has been found!
+ [INFO] Total number of files found : 89
+ [INFO] K-IQ clipping will be performed with k = 3.0
+ [INFO] Raw file example : r.HARPN.2024-04-20T04-13-06.356.fits
+ [INFO] Raw First night : 2024-04-19, Last night : 2025-06-22
+ [INFO] CCF mask : G8 (74/89)
+ [INFO]  ('G9',) -34.84222882200993
+ [INFO] 88 files pass the QC check (1 rejected)
+ [INFO] QC check condition triggered
+ [INFO] 87 spectrum selected as valid on the pool of 89 spectra
+ [INFO] 86 days of observations (86) for the star : TOI4499
+ [INFO] First night : 2024-04-19, Last night : 2025-06-22
+ [INFO] BERV span of 28.8 km/s for the star : TOI4499
+ [WARNING] RV span too large (binary?,large amplitude planet?, transit?) for the star : TOI4499, current value of 263.1 m/s
+ [INFO] 0 file(s) not found on the pool of 86 files
+ [INFO] 86 file(s) can be reduced in the pipeline
+ [INFO] file saved /srv/scratch/cretigni/Yarara/TOI4499/data/s1d//TOI4499_HARPN_DRS-3-0-1.rdb
+ [INFO] Checking spectra already processed...
+ [INFO] 86 new spectra unprocessed on the 86 
+
+ [INFO] file saved /srv/scratch/cretigni/Yarara/TOI4499/data/s1d//HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv
+ [INFO] Keplerians found!
+ [INFO] Candidates found!

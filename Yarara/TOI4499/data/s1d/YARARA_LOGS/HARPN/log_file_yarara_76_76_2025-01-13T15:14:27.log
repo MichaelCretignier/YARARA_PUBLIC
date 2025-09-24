@@ -1,0 +1,17 @@
+[INFO] Extracting the products...
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+ [INFO] Reading of the raw frames...
+[32m
+ [CODE LINE] python Ghost_analysis.py -s TOI4499 -i HARPN -f 1[39m

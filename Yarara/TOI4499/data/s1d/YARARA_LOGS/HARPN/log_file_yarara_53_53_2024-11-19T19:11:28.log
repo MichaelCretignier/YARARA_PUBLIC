@@ -1,0 +1,15 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 1s 
+ ==============================================================================
+[39m
+[32m
+ [CODE LINE] python Animation_ID.py -s TOI4499 -i HARPN[39m

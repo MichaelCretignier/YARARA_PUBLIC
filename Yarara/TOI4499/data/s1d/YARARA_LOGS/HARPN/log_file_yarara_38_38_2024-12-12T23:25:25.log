@@ -1,0 +1,144 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+ [INFO] Planet with period 15.99 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+ [INFO] Planet with period 15.99 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+ [INFO] Planet with period 16.10 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+ [INFO] Planet with period 19.44 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+
+ Iteratif keplerian fit
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+ [INFO] Planet with period 19.35 has a lower FAP than 1.0 %. Break !
+
+ [INFO] Hierarchical periodogram launched with Ms = 1.03...
+
+ [INFO] Assessing significance of the 144 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Assessing significance of the 3 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Assessing significance of the 6 days signal 
+
+
+ [INFO] Nb groups = 8
+
+ [INFO] Nb groups populated = 8
+
+ [INFO] Nb elements with a group = 56
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : PRODUCE BASELINE SUMMARY ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+
+ [INFO] Keplerian table after QC filtering performed !
+
+ [INFO] Keplerian table V1 
+
+                   p           k       e    peri  ...  i_std  Tc_std   Tp  Tp_std
+planet 1  143.955000  130.015471  0.3442  295.96  ...    0.0     0.0  0.0     0.0
+planet 2    3.490212    1.182821  0.0000    0.00  ...    0.0     0.0  0.0     0.0
+planet 3    5.538772    0.002240  0.0000    0.00  ...    0.0     0.0  0.0     0.0
+
+[3 rows x 25 columns]
+
+ [INFO] Keplerian table V2 
+
+Empty DataFrame
+Columns: [p, k, e, peri, long, t0, phi, mass, a, dt, proba_t, Tc, p_std, k_std, e_std, phi_std, peri_std, long_std, a_std, mass_std, i, i_std, Tc_std, Tp, Tp_std, QC1, QC2, QC3, QC4]
+Index: []
+ [INFO] No new keplerian signals added to the model
+
+ [INFO] Lightcurve found for instrument : TESS 
+
+ [INFO] Light_curve_periodogram planet : 1
+ [INFO] Light_curve_periodogram planet : 2
+ [INFO] Light_curve_periodogram planet : 3
+
+ [INFO] The Keplerian solution below was found for planetary component:
+                p        k       e    peri   long       t0
+planet 1  143.955  130.993  0.3442  295.96  246.2  55500.0
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : FINCH MAGNETIC CYCLE PERIOD ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+[INFO] Table HARPN loaded
+[32m
+ [CODE LINE] python Animation_ID.py -s TOI4499 -i HARPN[39m
+[36m
+ [INFO] RAM [Gb] allocated now and peak value :  [38, 0.209297864, 2.054108013, 5.5] [39m
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 1m 37s 
+ ==============================================================================
+[39m

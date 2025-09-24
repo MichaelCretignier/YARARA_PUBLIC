@@ -1,0 +1,281 @@
+------------------------
+ STAR LOADED : TOI4499 
+------------------------
+
+ [INFO] Complete analysis HARPN with reference spectrum launched...
+
+ [INFO] Product used for the YV2 branch : s1d
+
+ [INFO] Summary table updated
+[31m ==============================================================================
+ [INFO] Intermediate time : 0h 0m 0s 
+ ==============================================================================
+[39m
+
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+---- RECIPE : MINDEX  ----
+
+TTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+
+[36m
+ [INFO] RAM used now (process_data) : 1.27 Go [39m
+ [INFO] Processing star with RV_sys = -33.54 km/s
+[36m
+ [INFO] RAM used now (0) : 1.43 Go [39m
+ [INFO] Extracting the products...
+[36m
+ [INFO] RAM used now (1) : 1.63 Go [39m
+ [INFO] Analysis of the 1000 x 150 RAW images (56 times)
+[36m
+ [INFO] RAM used now (2) : 1.76 Go [39m
+ [INFO] Orders localisation...
+[36m
+ [INFO] RAM used now (3) : 1.77 Go [39m
+ [INFO] Extraction of the different raw frame components...
+
+ [INFO] Nb groups = 25
+
+ [INFO] Nb groups populated = 25
+
+ [INFO] Nb elements with a group = 150000
+[36m
+ [INFO] RAM used now (4) : 1.84 Go [39m
+ [INFO] Fitting of the background...
+ [INFO] Fitting of the ghost...
+[36m
+ [INFO] RAM used now (5) : 1.85 Go [39m
+ [INFO] Correction map production...
+[36m
+ [INFO] RAM used now (6) : 2.02 Go [39m
+ [INFO] Extraction of the CaII order...
+ [INFO] Analysis of the CaII K line (462,78)
+ [INFO] Line detected on the S2D order  0
+ [INFO] PCA on 1000 x 150 data
+ [INFO] Wavelength solution...
+
+ [INFO] Replacing NaN by the median...
+ [INFO] Analysis of the 1650 x 130 RAW images (56 times)
+[36m
+ [INFO] RAM used now (2) : 2.19 Go [39m
+ [INFO] Orders localisation...
+[36m
+ [INFO] RAM used now (3) : 2.23 Go [39m
+ [INFO] Extraction of the different raw frame components...
+
+ [INFO] Nb groups = 25
+
+ [INFO] Nb groups populated = 25
+
+ [INFO] Nb elements with a group = 214500
+[36m
+ [INFO] RAM used now (4) : 2.26 Go [39m
+ [INFO] Fitting of the background...
+ [INFO] Fitting of the ghost...
+[36m
+ [INFO] RAM used now (5) : 2.26 Go [39m
+ [INFO] Correction map production...
+[36m
+ [INFO] RAM used now (6) : 2.45 Go [39m
+ [INFO] Extraction of the CaII order...
+ [INFO] Analysis of the CaII H line (406,83)
+ [INFO] Line detected on the S2D order  2
+ [INFO] PCA on 1650 x 130 data
+ [INFO] Wavelength solution...
+
+ [INFO] Replacing NaN by the median...
+ [INFO] Analysis of the CaII K line (1210,42)
+ [INFO] Line detected on the S2D order  1
+ [INFO] PCA on 1650 x 130 data
+ [INFO] Wavelength solution...
+
+ [INFO] Replacing NaN by the median...
+[36m
+ [INFO] RAM used now (plot_data) : 1.79 Go [39m
+[36m
+ [INFO] RAM used now (extracte_mindex) : 1.82 Go [39m
+
+ --- RECIPE --- MINDEX EXTRACTION 
+
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+ [INFO] Velocity broadening factor = 0.75 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+ [INFO] Velocity broadening factor = 0.75 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+ [INFO] Velocity broadening factor = 0.75 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.46
+ [INFO] Scaling coeff: 0.85
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.37
+ [INFO] Scaling coeff: 0.41
+
+ --- RECIPE --- MINDEX EXTRACTION 
+
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+ [INFO] Velocity broadening factor = 0.88 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+ [INFO] Velocity broadening factor = 0.88 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+ [INFO] Velocity broadening factor = 0.88 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.46
+ [INFO] Scaling coeff: 0.77
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.37
+ [INFO] Scaling coeff: 0.40
+
+ --- RECIPE --- MINDEX EXTRACTION 
+
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+ [INFO] Velocity broadening factor = 1.00 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+ [INFO] Velocity broadening factor = 1.00 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+ [INFO] Velocity broadening factor = 1.00 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.46
+ [INFO] Scaling coeff: 0.73
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.35
+ [INFO] Scaling coeff: 0.41
+
+ --- RECIPE --- MINDEX EXTRACTION 
+
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+ [INFO] Velocity broadening factor = 1.12 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+ [INFO] Velocity broadening factor = 1.12 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+ [INFO] Velocity broadening factor = 1.12 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.43
+ [INFO] Scaling coeff: 0.66
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.35
+ [INFO] Scaling coeff: 0.32
+
+ --- RECIPE --- MINDEX EXTRACTION 
+
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+ [INFO] Velocity broadening factor = 1.25 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+ [INFO] Velocity broadening factor = 1.25 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+ [INFO] Velocity broadening factor = 1.25 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.45
+ [INFO] Scaling coeff: 0.82
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.30
+ [INFO] Scaling coeff: 0.33
+
+ [INFO] Optimization of the velocity parameter concluded.
+
+ [AUTO] Optimal velocity parameter = 0.78
+ [AUTO] Optimal velocity parameter = 0.81
+ [AUTO] Optimal velocity parameter = 1.11
+
+ --- RECIPE --- MINDEX EXTRACTION 
+
+ [INFO] M-index recipe launched with Teff = 5926 K
+ [INFO] Fitting of the M-index with the E1 profiles (Teff = 5930 K)...
+
+ [INFO] Analysis of the line X503-Y78_CaIIK... 
+ [INFO] Velocity broadening factor = 0.78 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X447-Y83_CaIIH... 
+ [INFO] Velocity broadening factor = 0.81 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+
+ [INFO] Analysis of the line X1251-Y42_CaIIK... 
+ [INFO] Velocity broadening factor = 1.11 
+
+
+ [INFO] Number of incorrect fit : 0 / 56
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.47
+ [INFO] Scaling coeff: 0.67
+ [INFO] Ref line: X447-Y83_CaIIH
+ [INFO] Scaling coeff: 0.39
+ [INFO] Scaling coeff: 0.43
+[36m
+ [INFO] RAM used now (plot_mindex) : 1.82 Go [39m
+['X503-Y78_CaIIK', 'X447-Y83_CaIIH', 'X1251-Y42_CaIIK']
