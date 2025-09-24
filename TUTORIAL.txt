@@ -21,7 +21,8 @@ Yarara
                 └── RAW
 		    └ *.fits
 
-The code is initiated by the Dace_extracted_table.csv that contains minimal information required.Usual provided by standard DRS and extracted from the CCF *.fits header. 
+The code is initiated by the Dace_extracted_table.csv that contains minimal information required.
+Those are usually provided by standard DRS and extracted from the CCF *.fits header. 
 
 The table also contains the fileroots to point toward the files to be processed.
 In principle "RAW" don't need to be in 'Yarara' and can be everywhere, but I recommend it to make easier sharing of the data/code.  
