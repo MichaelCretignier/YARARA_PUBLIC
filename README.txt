@@ -1,3 +1,13 @@
+[CONDA Environment] 
+
+--OLD INSTALL (Intel Chip)-- 
+conda create -n yarara python=3.8.8 \
+conda activate yarara \
+
+--NEW INSTALL (Mac M4 Chip)-- 
+conda create -n yarara python=3.13.5 \
+conda activate yarara \
+
 [IPython]
 
 YARARA has been designed and thought to be launched in IPython and not the Python shell.
