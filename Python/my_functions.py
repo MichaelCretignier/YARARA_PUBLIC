@@ -5556,19 +5556,49 @@ def rsync_YARARA_public():
     for f in files:
         os.system('cp /Users/cretignier/Documents/GitHub/YARARA/Python/'+f+' /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
 
+    for f in ['my_audio_tools.py']:
+        os.system('rm /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/'+f)
+
     directories = [
         'ardent',
         'arve',
         'Bezier',
         'Boo',
+        'VALD',
+        'l1periodogram',
         'build',
+        'MASK_CCF',
+        'waipy',
+        'jadeR',
         'references',
         'Material_compile',
     ]
 
+    for d in directories:
+        os.system('cp -rf /Users/cretignier/Documents/GitHub/YARARA/Python/'+d+' /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
+
     git_push('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/')
 
 def rsync_YARARA():
+
+    directories = [
+        'ardent',
+        'arve',
+        'Bezier',
+        'Boo',
+        'VALD',
+        'l1periodogram',
+        'build',
+        'MASK_CCF',
+        'waipy',
+        'jadeR',
+        'references',
+        'Material_compile',
+    ]
+
+    for d in directories:
+        os.system('cp -rf /Users/cretignier/Documents/Python/'+d+' /Users/cretignier/Documents/GitHub/YARARA/Python/')
+
     os.system('cp /Users/cretignier/Documents/Python/*.py /Users/cretignier/Documents/GitHub/YARARA/Python')
     os.system('cp -rf /Users/cretignier/Documents/Python/Material_compile /Users/cretignier/Documents/GitHub/YARARA/Python')
     git_push('/Users/cretignier/Documents/GitHub/YARARA/')
