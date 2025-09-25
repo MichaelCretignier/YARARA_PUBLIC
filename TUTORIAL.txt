@@ -67,8 +67,8 @@ YARARA first loop:
 ##################################
 
 YARARA:
-	○ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1
+	○ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
 
-
+-r option specify to the code that the master spectrum (created in STAGE=14) has to be used
 
 
