@@ -1,3 +1,8 @@
+[Install]
+
+YARARA can be quite complex to install since it is based on several Python Libraries + C code compilation. 
+It's recommended to create a Python environment since library versioning will likely break your main install or won't run at all.
+
 [CONDA Environment] 
 
 --OLD INSTALL (Intel Chip)-- 
@@ -17,11 +22,6 @@ Be sure you have:
 
 Ipython 7.22.0 (for an old Python 3.8.8, old Mac Intel Chip)
 Ipython 9.5.0 (for a new Python 3.13.5, new Mac M4 Chip)
-
-[Install]
-
-YARARA can be quite complex to install since it is based on several Python Libraries + C code compilation. 
-It's recommended to create a Python environment since library versioning will likely break your main install or won't run at all.
 
 The versioning of the libraries can be found in: 
 	
