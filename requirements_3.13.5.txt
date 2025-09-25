@@ -1,3 +1,4 @@
+ipython==9.5.0
 pandas==2.3.2
 numpy==1.26.4
 astropy==7.2.0
@@ -19,6 +20,5 @@ wpca==0.1
 xgboost==3.0.5
 rebound==4.4.10
 reboundx==4.4.2
-ipython==9.5.0
 PyQt5==5.15.11
 colorama==0.4.6
