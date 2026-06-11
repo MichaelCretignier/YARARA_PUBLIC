@@ -203,8 +203,14 @@ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 
 
 The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.
 
+## ⑥ Updating the Keplerian signals and iterative processing
 
-## ⑤ Citations
+In YARARA, large RV shift signals induce by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
+
+Once you are convinced a RV signal is induced by planets, this latter should be included in the static table of planetary signals. 
+
+
+## ⑦ Citations
 
 Please cite the relevant works:
 
