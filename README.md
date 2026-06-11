@@ -108,6 +108,10 @@ import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 
 Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).
 
+```bash
+macosx_python_include_dir = ['/Users/cretignier/opt/anaconda3/lib/python3.8/site-packages/numpy/core/include/numpy/']
+```
+
 Once path modified, run in a terminal:
 
 ```bash
