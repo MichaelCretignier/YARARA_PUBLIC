@@ -130,21 +130,23 @@ It follows a star -> instrument nesting.
 
 In Yarara, an instrument is considered as a spectrograph + a DRS versioning (see below)
 
-Yarara \
-├── TOI4499  (e.g) \
-├── HD128621 (e.g) \
-└── STARNAME \
-    └── data \
-        ├── e2ds \
-        └── s1d \
-            ├── HARPS03_3.5   (e.g) \
-            ├── HARPS03_3.3.6 (e.g) \
-            ├── HARPN_3.0.1   (e.g) \
-            └── SPECTRO_DRS    \
-                ├── DACE_TABLE \
-                │   └ Dace_extracted_table.csv \
-                └── RAW \
-		    └ *.fits \
+```bash
+Yarara/
+├── TOI4499/                 (e.g.)
+├── HD128621/                (e.g.)
+└── STARNAME/
+    └── data/
+        ├── e2ds/
+        └── s1d/
+            ├── HARPS03_3.5/     (e.g.)
+            ├── HARPS03_3.3.6/   (e.g.)
+            ├── HARPN_3.0.1/     (e.g.)
+            └── SPECTRO_DRS/
+                ├── DACE_TABLE/
+                │   └── Dace_extracted_table.csv
+                └── RAW/
+                    └── *.fits
+```
 
 The code is initiated by the Dace_extracted_table.csv that contains minimal information required.
 Those are usually provided by standard DRS and extracted from the CCF *.fits header. 
