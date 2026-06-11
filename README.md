@@ -5,6 +5,8 @@
 </p>
 
 
+YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other spectrograph such as ESPRESSO, SOPHIE, CORALIE to some extend.
+
 ## ① Contact Me
 
 If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.uk
@@ -15,8 +17,6 @@ Example of the YARARA ID card for a star (TOI4499):
 <p align="center">
   <img src="ID_card.png" alt="Project logo" width="800">
 </p>
-
-YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other spectrograph such as ESPRESSO, SOPHIE, CORALIE to some extend.
 
 The code includes the corrections at the spectral level of:
 
