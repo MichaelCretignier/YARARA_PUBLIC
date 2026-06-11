@@ -4,6 +4,13 @@
   <img src="logo.png" alt="Project logo" width="400">
 </p>
 
+
+## ① Contact Me
+
+If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.uk
+
+## ② Description
+
 YARARA is a code to process spectra time-series from S1D order-merged data level. 
 
 The code includes the corrections of:
@@ -39,26 +46,6 @@ YARARA includes:
 4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
 5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
 6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
-
-## ① Contact Me
-
-If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.uk
-
-## ② Citations
-
-Please cite the relevant works:
-
-- **YARARA (V2)** — [Cretignier et al. 2024] (https://ui.adsabs.harvard.edu/abs/2023A%26A...678A...2C/abstract)
-
-- **YARARA (V1)** — [Cretignier et al. 2021] (https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
-
-- **RASSINE** — [Cretignier et al. 2020b] (https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
-
-- **Atmospheric parameters** — [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
-
-- **MHK activity index** — [Cretignier et al. 2024a](https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.2940C/abstract) + [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
-
-- **VSINI** — Cretignier et al. (in prep.)
 
 ## ③ Installation
 
@@ -129,5 +116,19 @@ And move `./build/*/periodogram_new3.cpython*.so` file created in the Python dir
 
 Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.
 
-## ⑤ Code C compilation
 
+## ⑤ Citations
+
+Please cite the relevant works:
+
+- **YARARA (V2)** — [Cretignier et al. 2024] (https://ui.adsabs.harvard.edu/abs/2023A%26A...678A...2C/abstract)
+
+- **YARARA (V1)** — [Cretignier et al. 2021] (https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
+
+- **RASSINE** — [Cretignier et al. 2020b] (https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
+
+- **Atmospheric parameters** — [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
+
+- **MHK activity index** — [Cretignier et al. 2024a](https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.2940C/abstract) + [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
+
+- **VSINI** — Cretignier et al. (in prep.)
