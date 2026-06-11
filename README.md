@@ -18,7 +18,7 @@ Example of the YARARA ID card for a star (TOI4499):
 
 YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other spectrograph such as ESPRESSO, SOPHIE, CORALIE to some extend.
 
-The code includes the corrections of:
+The code includes the corrections at the spectral level of:
 
 1) Stellar continuum (RASSINE)
 2) Cosmics rays
@@ -28,7 +28,7 @@ The code includes the corrections of:
 6) Interference pattern
 7) Stellar activity 
 
-The codes automatically provide: 
+The codes automatically provides as output: 
 
 1) Clean spectra time-series
 2) Clean CCFs
