@@ -52,23 +52,23 @@ As described in Cretignier et al. 2023:\
 
 ## ③ Installation
 
-YARARA can be quite complex to install since it is based on several Python Libraries + C code compilation. 
-It is recommended to create a Python environment since library versioning will likely break your main install or won't run at all.
+YARARA is based on several Python Libraries + C code compilation. 
+It is recommended to create a Python environment since library versioning will likely break your main install or will not run at all.
 
-YARARA has been designed and thought to be launched in IPython and not the Python shell.
+YARARA has been designed and thought to be launched in `IPython` and not the Python shell.
 This guarantees an easier debugging of the code.
 
-Tested version of the pipelines are:
+Tested versions of the pipelines are:
 
-Ipython 7.22.0 (for an old Python 3.8.8, old Mac Intel Chip) \
-Ipython 9.5.0 (for a new Python 3.13.5, new Mac M4 Chip)
+`Ipython 7.22.0` (for an old `Python 3.8.8`, old Mac Intel Chip) \
+`Ipython 9.5.0` (for a new `Python 3.13.5`, new Mac M4 Chip)
 
 The versioning of the libraries can be found in: 
 	
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
 
-Rather than installing all the libraries with the requirement.txt file, it is recommand to follow the step-by-step guide here below.
+Instead of installing all the libraries with the requirement.txt files, it is recommanded to follow the step-by-step guide here below.
 
 Move into the directory `Python/` and open an IPython shell:
 
@@ -77,7 +77,7 @@ cd ../YARARA_PUBLIC/Python/
 ipython
 ```
 
-Launch the following codes one after the next, and install the required library asked after each crash,until all the libraries are downloaded (check [C compilation](#flag_compile) for unexpected error):
+Launch the following codes one after the next, and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for unexpected error):
 
 
 ```python
@@ -98,7 +98,7 @@ run yarara_compile.py
 
 <a id="flag_compile"></a>
 
-Two libraries are C (GLS periodogram and LBL RVs) that require an C compilation. 
+Two libraries are C (GLS periodogram and LBL RVs) that require a C code compilation. 
 Without it, these lines of code won't work:
 
 ```python
