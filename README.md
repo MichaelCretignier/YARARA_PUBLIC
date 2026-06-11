@@ -16,7 +16,7 @@ Example of the YARARA ID card for a star (TOI4499):
   <img src="ID_card.png" alt="Project logo" width="800">
 </p>
 
-YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other such as ESPRESSO, SOPHIE, CORALIE to some extend.
+YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other spectrograph such as ESPRESSO, SOPHIE, CORALIE to some extend.
 
 The code includes the corrections of:
 
@@ -35,8 +35,10 @@ The codes automatically provide:
 3) Curated tailored line selection (KitCat)
 4) LBL RVs 
 5) Clean RV time-series
-6) Iterated GLS Keplerian fit
-7) Stellar atmospheric parmeters (Teff, Logg, FeH, activity level - MHK)
+6) Keplerian fit and planetary candidates with an iterated GLS
+7) Stellar atmospheric parameters (Teff, Logg, FeH, activity level - MHK)
+
+All the informations being automatically summarized in the YARARA ID card.
 
 As described in Cretignier et al. 2023:
 	- Products obtained by DRS and input of the pipeline are called YARARA V0 (YV0) 
