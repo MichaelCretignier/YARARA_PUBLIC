@@ -57,7 +57,7 @@ This guarantees an easier debugging of the code.
 
 Be sure you have:
 
-Ipython 7.22.0 (for an old Python 3.8.8, old Mac Intel Chip)
+Ipython 7.22.0 (for an old Python 3.8.8, old Mac Intel Chip) \
 Ipython 9.5.0 (for a new Python 3.13.5, new Mac M4 Chip)
 
 The versioning of the libraries can be found in: 
@@ -70,7 +70,7 @@ but rather follows the steps below.
 
 Here is a step-by-step guide.
 
-Move into the directory and open an IPython shell:
+Move into the directory `Python/` and open an IPython shell:
 
 ```bash
 cd ../YARARA_PUBLIC/Python/
