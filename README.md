@@ -13,10 +13,13 @@ If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.
 
 ## ② Description
 
-Example of the YARARA ID card for a star (TOI4499):
 <p align="center">
   <img src="ID_card.png" alt="Project logo" width="800">
 </p>
+<p align="center">
+  <em>Example of the YARARA ID card for a star (TOI4499).</em>
+</p>
+
 
 The code includes the corrections at the spectral level of:
 
