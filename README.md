@@ -35,12 +35,12 @@ The code includes the corrections at the spectral level of:
 The codes automatically provides as output: 
 
 1) Clean spectra time-series
-2) Clean CCFs
-3) Curated tailored line selection (KitCat)
+2) Curated tailored line selection (KitCat)
+3) Clean CCFs (Standards mask + KitCat)
 4) LBL RVs 
-5) Clean RV time-series
+5) Clean RV time-series (CCF + LBL)
 6) Keplerian fit and planetary candidates with an iterated GLS
-7) Stellar atmospheric parameters (Teff, Logg, FeH, activity level - MHK)
+7) Stellar atmospheric parameters (Teff, Logg, FeH, Vsini, activity level - MHK)
 
 All the informations being automatically summarized in the YARARA ID card.
 
@@ -49,15 +49,6 @@ As described in Cretignier et al. 2023:\
 	- Products obtained by correcting the spectra are called YARARA V1 (YV1) \
 	- Products obtained by correcting spectra + time-domain are called YARARA V2 (YV2) \
 	- Products obtained by correcting the spectra with activity injected back are called YARARA VA (YVA) \
-
-YARARA includes:
-
-1) a packaged version of [RASSINE](https://github.com/MichaelCretignier/Rassine_public)
-2) a packaged version of [SNAKY](https://github.com/MichaelCretignier/SNAKY)
-3) a packaged version of [FINCH](https://github.com/MichaelCretignier/FINCH)
-4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
-5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
-6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
 
 ## ③ Installation
 
@@ -226,3 +217,13 @@ Please cite the relevant works:
 - **MHK activity index** — [Cretignier et al. 2024a](https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.2940C/abstract) + [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
 
 - **VSINI** — Cretignier et al. (in prep.)
+
+YARARA includes:
+
+1) a packaged version of [RASSINE](https://github.com/MichaelCretignier/Rassine_public)
+2) a packaged version of [SNAKY](https://github.com/MichaelCretignier/SNAKY)
+3) a packaged version of [FINCH](https://github.com/MichaelCretignier/FINCH)
+4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
+5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
+6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
+
