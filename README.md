@@ -118,7 +118,7 @@ Once path modified, run in a terminal:
 python setup_periodogram_new.py build
 ```
 
-And move `./build/*/periodogram_new3.cpython*.so` file created in the Python directory
+And move `./build/*/periodogram_new3.cpython*.so` file created in the main `Python/` directory
 
 Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.
 
