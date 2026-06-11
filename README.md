@@ -168,7 +168,7 @@ YARARA is made of four steps:
 	3) The creation of a master quiet spectrum by calling YV1 once
 	4) The second iteration loop pushing toward YV2
 
-Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code:
+Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code inside `Python/`:
 
 	run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
 
@@ -205,12 +205,29 @@ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 
 
 The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.
 
-## ⑥ Updating the Keplerian signals and iterative processing
+## ⑥ Updating the Keplerian signals, including transit information and iterative processing
 
 In YARARA, large RV shift signals induce by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
 
-Once you are convinced a RV signal is induced by planets, this latter should be included in the static table of planetary signals. 
+Once you are convinced a RV signal is induced by planets, this latter should be included in the static table  `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: 
 
+```python
+table_keplerians.p = {
+  'TOI4499':                  p        k        e     peri        long     t0 status
+    planet 1  145.7191  129.292  0.35529  295.548      38.355  55500      P
+    planet 2  3.490212      2.0        0        0  296.046407  55500      C
+    planet 3  5.538772      1.5        0        0   95.551365  55500      C
+}
+```
+
+The status is used to distinguish confirmed planetary-like signals (P) from candidates (C). Confirmed (P) signals will be used to shifts the spectra and those signals will therefore be missing from the spectra time series and CCFs. Candidates (C) are only used to be preserved in time-domain fit by including them in the vector basis.
+
+
+Similarly, transit information can be provided to `Python/database/KEPLERIAN/table_transits.p` in order to display the information in the relevant plots.
+
+```python
+table_transits.p = {'TOI4499': {'3.49-R2.1': [60338.925724], '5.54-R2.1': [60335.262371]}}
+```
 
 ## ⑦ Citations
 
