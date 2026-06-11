@@ -209,7 +209,7 @@ The second iteration loop start on stage 3 and not 2 since stage 2 is erasing th
 
 In YARARA, large RV shift signals induce by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
 
-Once you are convinced a RV signal is induced by planets, this latter should be included in the static table  `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: 
+Once you are convinced a RV signal is induced by planets, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: 
 
 ```python
 table_keplerians.p = {
@@ -223,11 +223,13 @@ table_keplerians.p = {
 The status is used to distinguish confirmed planetary-like signals (P) from candidates (C). Confirmed (P) signals will be used to shifts the spectra and those signals will therefore be missing from the spectra time series and CCFs. Candidates (C) are only used to be preserved in time-domain fit by including them in the vector basis.
 
 
-Similarly, transit information can be provided to `Python/database/KEPLERIAN/table_transits.p` in order to display the information in the relevant plots.
+Similarly, transit information can be provided to the dictionary table `Python/database/KEPLERIAN/table_transits.p` in order to display the information in the relevant plots.
 
 ```python
 table_transits.p = {'TOI4499': {'3.49-R2.1': [60338.925724], '5.54-R2.1': [60335.262371]}}
 ```
+
+A transiting planet around the star X with period 3.49 days, 2.1 earth radius and observed T0 at 60338.925724 and 60342.415724 should be specified as `'X':{'3.49-R2.1': [60338.925724,60342.415724]}`.
 
 ## ⑦ Citations
 
