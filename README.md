@@ -25,8 +25,9 @@ The code includes the corrections at the spectral level of:
 3) Telluric lines
 4) PSF variations
 5) Ghosts
-6) Interference pattern
-7) Stellar activity 
+6) ThAr bleeding
+7) Interference pattern
+8) Stellar activity 
 
 The codes automatically provides as output: 
 
@@ -63,7 +64,7 @@ It is recommended to create a Python environment since library versioning will l
 YARARA has been designed and thought to be launched in IPython and not the Python shell.
 This guarantees an easier debugging of the code.
 
-Be sure you have:
+Tested version of the pipelines are:
 
 Ipython 7.22.0 (for an old Python 3.8.8, old Mac Intel Chip) \
 Ipython 9.5.0 (for a new Python 3.13.5, new Mac M4 Chip)
@@ -73,10 +74,7 @@ The versioning of the libraries can be found in:
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
 
-Do not install them all in one with the requirement.txt command line, 
-but rather follows the steps below.
-
-Here is a step-by-step guide.
+Rather than installing all the libraries with the requirement.txt file, it is recommand to follow the step-by-step guide here below.
 
 Move into the directory `Python/` and open an IPython shell:
 
