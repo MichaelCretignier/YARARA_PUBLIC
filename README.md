@@ -181,10 +181,8 @@ As an example for the benchmark star:
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
+# -l options values (0 = unbinned, 1 = daily binned, 0.01 = 15 min binned)
 ```
-
--l option is the stacking of the spectra in days units \
-(0=unbinned, 1=daily binned, 0.01 = ~15min binned)
 
 2) YARARA initialisation:
 
