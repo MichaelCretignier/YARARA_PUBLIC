@@ -148,7 +148,7 @@ Yarara/
                     └── *.fits
 ```
 
-The code is initiated by the Dace_extracted_table.csv that contains minimal information required.
+The code is initiated by the `Dace_extracted_table.csv` that contains minimal information required.
 Those are usually provided by standard DRS and extracted from the CCF *.fits header. 
 
 The table also contains the fileroots to point toward the files to be processed.
@@ -162,7 +162,7 @@ YARARA is made of four steps:
 	3) The creation of a master quiet spectrum by calling YV1 once
 	4) The second iteration loop pushing toward YV2
 
-Each step of this sequence are performed via a trigger_INSTRUMENT.py code:
+Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code:
 
 	run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
 
@@ -171,7 +171,7 @@ And all of them have to be launched individually (not packed in a single "main.p
 
 As an example for the benchmark star:
 
-1) RASSINE:
+1) RASSINE (STAGE = [-1 → -1]):
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
@@ -180,19 +180,19 @@ run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
 -l option is the stacking of the spectra in days units 
 (0=unbinned, 1=daily binned, 0.01 = ~15min binned)
 
-2) YARARA initialisation:
+2) YARARA initialisation (STAGE = [0 → 1]):
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b 0 -e 1 -D 3.0.1
 ```
 
-3) YARARA first iterative loop:
+3) YARARA first iterative loop (STAGE = [2 → 14]):
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
 ```
 
-4) YARARA second loop (main loop):
+4) YARARA second loop (main loop) (STAGE = [3 → 40]):
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
