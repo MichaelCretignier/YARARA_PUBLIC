@@ -4,9 +4,9 @@
   <img src="logo.png" alt="Project logo" width="400">
 </p>
 
-YARARA is a code to process spectra time-series: 
+YARARA is a code to process spectra time-series from S1D order-merged data level. 
 
-BThe code contains the corrections of:
+The code includes the corrections of:
 
 1) Stellar continuum (RASSINE)
 2) Cosmics rays
@@ -31,7 +31,7 @@ YARARA includes:
 1) a packaged version of [RASSINE](https://github.com/MichaelCretignier/Rassine_public)
 2) a packaged version of [SNAKY](https://github.com/MichaelCretignier/SNAKY)
 3) a packaged version of [FINCH](https://github.com/MichaelCretignier/FINCH)
-4) a packaged version of [ARVE] (Al Moullah et al. 2025) [https://pypi.org/project/arve/]
+4) a packaged version of [ARVE] (https://pypi.org/project/arve/) (Al Moullah et al. 2025)
 5) a packaged version of [L1 periodogram] (Hara et al. 2017) [https://github.com/nathanchara/l1periodogram]
 6) a packaged version of [Kepmodel] (Delisle et al. 2016) [https://www.astro.unige.ch/~delisle/kepmodel/doc/]
 
