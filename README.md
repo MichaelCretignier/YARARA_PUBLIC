@@ -169,31 +169,32 @@ And all of them have to be launched individually (not packed in a single "main.p
 
 As an example for the benchmark star:
 
-##################################
+1) RASSINE:
 
-RASSINE:
-
-	○ run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
+```python
+run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
+```
 
 -l option is the stacking of the spectra in days units 
 (0=unbinned, 1=daily binned, 0.01 = ~15min binned)
 
-##################################
+2) YARARA initialisation:
 
-YARARA initialisation:
-	○ run trigger_yarara_harpn.py -s TOI4499 -b 0 -e 1 -D 3.0.1
+```python
+run trigger_yarara_harpn.py -s TOI4499 -b 0 -e 1 -D 3.0.1
+```
 
-##################################
+3) YARARA first iterative loop:
 
-YARARA first loop:
+```python
+run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
+```
 
-	○ run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
+4) YARARA second loop (main loop):
 
-##################################
-
-YARARA:
-	○ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
-
+```python
+run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
+```
 -r option specify to the code that the master spectrum (created in STAGE=14) has to be used
 
 
