@@ -34,6 +34,7 @@ The codes automatically provide:
 7) Stellar atmospheric parmeters (Teff, Logg, FeH, activity level - MHK)
 
 As described in Cretignier et al. 2023:
+	- Products obtained by DRS and input of the pipeline are called YARARA V0 (YV0) 
 	- Products obtained by correcting the spectra are called YARARA V1 (YV1) 
 	- Products obtained by correcting spectra + time-domain are called YARARA V2 (YV2) 
 	- Products obtained by correcting the spectra with activity injected back are called YARARA VA (YVA) 
@@ -126,7 +127,7 @@ ipython
 ```
 
 YARARA uses a specific file tree architecture that can't be changed 
-It follows a star -> instrument nesting.
+It follows a star → instrument nesting.
 
 In Yarara, an instrument is considered as a spectrograph + a DRS versioning (see below)
 
@@ -152,7 +153,7 @@ The code is initiated by the `Dace_extracted_table.csv` that contains minimal in
 Those are usually provided by standard DRS and extracted from the CCF *.fits header. 
 
 The table also contains the fileroots to point toward the files to be processed.
-In principle "RAW" don't need to be in 'Yarara' and can be everywhere, but I recommend it to make easier sharing of the data/code.  
+In principle "RAW" don't need to be in `Yarara/` and can be everywhere, but I recommend it to make easier sharing of the data/code.  
 
 
 YARARA is made of four steps:
