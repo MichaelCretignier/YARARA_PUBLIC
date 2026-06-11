@@ -177,7 +177,7 @@ As an example for the benchmark star:
 run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
 ```
 
--l option is the stacking of the spectra in days units 
+-l option is the stacking of the spectra in days units \
 (0=unbinned, 1=daily binned, 0.01 = ~15min binned)
 
 2) YARARA initialisation:
@@ -226,4 +226,5 @@ YARARA includes:
 4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
 5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
 6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
+7) a packaged version of [ARDENT](https://github.com/manustalport/ardent) (Stalport et al. 2025)
 
