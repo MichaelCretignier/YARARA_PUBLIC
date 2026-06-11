@@ -31,9 +31,9 @@ YARARA includes:
 1) a packaged version of [RASSINE](https://github.com/MichaelCretignier/Rassine_public)
 2) a packaged version of [SNAKY](https://github.com/MichaelCretignier/SNAKY)
 3) a packaged version of [FINCH](https://github.com/MichaelCretignier/FINCH)
-4) a packaged version of [ARVE] (https://pypi.org/project/arve/) (Al Moullah et al. 2025)
-5) a packaged version of [L1 periodogram] (Hara et al. 2017) [https://github.com/nathanchara/l1periodogram]
-6) a packaged version of [Kepmodel] (Delisle et al. 2016) [https://www.astro.unige.ch/~delisle/kepmodel/doc/]
+4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
+5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
+6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
 
 ## ① Contact Me
 
