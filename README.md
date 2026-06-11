@@ -11,7 +11,7 @@ If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.
 
 ## ② Description
 
-YARARA is a code to process spectra time-series from S1D order-merged data level. 
+YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other such as ESPRESSO, SOPHIE, CORALIE to some extend.
 
 The code includes the corrections of:
 
@@ -172,7 +172,7 @@ And all of them have to be launched individually (not packed in a single "main.p
 
 As an example for the benchmark star:
 
-1) RASSINE (STAGE = [-1 → -1]):
+1) RASSINE:
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
@@ -181,25 +181,26 @@ run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
 -l option is the stacking of the spectra in days units 
 (0=unbinned, 1=daily binned, 0.01 = ~15min binned)
 
-2) YARARA initialisation (STAGE = [0 → 1]):
+2) YARARA initialisation:
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b 0 -e 1 -D 3.0.1
 ```
 
-3) YARARA first iterative loop (STAGE = [2 → 14]):
+3) YARARA first iterative loop:
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
 ```
 
-4) YARARA second loop (main loop) (STAGE = [3 → 40]):
+4) YARARA second loop (main loop):
 
 ```python
-run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
+run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 3 and not 2!
 ```
 -r option specify to the code that the master spectrum (created in STAGE=14) has to be used
 
+The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.
 
 
 ## ⑤ Citations
