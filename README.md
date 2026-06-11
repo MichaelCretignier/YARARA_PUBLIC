@@ -17,7 +17,7 @@ If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.
   <img src="ID_card.png" alt="Project logo" width="800">
 </p>
 <p align="center">
-  <em>Example of the YARARA ID card for a star (TOI4499).</em>
+  <em>Example of the YARARA ID card for a star (TOI4499)</em>
 </p>
 
 
@@ -77,7 +77,7 @@ cd ../YARARA_PUBLIC/Python/
 ipython
 ```
 
-Launch the following codes one after the next, and install the required library asked after each crash. until all the libraries are downloaded:
+Launch the following codes one after the next, and install the required library asked after each crash,until all the libraries are downloaded (check [C compilation](#flag_compile) for unexpected error):
 
 
 ```python
@@ -95,6 +95,8 @@ run yarara_compile.py
 ```
 
 ## ④ Code C compilation
+
+<a id="flag_compile"></a>
 
 Two libraries are C (GLS periodogram and LBL RVs) that require an C compilation. 
 Without it, these lines of code won't work:
