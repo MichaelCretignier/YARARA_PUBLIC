@@ -40,11 +40,11 @@ The codes automatically provides as output:
 
 All the informations being automatically summarized in the YARARA ID card.
 
-As described in Cretignier et al. 2023:
-	- Products obtained by DRS and input of the pipeline are called YARARA V0 (YV0) 
-	- Products obtained by correcting the spectra are called YARARA V1 (YV1) 
-	- Products obtained by correcting spectra + time-domain are called YARARA V2 (YV2) 
-	- Products obtained by correcting the spectra with activity injected back are called YARARA VA (YVA) 
+As described in Cretignier et al. 2023:\
+	- Products obtained by DRS and input of the pipeline are called YARARA V0 (YV0) \
+	- Products obtained by correcting the spectra are called YARARA V1 (YV1) \
+	- Products obtained by correcting spectra + time-domain are called YARARA V2 (YV2) \
+	- Products obtained by correcting the spectra with activity injected back are called YARARA VA (YVA) \
 
 YARARA includes:
 
