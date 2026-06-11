@@ -104,9 +104,9 @@ import functions_py3 as f3
 import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 ```
 
-Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your numpy directory.
+Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).
 
-Once path modified, run a terminal:
+Once path modified, run in a terminal:
 
 ```bash
 python setup_periodogram_new.py build
@@ -115,6 +115,87 @@ python setup_periodogram_new.py build
 And move `./build/*/periodogram_new3.cpython*.so` file created in the Python directory
 
 Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.
+
+## ⑤ Tutorial 
+
+Open a terminal and launch an IPython shell. 
+
+```bash
+cd ../YARARA_PUBLIC/Python/
+ipython
+```
+
+YARARA uses a specific file tree architecture that can't be changed 
+It follows a star -> instrument nesting.
+
+In Yarara, an instrument is considered as a spectrograph + a DRS versioning (see below)
+
+Yarara
+├── TOI4499  (e.g)
+├── HD128621 (e.g)
+└── STARNAME 
+    └── data
+        ├── e2ds
+        └── s1d
+            ├── HARPS03_3.5   (e.g)
+            ├── HARPS03_3.3.6 (e.g)
+            ├── HARPN_3.0.1   (e.g)
+            └── SPECTRO_DRS    
+                ├── DACE_TABLE
+                │   └ Dace_extracted_table.csv
+                └── RAW
+		    └ *.fits
+
+The code is initiated by the Dace_extracted_table.csv that contains minimal information required.
+Those are usually provided by standard DRS and extracted from the CCF *.fits header. 
+
+The table also contains the fileroots to point toward the files to be processed.
+In principle "RAW" don't need to be in 'Yarara' and can be everywhere, but I recommend it to make easier sharing of the data/code.  
+
+
+YARARA is made of four steps:
+
+	1) The reading and processing of all the S1D *.fits spectra using RASSINE
+	2) The YARARA initialisation
+	3) The creation of a master quiet spectrum by calling YV1 once
+	4) The second iteration loop pushing toward YV2
+
+Each step of this sequence are performed via a trigger_INSTRUMENT.py code:
+
+	run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
+
+A step can't be launched without the previous ones. 
+And all of them have to be launched individually (not packed in a single "main.py" python file)
+
+As an example for the benchmark star:
+
+##################################
+
+RASSINE:
+
+	○ run trigger_yarara_harpn.py -s TOI4499 -b -1 -e -1 -D 3.0.1 -l 1
+
+-l option is the stacking of the spectra in days units 
+(0=unbinned, 1=daily binned, 0.01 = ~15min binned)
+
+##################################
+
+YARARA initialisation:
+	○ run trigger_yarara_harpn.py -s TOI4499 -b 0 -e 1 -D 3.0.1
+
+##################################
+
+YARARA first loop:
+
+	○ run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
+
+##################################
+
+YARARA:
+	○ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
+
+-r option specify to the code that the master spectrum (created in STAGE=14) has to be used
+
 
 
 ## ⑤ Citations
