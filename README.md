@@ -236,7 +236,7 @@ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 
 
 *The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.*
 
-## ⑦ Updating the Keplerian signals, including transit information and iterative processing
+## ⑦ Updating the Keplerian signals, transit information and iterative processing
 
 *In YARARA, large RV shift signals induced by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series.*
 
@@ -251,10 +251,10 @@ table_keplerians.p = {
 }
 ```
 
-The status is used to distinguish confirmed planetary-like signals (P) from candidates (C). Confirmed (P) signals will be used to shifts the spectra and those signals will therefore be missing from the spectra time series and CCFs. Candidates (C) are only used to be preserved in time-domain fit by including them in the vector basis.
+*The status is used to distinguish confirmed planetary-like signals (P) from candidates (C). Confirmed (P) signals will be used to shifts the spectra and those signals will therefore be missing from the spectra time series and CCFs. Candidates (C) are only used to be preserved in time-domain fit by including them in the vector basis.*
 
 
-Similarly, transit information can be provided to the dictionary table `Python/database/KEPLERIAN/table_transits.p` in order to display the information in the relevant plots.
+*Similarly, transit information can be provided to the dictionary table `Python/database/KEPLERIAN/table_transits.p` in order to display the information in the relevant plots.*
 
 ```python
 table_transits.p = {'TOI4499': {'3.49-R2.1': [60338.925724], '5.54-R2.1': [60335.262371]}}
@@ -266,11 +266,11 @@ A transiting planet around the star X with period 3.49 days, 2.1 earth radius an
 
 Please cite the relevant works:
 
-- **YARARA (V2)** — [Cretignier et al. 2024] (https://ui.adsabs.harvard.edu/abs/2023A%26A...678A...2C/abstract)
+- **YARARA (V2)** — [Cretignier et al. 2024](https://ui.adsabs.harvard.edu/abs/2023A%26A...678A...2C/abstract)
 
-- **YARARA (V1)** — [Cretignier et al. 2021] (https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
+- **YARARA (V1)** — [Cretignier et al. 2021](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
 
-- **RASSINE** — [Cretignier et al. 2020b] (https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
+- **RASSINE** — [Cretignier et al. 2020b](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
 
 - **Atmospheric parameters** — [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
 
