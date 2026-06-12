@@ -105,7 +105,7 @@ conda env list
 *Move into the directory `Python/` and open an IPython shell:*
 
 ```bash
-cd ../YARARA_PUBLIC/Python/
+cd .../GitHub/YARARA_PUBLIC/Python/
 ipython
 ```
 
