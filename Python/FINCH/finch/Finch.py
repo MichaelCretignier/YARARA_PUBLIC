@@ -11,57 +11,40 @@ import matplotlib.pylab as plt
 import numpy as np
 import pandas as pd
 from scipy.interpolate import interp1d
+from colorama import Fore
 
-import Finch_functions as ff
+from . import Finch_GP as fgp
+from . import Finch_functions as ff
+from . import Finch_variables as fv
 
-__version__ = '1.7.3'
+__version__ = '2.1.2'
+
+print(Fore.GREEN+"""\n[INFO FINCH]
+[INFO USER] FINCH version = """+__version__ +""" 
+[INFO USER] An issue or an upgrade? Contact me at:  michael.cretignier@physics.ox.ac.uk
+      """+Fore.RESET)
 
 rng = np.random.default_rng(seed=4)
 cwd = os.getcwd()
 
+today_jdb = ff.today(fmt='jdb')
+today_deciyear = ff.today(fmt='decimalyear')
+
 def return_std(proxy_name):
     if (proxy_name=='MHK_cleaned')|(proxy_name=='MHK_cleaned2')|(proxy_name=='MHK'):
-        ins_smw_std = {
-            'HARPS03':{'YARARA':0.5},
-            'HARPS15':{'YARARA':0.5},
-            'HARPN':  {'YARARA':0.5},
-            'NEID':  {'YARARA':1},
-            'CORALIE98':  {'YARARA':1.5},
-            'CORALIE07':  {'YARARA':1.5},
-            'CORALIE14':  {'YARARA':1.5},
-            'ESPRESSO18':  {'YARARA':0.5},
-            'ESPRESSO19':  {'YARARA':0.5},
-            'Xlum':  {'Ayres+14':0.5,'Ayres+23':0.5},
-            'HKP-1':  {'Baum+22':2,'Radick+18':1},
-            'HKP-2':  {'Baum+22':2,'Radick+18':1},
-            'HIRES-1':{'Baum+22':2,'Butler+17':1,'Isaacson+10':1,'Wright+04':1},
-            'HIRES-2':{'Baum+22':2,'Butler+17':2,'Isaacson+10':1},
-            }
+        ins_std = fv.ins_mhk_std
     else:
         #instrumental_noise obtained from HD1461,HD1388,HD23249,HD10700,HD90156 
-        ins_smw_std = {
-            'HARPS03':{'DACE':0.0012,'Yu+23':0.0014,'YARARA':0.0012},
-            'HARPS15':{'DACE':0.0012,'Yu+23':0.0012,'YARARA':0.0012},
-            'HARPN':  {'DACE':0.0012,'YARARA':0.0012},
-            'ESPRESSO18':  {'DACE':0.0012,'YARARA':0.0012},
-            'ESPRESSO19':  {'DACE':0.0012,'YARARA':0.0012},
-            'CORALIE98':  {'DACE':0.0024,'YARARA':0.0024},
-            'CORALIE07':  {'DACE':0.0024,'YARARA':0.0024},
-            'CORALIE14':  {'DACE':0.0024,'YARARA':0.0024},
-            'HKP-1':  {'Baum+22':0.0043,'Radick+18':0.0043},
-            'HKP-2':  {'Baum+22':0.0028,'Radick+18':0.0034},
-            'HIRES-1':{'Baum+22':0.0015,'Butler+17':0.0090,'Isaacson+10':0.0040,'Wright+04':0.0015},
-            'HIRES-2':{'Baum+22':0.0015,'Butler+17':0.0050,'Isaacson+10':0.0050},
-            }      
-    return ins_smw_std
-
+        ins_std = fv.ins_smw_std
+    return ins_std
 
 class tableXY(object):
 
-    def __init__(self, x, y, yerr, proxy_name='proxy1'):
+    def __init__(self, x, y, yerr, proxy_name='MHK'):
+
         self.y = np.array(y)  
         self.x = np.array(x)  
-        self.yerr = np.array(yerr)
+        self.yerr = np.array(yerr)        
         self.yerr_backup = np.array(yerr)
         self.proxy_name = proxy_name
         self.mask_flag = np.zeros(len(self.x)).astype('bool')
@@ -75,6 +58,7 @@ class tableXY(object):
         self.colors = {'unknown':'C0'}
         self.ins_default_std = return_std(proxy_name)
         self.print_reference = True
+        self.print_label = True
 
     def set_star(self, starname='', teff = 0, logg=0.00, feh=0.00):
         self.star_starname = starname
@@ -94,6 +78,16 @@ class tableXY(object):
     def set_reference(self,reference):
         self.reference = np.array(reference).astype('str')
 
+    def supress_nan(self):
+        mask_nan = (self.x==self.x)&(self.y==self.y)&(self.yerr==self.yerr)
+        self.x = self.x[mask_nan]
+        self.y = self.y[mask_nan]
+        self.yerr = self.yerr[mask_nan]
+        self.yerr_backup = self.yerr_backup[mask_nan]
+        self.mask_flag = self.mask_flag[mask_nan]
+        self.reference = self.reference[mask_nan]
+        self.instrument = self.instrument[mask_nan]
+
     def copy(self):
         vec = tableXY(self.x.copy(),self.y.copy(),self.yerr.copy(),proxy_name=self.proxy_name)
         vec.yerr_backup = self.yerr_backup
@@ -102,6 +96,7 @@ class tableXY(object):
         vec.colors = self.colors
         vec.reference = self.reference
         vec.print_reference = self.print_reference
+        vec.print_label = self.print_label
         return vec
     
     def order(self):
@@ -129,8 +124,9 @@ class tableXY(object):
 
     def convert_smw_mhk(self,teff):
         mhk = ff.conv_smw_mhk(self.y,teff)
-        relative = self.yerr/self.y
-        mhk_std = mhk*relative
+        relative = np.abs(self.yerr/self.y)
+        mhk_std = np.abs(mhk*relative)
+        mhk_std[self.y==0] = 10
         self.y = mhk
         self.yerr = mhk_std 
 
@@ -171,20 +167,26 @@ class tableXY(object):
                 if ax is None:
                     if np.sum(~mask_flag):
                         for i,s in enumerate(np.unique(sources)):
-                            if self.print_reference:
-                                label = '%s (%s)'%(ins,s)
+                            if self.print_label:
+                                if self.print_reference:
+                                    label = '%s (%s)'%(ins,ff.shorten_refs(s))
+                                else:
+                                    label = '%s'%(ins)
                             else:
-                                label = '%s'%(ins)
+                                label = None
                             plt.errorbar(x[(~mask_flag)&(sources==s)],y[(~mask_flag)&(sources==s)],yerr[(~mask_flag)&(sources==s)],color=colors[ins],capsize=0,fmt=fmts[i],alpha=alpha,ls='',mec=mec,zorder=zorder,label=label)
                     if np.sum(mask_flag):
                         plt.errorbar(x[mask_flag],y[mask_flag],yerr[mask_flag],color=colors[ins],capsize=0,fmt='x',alpha=0.2,ls='',mec=mec,zorder=zorder)
                 else:
                     if np.sum(~mask_flag):
                         for i,s in enumerate(np.unique(sources)):
-                            if self.print_reference:
-                                label = '%s (%s)'%(ins,s)
+                            if self.print_label:
+                                if self.print_reference:
+                                    label = '%s (%s)'%(ins,s)
+                                else:
+                                    label = '%s'%(ins)
                             else:
-                                label = '%s'%(ins)
+                                label = None
                             ax.errorbar(x[(~mask_flag)&(sources==s)],y[(~mask_flag)&(sources==s)],yerr[(~mask_flag)&(sources==s)],color=colors[ins],capsize=0,fmt=fmts[i],alpha=alpha,ls='',mec=mec,zorder=zorder,label=label)
                     if np.sum(mask_flag):
                         plt.errorbar(x[mask_flag],y[mask_flag],yerr[mask_flag],color=colors[ins],capsize=0,fmt='x',alpha=0.2,ls='',mec=mec,zorder=zorder)
@@ -378,15 +380,30 @@ class tableXY(object):
             sources = np.unique(v1.reference[~v1.mask_flag])
             self.masked(~mask_ins,replace=True)
             if len(sources)>1:
-                times = [v1.x[(v1.reference==s)&(~v1.mask_flag)] for s in sources]
-                values = [v1.y[(v1.reference==s)&(~v1.mask_flag)] for s in sources]
-                values_std = [v1.yerr[(v1.reference==s)&(~v1.mask_flag)] for s in sources]
-                merged_time, merged, merged_std, src_order = ff.merge_sources(times, values, values_std, max_diff=1)
-                ff.printv('References for instrument %s = '%(ins),other=sources[src_order],verbose=self.verbose)
+                nb = [np.sum((v1.reference==s)&(~v1.mask_flag)) for s in sources]
+                sources = sources[np.argsort(nb)]
+                ff.printv('[INFO] References for instrument %s = '%(ins),other=sources[-1],verbose=self.verbose)
+                t1 = v1.x[(v1.reference==sources[-1])&(~v1.mask_flag)]
+                y1 = v1.y[(v1.reference==sources[-1])&(~v1.mask_flag)]
+                y1_std = v1.yerr[(v1.reference==sources[-1])&(~v1.mask_flag)]
+
+                merged_time = [t1]
+                merged = [y1]
+                merged_std = [y1_std]
+                for s in sources[0:-1]:
+                    t2 = v1.x[(v1.reference==s)&(~v1.mask_flag)]
+                    y2 = v1.y[(v1.reference==s)&(~v1.mask_flag)]
+                    y2_std = v1.yerr[(v1.reference==s)&(~v1.mask_flag)]
+                    offset = ff.vertical_offset(t1, y1, t2, y2, 50, 50*1.5)
+                    merged_time.append(t2)
+                    merged.append(y2+offset)
+                    merged_std.append(y2_std)
+                merged_time = np.hstack(merged_time)
+                merged = np.hstack(merged)
+                merged_std = np.hstack(merged_std)
                 v1 = tableXY(merged_time, merged, merged_std, proxy_name=self.proxy_name)
                 v1.instrument = [ins]*len(v1.x)
                 v1.reference = [' & '.join(list(sources))]*len(v1.x)
-            
             self.merge(v1)
             self.order()
         self.masked(self.y==self.y,replace=True) #TBD understand nan, nan come from measurement with yerr=0 in some night binned
@@ -409,6 +426,7 @@ class tableXY(object):
         self.bin.mask_flag = flag
         self.bin.colors = self.colors
         self.bin.print_reference = self.print_reference
+        self.bin.print_label = self.print_label
 
         x = [] ; y = [] ; yerr = [] ; instrument = []
         for ins in self.instrument_splited.keys():
@@ -420,6 +438,40 @@ class tableXY(object):
         self.bin.grad = tableXY(x,y,yerr,proxy_name=self.proxy_name)
         self.bin.grad.instrument = instrument
         self.bin.grad.colors = self.colors
+
+    def create_hydra(self):
+        """Merge the SNAKY and YARARA sources for a given instrument to create the HYDRA reference"""
+        
+        self.supress_nan()
+        snaky = np.unique(self.instrument[self.reference=='SNAKY'])
+        yarara = np.unique(self.instrument[self.reference=='YARARA'])
+
+        rejected = np.zeros(len(self.x))
+        for ins in yarara[np.in1d(yarara,snaky)]:
+            print('[INFO] Creating HYDRA for %s'%(ins))
+            mask_yarara = (self.instrument==ins)&(self.reference=='YARARA')
+            mask_snaky = (self.instrument==ins)&(self.reference=='SNAKY')
+            yarara = self.masked(mask_yarara,replace=False)
+            snaky = self.masked(mask_snaky,replace=False)
+            match = ff.match_nearest(snaky.x,yarara.x)
+            match = match[abs(match[:,-1])<10]
+            match = match[:,0:2]
+            if len(match)>5:
+                calib = tableXY(yarara.y[match[:,1].astype('int')],snaky.y[match[:,0].astype('int')],snaky.yerr[match[:,0].astype('int')])
+                calib.fit_line(standardize=False)
+                self.y[mask_yarara] = self.y[mask_yarara]*calib.slope+calib.offset
+                self.yerr[mask_yarara] = self.yerr[mask_yarara]*calib.slope
+                self.yerr[mask_yarara][self.yerr[mask_yarara]<np.median(snaky.yerr)] = np.median(snaky.yerr)
+                self.reference[mask_yarara] = 'HYDRA'
+                rejected[mask_snaky] = 1
+            elif len(match)>0:
+                offset = np.median(yarara.y[match[:,1].astype('int')]-snaky.y[match[:,0].astype('int')])
+                self.y[mask_yarara] = self.y[mask_yarara] - offset
+                self.yerr[mask_yarara][self.yerr[mask_yarara]<np.median(snaky.yerr)] = np.median(snaky.yerr)
+                self.reference[mask_yarara] = 'HYDRA'
+                rejected[mask_snaky] = 1
+        rejected = rejected.astype(bool)
+        self.masked(~rejected,replace=True)
 
     def rm_seasons_outliers(self,m=3):
         seasons_t0 = ff.season_length(self.x)[0]
@@ -435,7 +487,6 @@ class tableXY(object):
         #self.masked(mask_kept)
 
     def set_ins_uncertainties(self,null_yerr=False):
-        
         for i in np.unique(self.instrument):
             mask_ins = self.instrument==i
             for s in np.unique(self.reference[mask_ins]):
@@ -467,7 +518,6 @@ class tableXY(object):
             model_z.y -= z0
             model_bin_z.y -= z0
 
-
         #plt.figure()
 
         for ins in np.unique(self.instrument):
@@ -484,7 +534,6 @@ class tableXY(object):
                 self.residu_norm = residu_norm
                 #plt.figure() ; plt.subplot(2,1,1) ; plt.scatter(xx,residu)  ; plt.subplot(2,1,2) ; plt.scatter(xx,residu_norm)
                 sig_mean = np.std(residu[abs(residu_norm)<zmin])
-
                 if ins in self.ins_default_std.keys():
                     if 'YARARA' in self.ins_default_std[ins].keys():
                         ref_value = self.ins_default_std[ins]['YARARA']
@@ -571,11 +620,16 @@ class tableXY(object):
 
         self.seasons_species = np.hstack([np.ones(m)*(n+1) for n,m in enumerate(self.seasons_nb)])
 
-    def fit_line(self,perm=1000,Plot=False,color='C0'):
-        mean_x = np.nanmean(self.x)
-        x_recentered = self.x-mean_x
-        x_std = np.nanstd(x_recentered)
-        z = x_recentered/x_std
+    def fit_line(self,perm=1000,Plot=False,color='C0',standardize=True):
+        
+        if standardize:
+            mean_x = np.nanmean(self.x)
+            x_recentered = self.x-mean_x
+            x_std = np.nanstd(x_recentered)
+            z = x_recentered/x_std
+        else:
+            z = self.x
+            x_std = 1
 
         base_vec = np.array([z**i for i in range(0,2)])
 
@@ -598,23 +652,6 @@ class tableXY(object):
 
         self.slope/=x_std
         self.slope_std/=x_std
-
-    def match_proxies(self,tableXY_2):
-        match = ff.match_nearest(self.x,tableXY_2.x)
-        mask1 = np.in1d(np.arange(len(self.x)),match[:,0].astype('int'))
-        mask2 = np.in1d(np.arange(len(tableXY_2.x)),match[:,1].astype('int'))
-        sub1 = self.masked(mask1,replace=False)
-        sub2 = tableXY_2.masked(mask2,replace=False)
-
-        base_vec = np.array([((sub2.x-np.mean(sub2.x))/np.std(sub2.x))**i for i in range(0,2)])
-        base_instrument = np.array([(sub2.instrument==ins).astype('float') for ins in minor_instruments])
-        base_vec = np.vstack([base_vec,base_instrument])
-
-        sub2.fit_base()
-
-        #coeff, sample = timeseries.fit_base(base_vec,perm=perm)
-
-        return sub1,sub2
 
     def transform_vector(self,Plot=False,data_driven_std=True):
         self.rm_seasons_outliers(m=3)
@@ -667,6 +704,7 @@ class tableXY(object):
         self.bin.grad.colors = self.colors
         self.bin.proxy_name = self.proxy_name
         self.bin.print_reference = self.print_reference
+        self.bin.print_label = self.print_label
 
         if data_driven_std:
             self.yerr_backup = self.yerr.copy()
@@ -709,7 +747,7 @@ class tableXY(object):
         return coeff, sample
 
 
-    def fit_sinus(self, pmin=1300, pmax=None, perm=1000, trend_degree=1, harm=0, ax=None, ax_chi=None, fmt='.', fig=None, offset_instrument=False, predict=False, x_unit='days'):
+    def fit_sinus(self, pmin=1300, pmax=None, perm=1000, trend_degree=1, harm=0, ax=None, ax_chi=None, fmt='.', fig=None, offset_instrument=False, offset_fixed=[], predict=False, x_unit='days'):
         
         jdb_today = -1
         if type(predict)==str:
@@ -726,17 +764,53 @@ class tableXY(object):
         for c in count.keys():
             med_error.append([c[0],np.median(self.yerr[self.instrument==c])/np.sqrt(count[c]),count[c]])
         med_error = np.array(med_error)
-        count = med_error[np.argsort(med_error[:,1].astype('float'))]
+        code = np.unique([s1+'_'+s2 for s1,s2 in zip(self.instrument,self.reference)])
+        code2 = np.array([c.split('_') for c in code])
+        code2 = pd.DataFrame(code2,columns=['ins','source'])
+        med_error = pd.DataFrame(med_error,columns=['ins','score','Nobs'])
+        med_error = pd.merge(med_error,code2,on='ins',how='left')
 
-        major_instrument = count[0][0] #the instrument with the highest precision
+        code = np.array(med_error['source'])
+
+        ins_snaky = ff.string_contained_in(code,'SNAKY')[0]
+        ins_yarara = ff.string_contained_in(code,'YARARA')[0]
+        ins_hydra = ff.string_contained_in(code,'HYDRA')[0]
+        ins_else = (~ins_snaky)&(~ins_yarara)&(~ins_hydra)
+        ins_yarara[ins_snaky] = False
+
+        score = np.array(med_error['score']).astype('float')
+        score[ins_hydra] = score[ins_hydra] + 0
+        score[ins_snaky] = score[ins_snaky] + 1
+        score[ins_yarara] = score[ins_yarara] + 2
+        score[ins_else] = score[ins_else] + 5
+        med_error['score'] = score
+
+        med_error = med_error.sort_values(by='score').reset_index(drop=True)
+        #print(med_error) # to see the ranking of the instrument by FINCH
+        count = np.array(med_error)
+
+        major_instrument = [count[0][0]] #the instrument with the highest precision
 
         if (offset_instrument)&(len(np.unique(self.instrument))>1):
+            weakest = np.array(med_error.loc[med_error['Nobs']!=1,'ins'])[-1]
             count = count[1:]
-            if sum(count[:,-1].astype('int')>1):
-                minor_instruments = np.hstack(count[count[:,-1].astype('int')>1,0])
-                if len(minor_instruments):
-                    ff.printv('[INFO] Major instrument detected : %s'%(major_instrument),verbose=self.verbose)
-                    ff.printv('[INFO] Minor instrument detected : ',other=minor_instruments,verbose=self.verbose)
+            if sum(count[:,2].astype('int')>1):
+                minor_instruments = np.hstack(count[count[:,2].astype('int')>1,0])
+
+        promotion = []
+        for txt in offset_fixed:
+            promotion = promotion + list(med_error.loc[med_error['source']==txt,'ins'])
+
+        if offset_instrument:
+            major_instrument = major_instrument + list(promotion)
+            minor_instruments = np.setdiff1d(minor_instruments,major_instrument)
+            if (len(minor_instruments)==0)&(len(major_instrument)!=1):
+                minor_instruments = [weakest]
+                major_instrument.remove(weakest)
+
+        if len(minor_instruments):
+            ff.printv('[INFO] Major instrument detected : %s'%(major_instrument),verbose=self.verbose)
+            ff.printv('[INFO] Minor instrument detected : ',other=minor_instruments,verbose=self.verbose)
 
         x_val = self.x.copy()
         y_val = self.y.copy()
@@ -746,7 +820,7 @@ class tableXY(object):
 
         values_rejected = 0
         if offset_instrument: #rm single season instrument if free offset model
-            liste = [major_instrument]+list(minor_instruments)
+            liste = major_instrument+list(minor_instruments)
             kept = np.in1d(self.instrument,np.array(liste))
             removed = np.setdiff1d(self.instrument,np.array(liste))
             if len(removed):
@@ -765,6 +839,7 @@ class tableXY(object):
         timeseries.reference = src_val
         timeseries.colors = self.colors
         timeseries.print_reference = self.print_reference
+        timeseries.print_label = self.print_label
 
         baseline = int(np.max(x_val) - np.min(x_val))
         if pmax is None:
@@ -958,7 +1033,7 @@ class tableXY(object):
 
         Q3 = np.percentile(all_model,75,axis=0)
         Q1 = np.percentile(all_model,25,axis=0)
-        IQ = Q3-Q1
+        IQ = Q3 - Q1
         self.env_sup = tableXY(x_val, Q3+1.5*IQ, 0*x_val, proxy_name=self.proxy_name)
         self.env_inf = tableXY(x_val, Q1-1.5*IQ, 0*x_val, proxy_name=self.proxy_name)
         self.model_master = tableXY(x_val, np.mean(all_model,axis=0), IQ*1.5, proxy_name=self.proxy_name)
@@ -985,8 +1060,9 @@ class tableXY(object):
         coeff_likelihood['phi'] = ff.return_branching_phase(coeff_likelihood['phi'])
 
         converged = ff.corner(coeff_likelihood, len(x_val), score=lk_grad, fig=fig)
-
-        coeff_likelihood['C_{%s}'%(major_instrument)] = 0
+        
+        for major_ins in major_instrument:
+            coeff_likelihood['C_{%s}'%(major_ins)] = 0
 
         self.mcmc_table = coeff_likelihood
 
@@ -1003,6 +1079,9 @@ class tableXY(object):
             self.model_offset.y[timeseries.instrument==m] = offset
 
         sub = lk_grad>np.nanpercentile(lk_grad,33)
+        if np.sum(sub)==0:
+            sub = np.ones(len(lk_grad)).astype('bool')
+
         if ax is not None:
             if values_rejected:
                 timeseries.merge(rejected)
@@ -1285,11 +1364,12 @@ class tableXY(object):
             plt.ylim(-0.4,1.9)
 
     def prepare_data(self,debug=False,data_driven_std=True):
+        
+        self.supress_nan()
         self.instrument = np.array([i+'$'+j for i,j in zip(self.instrument,self.reference)])
         self.night_stack()
         self.instrument = np.array([i.split('$')[0] for i in self.instrument])
         self.merge_sources()
-
         reference = self.copy()
         seasons_t0 = ff.season_length(self.x)[0]
         self.split_instrument()
@@ -1297,7 +1377,7 @@ class tableXY(object):
             self.instrument_splited[ins].split_seasons(seasons_t0=seasons_t0)
             self.instrument_splited[ins].transform_vector(Plot=debug,data_driven_std=data_driven_std)
             if data_driven_std: #second iteration for uncertainties on slope params
-                self.instrument_splited[ins].transform_vector(Plot=debug,data_driven_std=data_driven_std)
+                self.instrument_splited[ins].transform_vector(Plot=debug,data_driven_std=data_driven_std)            
         self.merge_instrument()
         reference.mask_flag = self.mask_flag
         self.bin.masked(~self.bin.mask_flag)
@@ -1318,7 +1398,7 @@ class tableXY(object):
         
         return reference
 
-    def fit_period_cycle(self, data_driven_std=True, trend_degree=1, harm=0, season_bin=True, offset_instrument='yes', automatic_fit=False, debug=False, fig_title='', figname=None, predict=False, previous_period_estimate=[[None,None,None,'source']],code_model=None,x_unit='days',gp=True):
+    def fit_period_cycle(self, data_driven_std=True, trend_degree=1, harm=0, season_bin=True, offset_instrument='yes', automatic_fit=False, offset_fixed=[],debug=False, fig_title='', figname=None, predict=False, previous_period_estimate=[[None,None,None,'source']],code_model=None,x_unit='days',gp=True):
         """
         data_driven_std [bool] : replace binned data uncertainties by inner dispersion
         trend_degree [int] : polynomial drift
@@ -1333,6 +1413,23 @@ class tableXY(object):
 
         self.grad = self.bin.grad
         vec = [self,self.bin]
+
+        mask_yarara = ff.string_contained_in(vec[1].reference,'YARARA')[0]
+        mask_snaky = ff.string_contained_in(vec[1].reference,'SNAKY')[0]
+        mask_hydra = ff.string_contained_in(vec[1].reference,'HYDRA')[0]
+        mask_yarara = mask_yarara|mask_snaky|mask_hydra
+        if (np.sum(mask_yarara)!=0)&(np.sum(~mask_yarara)!=0):
+            t1 = vec[1].masked(mask_yarara,replace=False)
+            t2 = vec[1].masked(~mask_yarara,replace=False)
+            offset = ff.vertical_offset(t1.x,t1.y,t2.x,t2.y,365,365*1.5)
+            if offset==offset:
+                print('\n[INFO] An offset of %.1f was detected between YARARA and non-YARARA'%(offset))
+                vec[1].y[~mask_yarara] += offset*1
+                mask_yarara = ff.string_contained_in(vec[0].reference,'YARARA')[0]
+                mask_snaky = ff.string_contained_in(vec[0].reference,'SNAKY')[0]
+                mask_hydra = ff.string_contained_in(vec[0].reference,'HYDRA')[0]
+                mask_yarara = mask_yarara|mask_snaky|mask_hydra
+                vec[0].y[~mask_yarara] += offset*1
 
         def gen_figure(name=None,x_unit='days'):
             fig = plt.figure(name,figsize=(18,10))
@@ -1367,6 +1464,7 @@ class tableXY(object):
                     params = np.array([[0,False],[1,False]])
             
             metric = []
+            bic = []
             code = []
             outputs = []
             warn = []
@@ -1375,18 +1473,27 @@ class tableXY(object):
                 fig,gs,ax,ax_chi = gen_figure(name='automatic',x_unit=x_unit)
                 code.append('D%.0fO%.0f'%(deg,offset))
                 ff.printv('\n[INFO] Testing model : instrument_offset = %.0f + Trend_degree = %.0f'%(offset,deg),verbose=self.verbose)
-                dust = vec[int(season_bin)].fit_sinus(ax=ax, ax_chi=ax_chi, trend_degree=deg, harm=0, fmt='o', fig=fig, offset_instrument=offset, x_unit=x_unit)
+                dust = vec[int(season_bin)].fit_sinus(ax=ax, ax_chi=ax_chi, trend_degree=deg, harm=0, fmt='o', fig=fig, offset_instrument=offset, x_unit=x_unit, offset_fixed=offset_fixed)
                 warn.append([1-dust[0],dust[1]])
                 outputs.append([list(dust[2]),list(dust[3])])
                 metric.append(vec[int(season_bin)].model_metric)
+                bic.append(vec[int(season_bin)].bic)
                 plt.close('automatic')
+            bic = np.array(bic)
             metric = np.array(metric)
             warn = np.array(warn)
             metric[np.sum(warn,axis=1)==0] = metric[np.sum(warn,axis=1)==0]+1
             if np.sum(warn)==0:
                 metric[params[:,0]==1] = metric[params[:,0]==1]+1
-            trend_degree = params[np.argmin(metric)][0]
-            offset_instrument = params[np.argmin(metric)][1]
+
+            if bic[np.argmin(metric)]>2*np.min(bic):
+                print('\n[INFO] BIC-rank was used for model selection')
+                trend_degree = params[np.argmin(bic)][0]
+                offset_instrument = params[np.argmin(bic)][1]                
+            else:
+                print('\n[INFO] Metric-rank was used for model selection')
+                trend_degree = params[np.argmin(metric)][0]
+                offset_instrument = params[np.argmin(metric)][1]
 
             fig,gs,ax,ax_chi = gen_figure(name=figname,x_unit=x_unit)
             fig.add_subplot(5,5,5)
@@ -1417,7 +1524,7 @@ class tableXY(object):
             trend_degree = int(code_model[1])
             offset_instrument = bool(int(code_model[3]))
 
-        warning2, converged, pmag_conservative, pmag_extracted = vec[int(season_bin)].fit_sinus(ax=ax, ax_chi=ax_chi, trend_degree=trend_degree, harm=0, fmt='o', fig=fig, offset_instrument=offset_instrument,predict=predict,x_unit=x_unit)
+        warning2, converged, pmag_conservative, pmag_extracted = vec[int(season_bin)].fit_sinus(ax=ax, ax_chi=ax_chi, trend_degree=trend_degree, harm=0, fmt='o', fig=fig, offset_instrument=offset_instrument, predict=predict, x_unit=x_unit, offset_fixed=offset_fixed)
 
         if warning2:
             ff.printv('\n[INFO] Conservatives values selected',verbose=self.verbose)
@@ -1430,10 +1537,10 @@ class tableXY(object):
         for n,ins in enumerate(np.sort(np.unique(reference.instrument))):
             mask = (reference.instrument==ins)&(~reference.mask_flag)
             if sum(mask):
-                ax.errorbar(ff.format_time_unit(reference.x[mask],x_unit=x_unit), reference.y[mask], yerr=reference.yerr_backup[mask], zorder=2, alpha=0.3,fmt='.',ls='',color=reference.colors[ins])
+                ax.errorbar(ff.format_time_unit(reference.x[mask],x_unit=x_unit), reference.y[mask], yerr=np.abs(reference.yerr_backup[mask]), zorder=2, alpha=0.3,fmt='.',ls='',color=reference.colors[ins])
             mask2 = (reference.instrument==ins)&(reference.mask_flag)
             if sum(mask2):
-                ax.errorbar(ff.format_time_unit(reference.x[mask2],x_unit=x_unit), reference.y[mask2], yerr=reference.yerr_backup[mask2], zorder=2, alpha=0.2,fmt='x',ls='',color=reference.colors[ins])
+                ax.errorbar(ff.format_time_unit(reference.x[mask2],x_unit=x_unit), reference.y[mask2], yerr=np.abs(reference.yerr_backup[mask2]), zorder=2, alpha=0.2,fmt='x',ls='',color=reference.colors[ins])
 
         ax.set_ylim(ylim)
         ax.legend(loc=3,fontsize=9,ncol=3)
@@ -1489,8 +1596,26 @@ class tableXY(object):
         else:
             return 'yes'
 
-    def fit_gp(self,baseline_factor=1,length_scale=4.0,alpha=0.3,label_fontsize=12,runalgo=True, predict=None):
-        import Finch_GP as fgp
+    def check_baseline(self):
+        #at least 4 years
+        if (np.max(self.x)-np.min(self.x))>(4*365):
+            warning = 0
+            print('\n[INFO] Baseline long enough for cycles study')
+        else:
+            print(Fore.RED+'\n[ERROR] Baseline too short, at least 4 years are required for cycles study'+Fore.RESET)
+            warning = 1
+        return warning
+
+    def remove_ins_offset(self):
+        if hasattr(self,'out_model_offset'):
+            for i in np.unique(self.out_model_offset.instrument):
+                value_offset = np.median(self.out_model_offset.y[self.out_model_offset.instrument==i])
+                self.y[self.instrument==i] -= value_offset
+                self.bin.y[self.bin.instrument==i] -= value_offset
+        else:
+            print(Fore.YELLOW+'\n[WARNING] No self.out_model_offset found, first launch fit_period_cycle() method with offset_instrument=True to get the offsets'+Fore.RESET)
+
+    def fit_gp(self,baseline_factor=1,length_scale=4.0,alpha=0.3,label_fontsize=12,runalgo=True, predict=None, print_legend=True):
         period_bounds = np.array(self.out_output_table['P_computed'])
         
         fig_output = fgp.fit_gp(
@@ -1499,10 +1624,11 @@ class tableXY(object):
             baseline_factor=baseline_factor,
             length_scale=length_scale,
             label_fontsize=label_fontsize,
+            print_legend=print_legend,
             runalgo=runalgo,
             alpha=alpha,
             predict=predict)
-    
+                
         return fig_output
 
     def fit_period(self, predict=False, debug=False, fig_title='', previous_period_estimate=[[None,None,None,'source']], code_model=None):
@@ -1553,6 +1679,59 @@ class tableXY(object):
             code_model=code_model,
             previous_period_estimate=previous_period_estimate) 
 
+def import_csv(file, proxy_name, starname, teff, logg, feh, create_hydra=False):
+    dataset = pd.read_csv(fv.test_file,index_col=0)
+    if np.product(np.in1d(dataset.keys(),['jdb','proxy','proxy_std','instrument','reference','flag']))==1:
+        x = np.array(dataset['jdb'])
+        y = np.array(dataset['proxy'])
+        yerr = np.array(dataset['proxy_std'])
+        instrument = np.array(dataset['instrument'])
+        reference = np.array(dataset['reference'])
+        flag = np.array(dataset['flag'])
+        
+        #initiate the vector
+        vec = tableXY(x,y,yerr,proxy_name=proxy_name)
+        
+        #add the star info
+        vec.set_star(starname=starname,teff=teff, logg=logg, feh=feh)
+
+        vec.set_instrument(instrument)
+        vec.set_reference(reference)
+        vec.set_flag(flag)
+
+        if create_hydra:
+            vec.create_hydra()
+
+        return vec
+    else:
+        print('[ERROR] The csv file should contain the following columns: jdb, proxy, proxy_std, instrument, reference, flag')
+        return None
+
+def import_sun():
+    dataset = pd.read_csv(fv.sun_file,index_col=0)
+    x = np.array(dataset['deciyear'])
+    y = np.array(dataset['plage_fill'])
+    yerr = 0*y
+    instrument = ['MgII']*len(x)
+    reference = ['LISIRD']*len(x)
+    flag = 0*y
+    
+    #initiate the vector
+    vec = tableXY(x,y,yerr,proxy_name='MgII')
+    
+    #add the star info
+    vec.set_star(starname='Sun',teff=5775, logg=4.44, feh=0.00)
+
+    vec.set_instrument(instrument)
+    vec.set_reference(reference)
+    vec.set_flag(flag)
+
+    return vec
+
+def import_test(create_hydra=False):
+    vec = import_csv(fv.test_file, proxy_name='MHK', starname='HD128621', teff=5142, logg=4.49, feh=0.15, create_hydra=create_hydra)
+    return vec
+
 try: 
     db = pd.read_csv(cwd+'/database/ACTIVITY/Activity_Sindex_database.csv',index_col=0)
     def get_star(
@@ -1560,7 +1739,9 @@ try:
             finch_offset = True,
             reload_db = False,
             rm_source = [],
+            add_source = [],
             rm_ins = [],
+            add_ins = [],
             ):
         
         if reload_db:
@@ -1572,8 +1753,14 @@ try:
             print(sub_db)
             sub_db = sub_db.loc[sub_db['source']!=s]
 
+        for s in add_source:
+            sub_db.loc[sub_db['source']==s,'flag'] = 0
+
         for s in rm_ins:
             sub_db = sub_db.loc[sub_db['ins']!=s]
+
+        for s in add_ins:
+            sub_db.loc[sub_db['ins']==s,'flag'] = 0
 
         if len(sub_db):
             vec = tableXY(
@@ -1593,7 +1780,7 @@ try:
             for c in cod:
                 print(' ° ',c)
             print('\n')
-            vec.set_ins_uncertainties()
+            #vec.set_ins_uncertainties(null_yerr=True)
         else:
             print('[INFO] %s not found in the database'%(starname))
             vec = None

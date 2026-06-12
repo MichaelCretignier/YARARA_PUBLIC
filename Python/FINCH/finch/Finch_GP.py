@@ -5,11 +5,11 @@ from sklearn.gaussian_process.kernels import RBF
 from sklearn.gaussian_process.kernels import ConstantKernel as C
 from sklearn.gaussian_process.kernels import ExpSineSquared, WhiteKernel
 
-import Finch_functions as ff
+from . import Finch_functions as ff
 
 
 # Generate synthetic data
-def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_scale=4.0, alpha=0.6, label_fontsize=12, runalgo=False, predict='today'):
+def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_scale=4.0, alpha=0.6, label_fontsize=12, print_legend=True, runalgo=False, predict='today'):
     ff.printv('[INFO] Fitting GP with Period boundaries %.1f - %.1f years'%(period_bounds[0],period_bounds[2]),verbose=finch_xy.verbose)
 
     vec = finch_xy.bin.copy()
@@ -28,6 +28,7 @@ def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_sc
     next_min = -1
     next_max = -1
 
+    today_pred = np.array([np.mean(np.ravel(y_pred))])
     dphase_today = '?'
     phase_today = -99.9
     phase = y_pred*0+0.5
@@ -67,9 +68,10 @@ def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_sc
         if (np.shape(maxi)[1]>1)&(np.shape(mini)[1]>1):
             lower = ff.interp(X_pred[:,0][mini[0].astype('int')], -mini[1], X_pred[:,0], kind='linear')
             upper = ff.interp(X_pred[:,0][maxi[0].astype('int')], maxi[1], X_pred[:,0], kind='linear')
-
+            
             phase = (y_pred - lower)/(upper-lower)
             phase_today = ff.interp(X_pred[:,0], phase, np.array([today]), kind='linear')[0]
+            phase_today = phase_today
             dphase_today = ff.interp(X_pred[:,0], np.gradient(phase), np.array([today]), kind='linear')[0]
             if dphase_today!=dphase_today:
                 dphase_today = 1
@@ -98,15 +100,18 @@ def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_sc
     if runalgo:
         plt.scatter(X_pred[next_min],y_pred[next_min],marker='v',color='k',s=70)
         plt.scatter(X_pred[next_max],y_pred[next_max],marker='^',color='k',s=70)
-    plt.axvline(x=today,ls=':',color='k',label='today [%.2f%s]'%(phase_today,dphase_today))
-    
+    plt.axvline(x=today,ls=':',color='k',label='today [M = %.1f %% | %.2f%s]'%(today_pred,phase_today,dphase_today))
+
     vec.plot(fmt='o',mec='k',zorder=100)
-    plt.legend(fontsize=label_fontsize)
+    if print_legend:
+        plt.legend(fontsize=label_fontsize)
     finch_xy.x = (finch_xy.x - 51544.5)/365.25+2000
 
     Mmean = np.mean(y_pred)
 
+    finch_xy.print_label = False
     finch_xy.plot(alpha=alpha,zorder=10,yerr_type='null')
+    finch_xy.print_label = True
     finch_xy.x = (finch_xy.x - 2000)*365.25+51544.5
     plt.plot(X_pred, y_pred, 'k-', label='GP Prediction',zorder=100)
     sup = y_pred + 1.96 * sigma
@@ -121,9 +126,8 @@ def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_sc
     span = np.max(sup) - np.min(inf)
     ymax = np.max([1.25*np.max(vec.y), np.max(sup)+0.15*span]) 
     plt.ylim(np.min(inf)-0.15*span, ymax)
-    plt.show()
     ff.printv('[INFO] GP Pmag = %.2f years'%(Pmag),verbose=finch_xy.verbose)
-
+    
     if runalgo:
         print("[INFO] Learned kernel:", gp.kernel_)
 
@@ -134,6 +138,15 @@ def fit_gp(finch_xy, period_bounds = [7.5,7.7,8.0], baseline_factor=1, length_sc
     finch_xy.out_gp_meanmag = Mmean
     finch_xy.out_gp_model = np.array([X_pred[:,0],y_pred,sigma])
     finch_xy.out_gp_phase = np.array([X_pred[:,0],phase])
+    finch_xy.out_gp_predict = [np.round(today_pred[0],1), np.round(phase_today,2), dphase_today]
     finch_xy.out_gp_kernel = Kernel
+
+    ff.show_sun()
+    ax = plt.gca()
+    ylim = ax.get_ylim()
+    if ylim[0]>0:
+        plt.ylim(0,None)
+    if ylim[1]<10:
+        plt.ylim(None,10)
 
     return fig 

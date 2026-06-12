@@ -8,6 +8,21 @@ import numpy as np
 import pandas as pd
 from scipy.interpolate import interp1d
 
+from bisect import bisect_left, bisect_right
+from . import Finch_variables as fv
+import re
+
+def shorten_refs(label):
+    def repl(match):
+        author = match.group(1)
+        year = match.group(2)
+        return f"{author[0]}+{year[-2:]}"
+    
+    return re.sub(r'([A-Za-z]+)\+(\d{2,4})', repl, label)
+
+
+def rolling(array,window,quantile):
+    return np.ravel(np.array(pd.DataFrame(array).rolling(window=window,min_periods=1).quantile(quantile)))
 
 def ylabel_format(ylabel):
 
@@ -234,7 +249,56 @@ def corner(dataframe, nb_pts, score=None, fig=None):
 
     return 1-warning
 
-def merge_sources(times, values, values_std, max_diff=3):
+def hinge_soft(x, slope, offset, slope2, x0, lamb):
+    return offset + slope*x + (slope2-slope) * np.log(1+np.exp(lamb*(x-x0)))/lamb
+
+def conv_smw_mhk(smw,teff):
+    if teff>6100:
+        teff = 6100
+    if teff<3000:
+        teff=3000
+    slope = 100*hinge_soft(teff/5778, -0.41346, 0.25300, 28.2320, 0.78761, 20.9049)
+    intercept = 100*hinge_soft(teff/5778, 35.520, 6.71928, -6.4585, -0.00794, 2.8009)
+    return smw*slope + intercept
+
+def string_contained_in(array,string,inv=False):
+    array = np.array(array)
+    split = np.array([len(i.split(string))-1 for i in array])
+    mask = split.astype('bool')
+    if inv:
+        mask = ~mask
+    return mask, array[mask]
+
+def vertical_offset(t1, y1, t2, y2, sigma, R):
+    # assumes t1,t2 sorted
+    t1 = np.asarray(t1)
+    y1 = np.asarray(y1)
+    t2 = np.asarray(t2)
+    y2 = np.asarray(y2)
+
+    y1 = y1[np.argsort(t1)]
+    t1 = np.sort(t1)    
+    y2 = y2[np.argsort(t2)]
+    t2 = np.sort(t2)    
+    
+    num, den = 0.0, 0.0
+    for ti, xi in zip(t1, y1):
+        a, b = ti - R, ti + R
+        L = bisect_left(t2, a)
+        U = bisect_right(t2, b)
+        if L == U:
+            continue
+        tt = t2[L:U]
+        yy = y2[L:U]
+        d = np.abs(ti - tt)
+        w = np.exp(-0.5*(d/sigma)**2)
+        num += np.sum(w * (xi - yy))
+        den += np.sum(w)
+    return num/den if den > 0 else np.nan
+
+
+
+def merge_sources_backup(times, values, values_std, max_diff=3):
 
     t = [x.copy() for x in times]
     s = [y.copy() for y in values]
@@ -261,7 +325,7 @@ def merge_sources(times, values, values_std, max_diff=3):
                     y2 = s[i2][match[:,1].astype('int')]
                     jump = np.linspace(0,np.median(y2)-np.median(y1),100)
                     offset = jump[np.argmin(mad((y2-jump[:,np.newaxis])/y1,axis=1))]
-                    slope = np.median((y2-offset)/y1)
+                    slope = abs(np.median((y2-offset)/y1))
                     comp = np.setdiff1d(np.arange(len(t[i1])),match[:,0])
                     t[i2] = np.hstack([t[i2],t[i1][comp]])
                     s[i2] = np.hstack([s[i2],offset+slope*s[i1][comp]])
@@ -296,14 +360,14 @@ def merge_sources(times, values, values_std, max_diff=3):
 
     return merged_time, merged, merged_std, src_order
 
-def hinge_soft(x, slope, offset, slope2, x0, lamb):
-    return offset + slope*x + (slope2-slope) * np.log(1+np.exp(lamb*(x-x0)))/lamb
 
-def conv_smw_mhk(smw,teff):
-    if teff>6100:
-        teff = 6100
-    if teff<3000:
-        teff=3000
-    slope = 100*hinge_soft(teff/5778, -0.41346, 0.25300, 28.2320, 0.78761, 20.9049)
-    intercept = 100*hinge_soft(teff/5778, 35.520, 6.71928, -6.4585, -0.00794, 2.8009)
-    return smw*slope + intercept
+def show_sun():
+    dataset = pd.read_csv(fv.sun_file,index_col=0)
+    x = np.array(dataset['deciyear'])
+    y = np.array(dataset['plage_fill'])
+    ymean = rolling(y,window=100,quantile=0.5)
+    yinf = rolling(y,window=100,quantile=0.16)
+    ysup = rolling(y,window=100,quantile=0.84)
+    plt.plot(x,ymean,color='gold',lw=1,alpha=0.7)
+    plt.fill_between(x,0,ymean,color='gold',alpha=0.25)
+    plt.fill_between(x,yinf,ysup,color='orange',alpha=0.25)
