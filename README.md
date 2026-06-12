@@ -164,9 +164,9 @@ Yarara/
                     └── *.fits
 ```
 
-The code is initiated by the `Dace_extracted_table.csv` that should be placed in `Yarara/STARNAME/data/s1d/INS_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains minimal information required.
+The process is initialized by the input table `Dace_extracted_table.csv` that should be located in `Yarara/STARNAME/data/s1d/INS_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains the minimal information required.
 
-The minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) jdb time, 2) CCF RVs 3) BERV 4) fileroots of spectra to process and so on. 
+Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) jdb time, 2) CCF RVs 3) BERV 4) fileroots of spectra to process and so on. 
 
 In principle the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.  
 
