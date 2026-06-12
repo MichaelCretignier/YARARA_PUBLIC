@@ -62,10 +62,10 @@ cd .../GitHub/YARARA_PUBLIC/
 
 ### b) Download the static tables and material
 
-*Download the extended database required for the process on Zenodo and move it inside the `Python/` directory:*
+*Download the `Material/` repository required for the code to run on Zenodo `https://zenodo.org/records/20662204` using the install python code `yarara_install.py`*:
 
 ```bash
-mv .../Downloads/Material/ .../GitHub/YARARA_PUBLIC/Python/
+python yarara_install.py
 ```
 
 ### c) Download the dependencies
@@ -86,6 +86,7 @@ This guarantees an easier debugging of the code.*
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
 
+*Start by creating a YARARA Conda environment:*
 
 ```bash
 conda create -n yarara python=3.13.5
