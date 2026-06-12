@@ -1,4 +1,4 @@
-# YARARA (Yet Another RAssine Related Arborescence) v3.1415
+# YARARA (Yet Another RAssine Related Arborescence) v3.14153
 
 <p align="center">
   <img src="logo.png" alt="Project logo" width="400">
@@ -51,6 +51,24 @@ As described in Cretignier et al. 2023:\
 	- Products obtained by correcting the spectra with activity injected back are called YARARA VA (YVA) \
 
 ## ③ Installation
+
+### a) Download the code
+
+*Git Clone / Download this GitHub repository on your own machine and move in the directory.*
+
+```bash
+cd .../GitHub/YARARA_PUBLIC/
+```
+
+### b) Download the static tables and material
+
+Download the extended database required for the process on Zenodo and move it inside the `Python/` directory:
+
+```bash
+mv .../Downloads/Material/ .../GitHub/YARARA_PUBLIC/Python/
+```
+
+### c) Download the dependencies
 
 YARARA is based on several Python Libraries + C code compilation. 
 It is recommended to create a Python environment since library versioning will likely break your main install or will not run at all.
