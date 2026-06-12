@@ -1,15 +1,54 @@
 import os
 
-print('\n[INFO] Loading Material_snaky directory from the Zenodo repository... Wait...\n')
+dir_root = os.getcwd()
 
-os.system(
-    "curl -L https://zenodo.org/records/20659152/files/Material_snaky.zip -o Material_snaky.zip && unzip -o Material_snaky.zip"
-)
+file_to_check_snaky = 'template_star_ATLAS_3800_7000.npy'
+file_to_check_yarara = 'model_telluric.p'
 
-os.system('rm -r __MACOSX/')
+check1 = False
+check2 = False
 
-try:
-    os.system('mv Material_snaky/ ../')
-    os.system('rm Material_snaky.zip')
-except:
-    print(' [ERROR] Unzip did not work. Unzip the directory by yourself and move it inside SNAKY/')
+#LOADING SNAKY
+
+if not os.path.exists(dir_root+'/SNAKY/'):
+    print('[ERROR] SNAKY/ directory is missing from your YARARA Python/ folder.')
+    pouet
+
+if os.path.exists(dir_root+'/Material_snaky/'+file_to_check_snaky):
+    print('\n[INFO] SNAKY Material_snaky directory already exists. Delete it first to download it again.\n')
+else:
+    print('\n[INFO] Loading SNAKY Material_snaky directory (0.30Gb) from the Zenodo repository... Wait...\n')
+
+    os.system("curl -L https://zenodo.org/records/20659152/files/Material_snaky.zip -o Material_snaky.zip && unzip -o Material_snaky.zip")
+
+    os.system('rm -r __MACOSX/')
+    if os.path.exists(dir_root+'/Material_snaky/'+file_to_check_snaky):
+        os.system('rm Material_snaky.zip')
+        os.system('mv Material_snaky/ SNAKY/')
+        check1 = True
+    else:
+        print(' [ERROR] Unzip did not work for SNAKY Material. Unzip the directory by yourself and move it inside SNAKY/')
+
+#LOADING YARARA
+
+if os.path.exists(dir_root+'/Material/'+file_to_check_yarara):
+    print('\n[INFO] YARARA Material directory already exists. Delete it first to download it again.\n')
+else:
+    print('\n[INFO] Loading YARARA Material directory (4.76Gb) from the Zenodo repository... Wait...\n')
+    
+    os.system("curl -L https://zenodo.org/records/20662204/files/Material.zip -o Material.zip && unzip -o Material.zip")
+
+    os.system('rm -r __MACOSX/')
+    if os.path.exists(dir_root+'/Material/'+file_to_check_yarara):
+        os.system('rm Material.zip')
+        check2 = True
+    else:
+        print(' [ERROR] Unzip did not work for SNAKY Material. Unzip the directory by yourself and move it inside SNAKY/')
+
+#FINAL CHECK AND LOG
+
+if check1&check2:
+    print('[INFO] Material directories successfully installed!')
+else:
+    print('[ERROR] Material directories not installed.')
+
