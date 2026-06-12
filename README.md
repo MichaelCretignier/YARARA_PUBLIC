@@ -70,11 +70,11 @@ mv .../Downloads/Material/ .../GitHub/YARARA_PUBLIC/Python/
 
 ### c) Download the dependencies
 
-YARARA is based on several Python Libraries + C code compilation. 
-It is recommended to create a Python environment since library versioning will likely break your main install or will not run at all.
+*YARARA is based on several Python Libraries + C code compilation. 
+It is recommended to create a Python environment since library versioning will likely break your main install or will not run at all.*
 
-YARARA has been designed and thought to be launched in `IPython` and not the Python shell.
-This guarantees an easier debugging of the code.
+*YARARA has been designed and thought to be launched in `IPython` and not the Python shell.
+This guarantees an easier debugging of the code.*
 
 Tested versions of the pipelines are:
 
