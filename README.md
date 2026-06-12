@@ -1,11 +1,11 @@
-# YARARA (Yet Another RAssine Related Arborescence) v3.14153
+# YARARA v3.14153
 
 <p align="center">
   <img src="logo.png" alt="Project logo" width="400">
 </p>
 
 
-YARARA is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other spectrograph such as ESPRESSO, SOPHIE, CORALIE to some extend.
+YARARA (Yet Another RAssine Related Arborescence) is a code to process spectra time-series from S1D order-merged data level. The code has been mainly optimized for HARPS and HARPS-N spectra, but can also work on other spectrograph such as ESPRESSO, SOPHIE, CORALIE to some extend.
 
 ## ① Contact Me
 
@@ -86,7 +86,7 @@ The versioning of the libraries can be found in:
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
 
-Instead of installing all the libraries with the requirement.txt files, it is recommanded to follow the step-by-step guide here below.
+Instead to install all the libraries with the requirement.txt files, it is recommanded to follow the step-by-step guide here below.
 
 Move into the directory `Python/` and open an IPython shell:
 
@@ -95,7 +95,7 @@ cd ../YARARA_PUBLIC/Python/
 ipython
 ```
 
-Launch the following codes one after the next, and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for unexpected error):
+Launch the following `.py` codes one after the next, and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for unexpected error):
 
 
 ```python
@@ -106,7 +106,6 @@ run my_rassine_tools.py
 ```
 
 Finally, some static products of the code need to be produced with your local installation:
-
 
 ```python
 run yarara_compile.py
@@ -140,14 +139,7 @@ And move `./build/*/periodogram_new3.cpython*.so` file created in the main `Pyth
 
 Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.
 
-## ⑤ Tutorial 
-
-Open a terminal and launch an IPython shell. 
-
-```bash
-cd ../YARARA_PUBLIC/Python/
-ipython
-```
+## ⑤ Directory tree-architecture 
 
 YARARA uses a specific file tree architecture that can't be changed 
 It follows a star → instrument nesting.
@@ -172,12 +164,20 @@ Yarara/
                     └── *.fits
 ```
 
-The code is initiated by the `Dace_extracted_table.csv` that contains minimal information required.
-Those are usually provided by standard DRS and extracted from the CCF *.fits header. 
+The code is initiated by the `Dace_extracted_table.csv` that should be placed in `Yarara/STARNAME/data/s1d/INS_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains minimal information required.
 
-The table also contains the fileroots to point toward the files to be processed.
-In principle "RAW" don't need to be in `Yarara/` and can be everywhere, but I recommend it to make easier sharing of the data/code.  
+The minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) jdb time, 2) CCF RVs 3) BERV 4) fileroots of spectra to process and so on. 
 
+In principle the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.  
+
+## ⑥ Tutorial 
+
+Open a terminal and launch an IPython shell. 
+
+```bash
+cd ../YARARA_PUBLIC/Python/
+ipython
+```
 
 YARARA is made of four steps:
 
@@ -223,7 +223,7 @@ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 
 
 The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.
 
-## ⑥ Updating the Keplerian signals, including transit information and iterative processing
+## ⑦ Updating the Keplerian signals, including transit information and iterative processing
 
 In YARARA, large RV shift signals induce by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
 
