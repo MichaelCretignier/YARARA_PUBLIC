@@ -95,14 +95,11 @@ cd ../YARARA_PUBLIC/Python/
 ipython
 ```
 
-Launch the following `.py` codes one after the next, and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for unexpected error):
+Launch the following `trigger_test.py` code and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):
 
 
 ```python
-run my_functions.py
-run TCS_main.py
-run my_classes.py
-run my_rassine_tools.py
+run trigger_test.py
 ```
 
 Finally, some static products of the code need to be produced with your local installation:
