@@ -62,7 +62,7 @@ cd .../GitHub/YARARA_PUBLIC/
 
 ### b) Download the static tables and material
 
-Download the extended database required for the process on Zenodo and move it inside the `Python/` directory:
+*Download the extended database required for the process on Zenodo and move it inside the `Python/` directory:*
 
 ```bash
 mv .../Downloads/Material/ .../GitHub/YARARA_PUBLIC/Python/
@@ -76,16 +76,16 @@ It is recommended to create a Python environment since library versioning will l
 *YARARA has been designed and thought to be launched in `IPython` and not the Python shell.
 This guarantees an easier debugging of the code.*
 
-Tested versions of the pipelines are:
+*Tested versions of the pipelines are:*
 
 `Ipython 7.22.0` (for an old `Python 3.8.8`, old Mac Intel Chip) \
 `Ipython 9.5.0` (for a new `Python 3.13.5`, new Mac M4 Chip)
 
-The versioning of the libraries can be found in: 
+*The versioning of the libraries can be found in: 
 	
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
-
+*
 
 ```bash
 conda create -n yarara python=3.13.5
@@ -98,23 +98,23 @@ conda activate yarara
 conda env list
 ```
 
-Instead to install all the libraries with the requirement.txt files (e.g `pip install -r requirements_3.13.5.txt`), it is recommanded to follow the step-by-step guide here below.
+*Instead to install all the libraries with the requirement.txt files (e.g `pip install -r requirements_3.13.5.txt`), it is recommanded to follow the step-by-step guide here below.*
 
-Move into the directory `Python/` and open an IPython shell:
+*Move into the directory `Python/` and open an IPython shell:*
 
 ```bash
 cd ../YARARA_PUBLIC/Python/
 ipython
 ```
 
-Launch the following `trigger_test.py` code and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):
+*Launch the following `trigger_test.py` code and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
 
 
 ```python
 run trigger_test.py
 ```
 
-Finally, some static products of the code need to be produced with your local installation:
+*Finally, some static products of the code need to be produced with your local installation:*
 
 ```python
 run yarara_compile.py
@@ -124,29 +124,29 @@ run yarara_compile.py
 
 <a id="flag_compile"></a>
 
-Two libraries are C (GLS periodogram and LBL RVs) that require a C code compilation. 
-Without it, these lines of code won't work:
+*Two libraries are C (GLS periodogram and LBL RVs) that require a C code compilation. 
+Without it, these lines of code won't work:*
 
 ```python
 import functions_py3 as f3
 import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 ```
 
-Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).
+*Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).*
 
 ```bash
 macosx_python_include_dir = ['/Users/cretignier/opt/anaconda3/lib/python3.8/site-packages/numpy/core/include/numpy/']
 ```
 
-Once path modified, run in a terminal:
+*Once path modified, run in a terminal:*
 
 ```bash
 python setup_periodogram_new.py build
 ```
 
-And move `./build/*/periodogram_new3.cpython*.so` file created in the main `Python/` directory
+*And move `./build/*/periodogram_new3.cpython*.so` file created in the main `Python/` directory*
 
-Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.
+*Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.*
 
 ## ⑤ Directory tree-architecture 
 
