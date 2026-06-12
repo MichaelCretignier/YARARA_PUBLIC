@@ -60,11 +60,12 @@ As described in Cretignier et al. 2023:\
 cd .../GitHub/YARARA_PUBLIC/
 ```
 
-### b) Download the static tables and material
+### b) Download the Material repositories
 
 *Download the `Material/` repository required for the code to run on Zenodo `https://zenodo.org/records/20662204` using the install python code `yarara_install.py`*:
 
 ```bash
+cd .../GitHub/YARARA_PUBLIC/Python/
 python yarara_install.py
 ```
 
