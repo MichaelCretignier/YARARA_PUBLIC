@@ -28,6 +28,7 @@ except:
     from spleaf import term
     spleaf_version = 'new'
     
+import importlib.metadata
 import itertools
 import pickle
 import warnings
@@ -35,7 +36,6 @@ from threading import Thread
 
 import astropy.time as Time
 import astropy.visualization.hist as astrohist
-import importlib.metadata
 
 #import corner
 import covariance_matrices
@@ -78,11 +78,10 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.preprocessing import StandardScaler
 from statsmodels.stats.weightstats import DescrStatsW
 from tqdm import tqdm
-from xgboost import XGBClassifier, XGBRegressor, plot_importance
-
 from wpca import EMPCA
 from wpca import PCA as PCA_BACK
 from wpca import WPCA
+from xgboost import XGBClassifier, XGBRegressor, plot_importance
 
 scipy_version = tuple(map(int, importlib.metadata.version("scipy").split(".")[:2]))
 if scipy_version >= (1, 9):
@@ -2870,7 +2869,7 @@ class table(object):
                  fraction=1., xline=None, yline=None, edgecolor=None, s=10, 
                  n_levels=['2d', [1, 2]], col_species=None, kde_plot=True, fontsize=14,
                  liste=["Blues", "Greens", "Reds","Greys","Purples","Oranges"], ax_labels='diag',
-                 color_liste = ['b', 'g', 'r', 'k', 'purple', 'orange'], identity=False,
+                 color_liste = ['b', 'g', 'r', 'k', 'purple', 'orange'], identity=False, residual=False,
                  contour_color='k', alpha_c=0.8, alpha_h=0.6, alpha_s=0.9, color_param = None):
         """for a table MxN with M the number of dots, N the number of parameters, cycle=0,1,.. to change the order of plots if species      cols ['k' or 'r', [name1,name2]] column of the table to display      nbins=40 for the kde resampling      fraction=[0,1] fraction of data point display randomly    col_species='name' column for the species"""
         
@@ -2902,6 +2901,21 @@ class table(object):
         
         self.table = self.table_backup.loc[self.index_kept].copy()
 
+        if residual:
+            bias = {}
+            disp = {}
+            std = []
+            for n,kt in enumerate(list(keys_table)):
+                bias_value = np.nanmedian(np.array(self.table).T-np.array(self.table[kt]),axis=1)
+                bias_value[n] = np.nan
+                disp_value = myf.mad(np.array(self.table).T-np.array(self.table[kt]),axis=1)
+                disp_value[n] = np.nan
+                std_value = np.nanstd(np.array(self.table).T-np.array(self.table[kt]),axis=1)
+                std_value[n] = np.nan
+                bias[kt] = np.nanmean(bias_value)
+                disp[kt] = np.nanmean(disp_value)
+                std.append(np.nanmean(std_value))
+            magnitude = np.floor(np.log10(np.nanmean(std))-1)
         if col_species is not None:
             if type(col_species)!=str:
                 species_name = col_species[1]
@@ -2926,7 +2940,7 @@ class table(object):
         self.species = species
         self.histo_label = histo_label
         self.matrix_index = matrix_index
-        
+
         x_limites=[]
 
         for i, j in enumerate(keys_table):
@@ -2941,7 +2955,11 @@ class table(object):
             histo_label = ['']*len(species_name)
             ax = plt.gca()
             x_limites.append(ax.get_xlim())
-
+            if residual:
+                v = str(np.round(bias[j],-int(magnitude)))
+                v2 = str(np.round(disp[j],-int(magnitude)))
+                plt.scatter([np.nanmean(self.table[j])],[0],label='B=%s\nD=%s'%(v,v2),color='k',marker='.')
+                plt.legend()
         
         for i,  j in enumerate(matrix_index[np.triu_indices(len(keys_table), 1)]):
             plt.subplot(len(keys_table), len(keys_table), j)
@@ -2966,10 +2984,12 @@ class table(object):
                 non_nan = np.array((x==x)&(y==y))
                 x = x[non_nan]
                 y = y[non_nan]
+                if residual:
+                    y = y - x
                 
                 DX = x.max()-x.min()
-                DY= y.max()-y.min()
-                if (kde_plot)&(len(np.unique(x))!=1)&(len(np.unique(y))!=1):
+                DY = y.max()-y.min()
+                if (kde_plot)&(len(np.unique(x))>1)&(len(np.unique(y))>1):
                     nbins=nbins
                     k = kde.gaussian_kde(np.array([x, y]))
                     xi1, yi1 = np.mgrid[x.min()-0.5*DX:x.max()+0.5*DX:nbins*1j, y.min()-0.5*DY:y.max()+0.5*DY:nbins*1j]
@@ -2990,25 +3010,27 @@ class table(object):
                     plt.contourf(xi1, yi1, z.reshape(xi1.shape), nlevel, cmap=liste[idx], levels=niveaux, alpha=alpha_c)
                     plt.contour(xi1, yi1, z.reshape(xi1.shape), n_levels, colors=contour_color, levels=niveaux, linewidths=1)
                 
-                color = np.array(color_liste)[idx]                
-                sample = np.random.choice(np.arange(len(x)), int(fraction*len(x)), replace=False)
-                if color_param is not None:
-                    color =  np.array(self.table[color_param].iloc[sample])
-                    iq = myf.IQ(color)
-                    color[color>np.percentile(color,75)+1.5*iq] = np.percentile(color,75)+1.5*iq
-                    color[color<np.percentile(color,25)-1.5*iq] = np.percentile(color,25)-1.5*iq
+                if (len(np.unique(x))>1):
+                    color = np.array(color_liste)[idx]                
+                    sample = np.random.choice(np.arange(len(x)), int(fraction*len(x)), replace=False)
+                    if color_param is not None:
+                        color =  np.array(self.table[color_param].iloc[sample])
+                        iq = myf.IQ(color)
+                        color[color>np.percentile(color,75)+1.5*iq] = np.percentile(color,75)+1.5*iq
+                        color[color<np.percentile(color,25)-1.5*iq] = np.percentile(color,25)-1.5*iq
 
-
-                plt.scatter(x.iloc[sample], y.iloc[sample], c=color, s=s, edgecolor=edgecolor, alpha=alpha_s,zorder=3)
-                if identity:
-                    plt.plot(x,x,color='k',zorder=100)
+                    plt.scatter(x.iloc[sample], y.iloc[sample], c=color, s=s, edgecolor=edgecolor, alpha=alpha_s,zorder=3)
+                    if identity:
+                        plt.plot(x,x*(1-int(residual)),color='r',zorder=100)
                 plt.tick_params(axis='x', direction='in', labelbottom=False, top=True)
                 plt.tick_params(axis='y', direction='in', labelleft=False, right=True)
                 if xline is not None:
                     plt.axvline(x=xline,color='k')
                 if yline is not None:
                     plt.axhline(y=yline,color='k')
-            plt.xlim(x_limites[(save-1)%len(keys_table)]); plt.ylim(x_limites[(save-1)//len(keys_table)])
+            plt.xlim(x_limites[(save-1)%len(keys_table)])
+            if not residual:
+                plt.ylim(x_limites[(save-1)//len(keys_table)])
         plt.subplots_adjust(hspace=0, top=0.99, left=0.01, right=0.99, bottom=0.09)
         self.table = self.table_backup
 
@@ -3984,7 +4006,13 @@ class tableXY(object):
         elif calib=='HARPS_CCF_contrast':
             self.calib.y -= np.polyval(np.array([6.57656028e-07, 3.85548927e-01]),self.calib.x) #calibrated on HD10700
 
-    
+    def substract_keplerian(self,planet_fitted,replace=False):
+        self.evaluate_keplerian(planet_fitted)
+        self.model = self.keplerian.y
+        self.detrend_keplerian = tableXY(self.x,self.y-self.model,self.xerr,self.yerr)
+        if replace:
+            self.y = self.y - self.model
+
     def two_point_smoothing(self, dx_max = 1,replace=True):
         points_to_average = (np.diff(self.x)<=dx_max)
         newx = []
@@ -4263,18 +4291,57 @@ class tableXY(object):
                 width = ccf_profile.x[xmin:][x2]-ccf_profile.x[0:xmin][x1]
                 center = ccf_profile.x[xmin]
                 
-
                 ccf_profile.fit_gaussian(guess=[-amp,center,width,maxi],Plot=Plot,norm=norm)
-                self.ccf_params = ccf_profile.params
+                try:
+                    ccf_profile.fit_GND(guess=[-amp,center,width,maxi,2],color='g',beta_fixed=0,Plot=Plot,norm=norm)
+                    self.ccf_params = ccf_profile.params
+                    self.params_beta = ccf_profile.params['beta'].value
+                    print(' [INFO] Using GND profile for the fit')
+                except:
+                    ccf_profile.fit_gaussian(guess=[-amp,center,width,maxi],Plot=Plot,norm=norm)
+                    self.ccf_params = ccf_profile.params
+                    self.params_beta = 2.0
+                    print(' [INFO] Using Gaussian profile (GND=2) for the fit')
+                self.warning_multipeak = 0
+                try:
+                    Rcorr = 1-np.std(ccf_profile.res)/np.std(ccf_profile.y)
+                    self.ccf_Rcorr = Rcorr
+                    res = tableXY(ccf_profile.x,ccf_profile.res)
+                    res.find_min(sort=True)
+                    contrast2 = -res.y_min[0] 
+                    contrast1 = -ccf_profile.params['amp'].value
+                    if (contrast2>0.05)&(contrast2<contrast1)&(abs(res.x_min[0]/1000)<40):
+                        res.plot(color='gray',ls='-',offset=1.025)
+                        plt.axvline(x=res.x_min[0],color='r',ls='-.')
+                        self.warning_multipeak = 1
+                        print(' [WARNING] Multi peak detected!')
+                except:
+                    pass
 
                 if Plot:
+                    if ccf_profile.params['wid'].stderr is not None:
+                        width_err = ccf_profile.params['wid'].stderr/1000*2.355
+                    else:
+                        width_err = 0.0
+                    if ccf_profile.params['cen'].stderr is not None:
+                        ct_err = ccf_profile.params['cen'].stderr
+                    else:
+                        ct_err = 0.0
+                    if ccf_profile.params['amp'].stderr is not None:
+                        amp_err = 100*(ccf_profile.params['amp'].stderr/ccf_profile.params['offset'].value)
+                    else:
+                        amp_err = 0.0
+
                     plt.axvline(x=ccf_profile.params['cen'].value,color='r',alpha=0.3)
-                    plt.title('C = %.2f +/- %.2f [%%] \n FWHM = %.2f +/- %.2f [km/s] \n RV = %.2f +/- %.2f [m/s]'%(100*(-ccf_profile.params['amp'].value/ccf_profile.params['offset'].value),
-                        100*(ccf_profile.params['amp'].stderr/ccf_profile.params['offset'].value),
+                    plt.title('R = %.2f | Beta = %.2f \n C = %.2f +/- %.2f [%%] \n FWHM = %.2f +/- %.2f [km/s] \n RV = %.2f +/- %.2f [m/s]'%(
+                        Rcorr,
+                        self.params_beta,
+                        100*(-ccf_profile.params['amp'].value/ccf_profile.params['offset'].value),
+                        amp_err,
                         ccf_profile.params['wid'].value/1000*2.355,
-                        ccf_profile.params['wid'].stderr/1000*2.355,
+                        width_err,
                         ccf_profile.params['cen'].value+rv_sys,
-                        ccf_profile.params['cen'].stderr))
+                        ct_err))
             
             if return_mask:
                 return log_grid, log_template, used_region
@@ -8450,7 +8517,7 @@ class tableXY(object):
             if warning:
                 print('Less than 6 points, periodogram not launched')
         
-    def periodogram_white(self, ofac=10, p_min=0, detrending=0, p_max=None, nb_sim=100, rms=None):
+    def periodogram_white(self, ofac=10, p_min=0, detrending=0, p_max=None, nb_sim=100, rms=None, Plot=False):
         
         if rms is None:
             self.rms_w()       
@@ -8459,7 +8526,7 @@ class tableXY(object):
         amplitudes = []
         for n in tqdm(range(nb_sim)):
             new = tableXY(self.x,np.random.randn(len(self.y))*rms)
-            new.periodogram(nb_perm=1, ofac=ofac, p_min=p_min, detrending=detrending, p_max=p_max, axis_y_var='K',Plot=False)
+            new.periodogram(nb_perm=1, ofac=ofac, p_min=p_min, detrending=detrending, p_max=p_max, axis_y_var='K',Plot=Plot,alpha=0.1)
             amplitudes.append(new.amplitude)
         amplitudes = np.array(amplitudes)
         
@@ -8739,7 +8806,12 @@ class tableXY(object):
                     elif mass_planet>15:
                         symbol = '♆'
                         mass_printed = mass_printed/17.15
-                    ax.annotate('P = %s days \nK = %.2f m/s \ne = %.2f \nL0 = %.0f \nMsin(i) = %.2f%s'%(myf.format_number(P_planet,digit=2), K_planet, e_planet, (la0_planet*180/np.pi - (epoch_rjd - 55500)*360/P_planet)%360, mass_printed, symbol),xy=(1.02,0.33),xycoords='axes fraction',horizontalalignment='left',fontsize=13)
+
+                    if P_planet>1000:                    
+                        ax.annotate('P = %s years \nK = %.2f m/s \ne = %.2f \nL0 = %.0f \nMsin(i) = %.2f%s'%(myf.format_number(P_planet/365.25,digit=2), K_planet, e_planet, (la0_planet*180/np.pi - (epoch_rjd - 55500)*360/P_planet)%360, mass_printed, symbol),xy=(1.02,0.33),xycoords='axes fraction',horizontalalignment='left',fontsize=13)
+                    else:
+                        ax.annotate('P = %s days \nK = %.2f m/s \ne = %.2f \nL0 = %.0f \nMsin(i) = %.2f%s'%(myf.format_number(P_planet,digit=2), K_planet, e_planet, (la0_planet*180/np.pi - (epoch_rjd - 55500)*360/P_planet)%360, mass_printed, symbol),xy=(1.02,0.33),xycoords='axes fraction',horizontalalignment='left',fontsize=13)
+
                     res.x -= epoch_rjd
                     res.plot(modulo=P_planet, periodic=True, modulo_norm=True,alpha=0.5,capsize=capsize,highlight_seasons=highlight_seasons)
                     res.modulo(P_planet,modulo_norm=True)
@@ -8758,10 +8830,12 @@ class tableXY(object):
                     plt.plot(new_t/P_planet, curve,color='r',zorder=1000,lw=3,alpha=0.9)
                     plt.plot(new_t/P_planet - 1, curve,color='r',zorder=1000,lw=3,alpha=0.9)
                     plt.plot(new_t/P_planet + 1, curve,color='r',zorder=1000,lw=3,alpha=0.9)
-
+                    
                     myf.show_Tc_transits(transits,P_planet,epoch_rjd=epoch_rjd)
 
                     plt.axhline(y=0,color='k',zorder=1003)
+                    plt.axvline(x=0,color='k',zorder=1003,lw=1,alpha=0.7)
+                    plt.axvline(x=1,color='k',zorder=1003,lw=1,alpha=0.7)
                         
                     plt.ylabel('RV [m/s]',fontsize=14)
                     plt.xlim(-0.1-np.float64(periodic),1.1+np.float64(periodic))
@@ -8849,7 +8923,9 @@ class tableXY(object):
                 plt.ylabel('RV [m/s]',fontsize=14)
                 myf.show_Tc_transits(transits,P_planet,epoch_rjd=epoch_rjd)
                 plt.xlim(-0.1-np.float64(periodic),1.1+np.float64(periodic))
-                        
+                plt.axvline(x=0,color='k',zorder=1003,lw=1,alpha=0.7)
+                plt.axvline(x=1,color='k',zorder=1003,lw=1,alpha=0.7)
+
         nb_planet = len(P_kep)        
         
         self.rv_model = rv_model
@@ -9640,6 +9716,7 @@ class tableXY(object):
         
         if replace:
             self.x, self.y, self.xerr,self.yerr = mean_jdb, mean_vrad ,0*mean_svrad, mean_svrad
+            self.mask_qc = np.ones(len(self.x)).astype('bool')
         else:
             self.stacked = tableXY(mean_jdb,mean_vrad,mean_svrad)
         

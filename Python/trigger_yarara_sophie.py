@@ -448,6 +448,14 @@ if stage==1:
 
     sts.import_closest_sp()
 
+    try:
+        sts.yarara_snaky(sub_dico='matching_diff')
+        sts.import_snaky()
+    except:
+        pass
+
+    sts.yarara_ID_card()  
+
     os.system('touch '+root+'/Yarara/'+star+'/data/s1d/YARARA_LOGS/'+ins+'/rassine_finished.txt')
     print(' [INFO] RASSINE and initialization correctly up to the end !\n')
 
@@ -1676,6 +1684,15 @@ if stage==69:
     
     sts.plot_detection_limit2(file_ref=None, file=None, Mstar=None, overfit=3, color_line='k',cmap='viridis')
     
+if stage==84: 
+    try:
+        sts.yarara_atmos_xgb_spectroscopy()
+    except:
+        pass
+    sts.yarara_snaky(sub_dico='matching_diff', tag=Number)
+    sts.import_snaky()
+    sts.yarara_ID_card()
+
 if stage==999:
     sts.import_table()
     sts.import_star_info()

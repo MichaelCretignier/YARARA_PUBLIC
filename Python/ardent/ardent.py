@@ -1,4 +1,5 @@
 import getopt
+import glob as glob
 import os
 import pickle
 import sys
@@ -26,6 +27,8 @@ class ARD_tableXY(object):
         self.planets = []
         self.ARD_AddStar()
         self.ARD_Set_output_dir()
+        self.ARD_ShowPlanets(verbose=False)
+        self.fig_tagname = ''
 
     def ARD_Set_output_dir(self,output_dir=None):
         if output_dir is None:
@@ -66,7 +69,6 @@ class ARD_tableXY(object):
             self.planets.append([p, k, e, omega, asc_node, mean_long, mean_anomaly, inc, mass, semi_axis])
             self.ARD_ShowPlanets()
 
-
     def ARD_AddStar(self,mass=1.00,starname='Sun'):
         self.starname = starname
         self.mstar = mass
@@ -102,11 +104,12 @@ class ARD_tableXY(object):
         self.planets.append([p, k, e, omega, asc_node, mean_long, mean_anomaly, inc, mass, semi_major])
         self.ARD_ShowPlanets()
 
-    def ARD_ShowPlanets(self):
+    def ARD_ShowPlanets(self,verbose=True):
         printed_table = pd.DataFrame(self.planets,columns=['period','semi-amp','ecc','periastron','asc_node','mean_long','mean_anomaly','i', 'mass','semimajor'])
         printed_table.index = ['planet %.0f'%(i) for i in range(1,1+len(self.planets))]
-        print('\n [INFO] Table updated: \n')
-        print(printed_table)
+        if verbose:
+            print('\n [INFO] Table updated: \n')
+            print(printed_table)
         self.planets_table = printed_table.astype('float')
 
     def ARD_PlotPlanets(self, new=True, savefig=True, legend=True):
@@ -185,7 +188,7 @@ class ARD_tableXY(object):
         ax = plt.colorbar(pad=0)
         ax.ax.set_ylabel('95-percent Mass limit detection',fontsize=15)
 
-    def ARD_FinalPlot(self,interp='linear',zoom=1.00):
+    def ARD_FinalPlot(self,interp='linear',zoom=1.25):
         
 
         fig = plt.figure(figsize=(14,7))
@@ -230,8 +233,9 @@ class ARD_tableXY(object):
         rms = np.std(self.y)
         print(' [INFO] RMS of the RV vector = %.2f m/s'%(rms))
 
-        Kmax = rms*1.00
-        rangeK = [0.10,np.round(Kmax,2)]
+        Kmax = np.round(rms*1.00,2)
+        Kmin = np.round(np.min([0.10,0.10*Kmax]),2)
+        rangeK = [Kmin,Kmax]
         print(' [INFO] Grid of semi-amplitude between :',rangeK)
 
         #first iteration with poor sampling
@@ -245,8 +249,8 @@ class ARD_tableXY(object):
         print(' [INFO] K75 detected around %.2f m/s'%(K75))
         Kmin = np.round(K75-0.20*rms,2)
         Kmax = np.round(K75+0.20*rms,2)
-        if Kmin<0.10:
-            Kmin = 0.10
+        if Kmin<0.01:
+            Kmin = 0.01
         rangeK = [Kmin,Kmax]
         print(' [INFO] Second iteration with high resolution')
         print(' [INFO] Grid of semi-amplitude between :',rangeK)
@@ -267,17 +271,39 @@ class ARD_tableXY(object):
             'Mstar':f2['Mstar'],
             'FAP':f2['FAP'],
              }
-        output_file = file2.split('MassLimits')[0]+'MassLimits_merged.p'
+        output_file = file2.split('MassLimits')[0]+'MassLimits_merged%s.p'%(self.fig_tagname)
         pickle.dump(f,open(output_file,'wb'))
         self.output_file_DL = output_file
 
-        plt.figure(figsize=(5,10))
-        plt.subplot(2,1,1)
-        self.ARD_Plot_DataDL(nbins=10, percentage=[95,75,50], axis_y_var='M', new=False) #axis_y_var='K'
-        plt.subplot(2,1,2)
-        self.ARD_Plot_DataDL(nbins=10, percentage=[95,75,50], axis_y_var='K', new=False, legend=False) #axis_y_var='K'
-        plt.subplots_adjust(left=0.13,right=0.95,hspace=0.25,top=0.97,bottom=0.07)
-        plt.savefig(output_file.replace('.p','.png'), format='png', dpi = 300)
+        self.ARD_PlotKM_limit(output_files=[output_file])
+
+    def ARD_PlotKM_limit(self, output_files=None):
+
+        if output_files is None:
+            output_files = np.sort(glob.glob(self.tag+'Data-driven_MassLimits_merged*.p'))[::-1]
+        else:
+            output_files = output_files
+
+        plt.figure(figsize=(5*len(output_files),10))
+        for n,output_file in enumerate(output_files):
+            fig_tag = output_file.split('merged')[1].split('.')[0]
+            print(fig_tag)
+            if n==0:
+                plt.subplot(2,len(output_files),len(output_files)-n)
+                ax1 = plt.gca()
+            else:
+                plt.subplot(2,len(output_files),len(output_files)-n,sharex=ax1,sharey=ax1)
+            self.ARD_Plot_DataDL(output_file=output_file, nbins=10, percentage=[95,75,50], axis_y_var='M', new=False) #axis_y_var='K'
+
+            if n==0:
+                plt.subplot(2,len(output_files),2*len(output_files)-n)
+                ax2 = plt.gca()
+            else:
+                plt.subplot(2,len(output_files),2*len(output_files)-n,sharex=ax2, sharey=ax2)
+            self.ARD_Plot_DataDL(output_file=output_file, nbins=10, percentage=[95,75,50], axis_y_var='K', new=False, legend=False) #axis_y_var='K'
+            plt.title(fig_tag)
+            plt.subplots_adjust(left=0.15-0.03*len(output_files),right=0.95,hspace=0.25,top=0.97,bottom=0.07,wspace=0.30)
+            plt.savefig(output_file.replace('.p','.png'), format='png', dpi = 300)
 
 
     def ARD_DetectionLimitRV(self, rangeP=[2., 600.], rangeK=[0.1, 1.3], fap_level=0.01, Nsamples=500, Nphases=4, rvFile=None, force_reduction=False):
@@ -287,7 +313,7 @@ class ARD_tableXY(object):
         Mstar = self.mstar
         output_dir = self.output_dir
 
-        output_file = self.tag+'Data-driven_MassLimits_P%.0f_%.0f_K%.1f_%.1f_F%.0f.p'%(rangeP[0],rangeP[1],rangeK[0],rangeK[1],fap_level*100)
+        output_file = self.tag+'Data-driven_MassLimits_P%.0f_%.0f_K%.1f_%.1f_F%.0f%s.p'%(rangeP[0],rangeP[1],rangeK[0],rangeK[1],fap_level*100,self.fig_tagname)
         self.output_file_DL = output_file
 
         if force_reduction:
@@ -302,7 +328,7 @@ class ARD_tableXY(object):
         self.ARD_Plot_DataDL(output_file, percentage=[95,75,50], nbins=6)
 
 
-    def ARD_Plot_DataDL(self, output_file=None, percentage=[95], nbins=6, axis_y_var='K', new=True, legend=True):
+    def ARD_Plot_DataDL(self, output_file=None, percentage=[95], nbins=6, axis_y_var='K', new=True, legend=True, alpha_s=0.4, cmap = 'gnuplot', marker='o', n_factor=1.0):
         """Plot the Detection Limit obtained from the .ARD_DetectionLimitRV() method"""
 
         if output_file is None:
@@ -313,7 +339,7 @@ class ARD_tableXY(object):
         output_dir = os.path.dirname(output_file)+'/'
         output = pd.read_pickle(output_file)
         P = output['P']
-        M = output[axis_y_var]
+        M = output[axis_y_var]/np.sqrt(n_factor)
         detect_rate = output['detect_rate']
         Nphases = output['Nphases']
         Mstar = output['Mstar']
@@ -323,12 +349,13 @@ class ARD_tableXY(object):
             keyword = 'semi-amp'
             title = ''
         else:
-            ylabel = r'Mass $M_{\oplus}$]'
+            ylabel = r'Mass $\cdot$ $\sin$(i) [$M_{\oplus}$]'
+            ylabel = r'Minimum Mass [$M_{\oplus}$]'
             keyword = 'mass'
             title = r'$M_{*}$ = %.2f $M_{\odot}$'%(Mstar)
 
         detect_rate = detect_rate * 100.
-        cmap = plt.get_cmap('gnuplot', 8)
+        cmap = plt.get_cmap(cmap, 8)
         
         if new:
             fig = plt.figure(figsize=(6,4))
@@ -338,38 +365,46 @@ class ARD_tableXY(object):
         if planets is not None:
             planets2 = planets.copy()
             planets2 = planets2.loc[(planets2['period']>np.min(P))&(planets2['period']<np.max(P))]
-            variable = np.array(planets2[keyword])
+            variable = np.array(planets2[keyword])/np.sqrt(n_factor)
             variable[variable>1.05*np.max(M)] = np.max(M)
             plt.scatter(planets2['period'],variable,color='k',marker='^',s=20,zorder=9)
             plt.scatter(planets2['period'],planets2[keyword],color='k',marker='*',s=50,zorder=10)
 
-        plt.scatter(P, M, c=detect_rate, s=10.0, alpha=0.4, edgecolors='black', linewidths=0.2, cmap=cmap, vmin=0, vmax=100)
+        plt.scatter(P, M, c=detect_rate, s=10.0, alpha=alpha_s, edgecolors='black', linewidths=0.2, cmap=cmap, vmin=0, vmax=100)
         
         norm = mcolors.Normalize(vmin=0, vmax=100)
         sm = ScalarMappable(cmap=cmap, norm=norm)
         for n,p in enumerate(percentage):
-            subP_means, M95 = ardf.Stat_DataDL(output_file, percentage=p, nbins=nbins, axis_y_var=axis_y_var)
-            plt.plot(subP_means, M95, color=sm.to_rgba(p),label='%.0f \%%'%(p),marker='o',markeredgecolor='k')
+            subP_means, M95 = ardf.Stat_DataDL(output_file, percentage=p, nbins=nbins, axis_y_var=axis_y_var, n_factor=n_factor)
+            plt.plot(subP_means, M95, color=sm.to_rgba(p),label='%.0f %%'%(p),marker=marker,markeredgecolor='k')
 
         if legend:
             plt.legend(loc={'M':2,'K':4}[axis_y_var])
+            if axis_y_var=='M':
+                plt.yscale('log')
         plt.grid(which='both', ls='--', linewidth=0.1, zorder=1)
         plt.xscale('log')
-        plt.ylim(0, 1.05*max(M))
-        cb = plt.colorbar(label=r'Detection rate [$\%$]', pad=0., ticks=[0.,25., 50., 75., 100.])
-        plt.xlabel(r'Period [d]')
-        plt.ylabel(ylabel)
+        plt.ylim(0.08, 1.05*max(M))
+        if axis_y_var=='M':
+            plt.yscale('log')
+        if alpha_s!=0.00:
+            cb = plt.colorbar(pad=0., ticks=[0.,25., 50., 75., 100.])
+            cb.set_label(r'Detection rate [$\%$]', fontsize=14)
+        plt.xlabel(r'Period [d]',fontsize=15)
+        plt.ylabel(ylabel,fontsize=15)
         plt.tick_params(labelsize=11)
         plt.savefig(output_file.replace('.p','.png'), format='png', dpi = 300)
-    
+
 
     def ARD_DetectionLimitStab(self, NlocalCPU=1, integration_time=None, dt=None, Nphases=3, min_dist=3, max_dist=5, Noutputs=20000, GR=1, force_reduction=False):
         
         mstar = self.mstar
 
-        subP_means, M95 = ardf.Stat_DataDL(self.output_file_DL, nbins=15, percentage=95)
-        D95 = pd.DataFrame({'period':subP_means,'mass':M95})
-
+        try:
+            subP_means, M95 = ardf.Stat_DataDL(self.output_file_DL, nbins=15, percentage=95)
+            D95 = pd.DataFrame({'period':subP_means,'mass':M95})
+        except:
+            D95 = pd.DataFrame({'period':10**np.linspace(1,3.5,50),'mass':1000*np.ones(50)})
         table_keplerian = self.planets_table.copy()
 
         grid_p = np.array(D95['period'])
@@ -393,8 +428,8 @@ class ARD_tableXY(object):
         N = len(D95['period'])
 
         self.D95 = D95
-        self.output_file_STDL1 = self.tag+"AllStabilityRates.dat"
-        self.output_file_STDL2 = self.tag+"Final_DynamicalDetectLim.dat"
+        self.output_file_STDL1 = self.tag+"AllStabilityRates%s.dat"%(self.fig_tagname)
+        self.output_file_STDL2 = self.tag+"Final_DynamicalDetectLim%s.dat"%(self.fig_tagname)
 
         if force_reduction:
             if os.path.exists(self.output_file_STDL1):
@@ -407,10 +442,10 @@ class ARD_tableXY(object):
         else:        
             if NlocalCPU == 0: #cluster
                 shift = int(sys.argv[1])
-                ardf.DynDL(shift, table_keplerian, D95, self.tag, Mstar=mstar, T=integration_time, dt=dt, Nphases=Nphases, min_dist=min_dist, max_dist=max_dist, Noutputs=Noutputs, GR=GR)
+                ardf.DynDL(shift, table_keplerian, D95, self.tag, fig_tagname=self.fig_tagname, Mstar=mstar, T=integration_time, dt=dt, Nphases=Nphases, min_dist=min_dist, max_dist=max_dist, Noutputs=Noutputs, GR=GR)
                 
             elif NlocalCPU > 0: #MCp
-                dustbin = Parallel(n_jobs=NlocalCPU)(delayed(ardf.DynDL)(shift, table_keplerian, D95, self.tag, Mstar=mstar, T=integration_time, dt=dt, Nphases=Nphases, min_dist=min_dist, max_dist=max_dist, Noutputs=Noutputs, GR=GR) for shift in range(N))
+                dustbin = Parallel(n_jobs=NlocalCPU)(delayed(ardf.DynDL)(shift, table_keplerian, D95, self.tag, fig_tagname=self.fig_tagname, Mstar=mstar, T=integration_time, dt=dt, Nphases=Nphases, min_dist=min_dist, max_dist=max_dist, Noutputs=Noutputs, GR=GR) for shift in range(N))
 
 
     def ARD_Plot_StabDL(self, new=True):
@@ -449,15 +484,13 @@ class ARD_tableXY(object):
         plt.scatter(planets['period'],planets['mass'],color='k',marker='*',s=50,zorder=10)
 
         plt.xlabel(r'Period [d]')
-        plt.ylabel(r'Mass [M$_{\oplus}$]')
+        plt.ylabel(r'Mass \cdot \sin i [M$_{\oplus}$]')
         plt.tick_params(labelsize=12)
         plt.legend(loc='upper left')
         plt.tight_layout()
         plt.ylim(0,np.max(self.D95['mass'])+1)
-
-
-
-        plt.savefig(self.tag+'FinalDetectionLimits.png', format='png', dpi = 300)
+        
+        plt.savefig(self.tag+'FinalDetectionLimits%s.png'%(self.fig_tagname), format='png', dpi = 300)
 
 
 

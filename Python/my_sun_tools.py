@@ -386,6 +386,7 @@ def SOAP_read_db(i,lat, f, phase):
     l_kw = list(dico2.keys())[myf.find_nearest(latitudes,lat)[0][0]]
     dico3 = dico2[l_kw]
 
+    print(np.shape(dico3))
     final_config = np.roll(dico3,int(np.round(phase/360*len(dico3),0)))
 
     return final_config
@@ -5072,6 +5073,76 @@ if False:
         print("Rebinned (512x512) files saved:")
         for file in rebinned_files:
             print(file)
+
+
+    download_aia(day=1, month=1, year=2025, size=1024, bin_time=0.01)
+
+    def download_aia(
+            day = 1,
+            month = 1,
+            year = 2025,
+            raw_dir = '/Users/cretignier/Documents',
+            output = '/Users/cretignier/Documents/Sun_fits/SDO_AI1700/images', 
+            size = 1024, 
+            bin_time = 0.01):
+        
+        os.system('cd %s'%(raw_dir))
+        m = str(month).zfill(2)
+        d = str(day).zfill(2)
+        for j in np.arange(0,2300,100):
+            j = str(j).zfill(4)
+            print('wget -r -np -A "*1700.fits" http://jsoc2.stanford.edu/data/aia/synoptic/%.0f/%s/%s/H%.0f/'%(year,m,d,j))
+            os.system('wget -r -np -A "*1700.fits" http://jsoc2.stanford.edu/data/aia/synoptic/%.0f/%s/%s/H%s/'%(year,m,d,j))
+
+            all_files = np.sort(glob.glob('%s/jsoc2.stanford.edu/data/aia/synoptic/%.0f/%s/%s/H%.0f/*1700.fits'%(raw_dir,year,m,d,j)))
+            stack = []
+            jdbs = []
+            for f in tqdm(all_files):
+                file_open = fits.open(f)
+                time0 = file_open[1].header['DATE-OBS']
+                jdb = myf.conv_time([time0])[0][0]
+                data = file_open[1].data
+                flux = np.ravel(data)
+                binned = data - np.min(flux)
+                maxi = np.nanpercentile(binned,99)
+                binned = binned / maxi                    
+                stack.append(binned)
+                jdbs.append(jdb)
+            stack = np.array(stack)
+            jdbs = np.array(jdbs)  
+            jdbs0 = jdbs - np.min(jdbs) 
+            index = myf.ndim_binning(
+                array=jdbs0[:,np.newaxis].T, 
+                bins=[np.arange(0, np.max(jdbs0)+bin_time, bin_time)])[0]
+            
+            for i in np.unique(index):
+                loc = (index==i)
+                j = np.mean(jdbs[loc])
+                s = np.mean(stack[loc],axis=0)
+                tt = myf.conv_time([j])[2][0]
+                name = tt[0:4]+tt[5:7]+tt[8:10]+'_'+tt[11:13]+tt[14:16]+tt[17:19]+'_1024_1700.png'
+
+                s = s.reshape(np.shape(s)[0]//2, 2, np.shape(s)[1]//2, 2, 1).mean(axis=(1, 3))
+                s = s[:,:,0]
+
+                plt.figure(figsize=(size*0.01,size*0.01))
+                plt.axes([0,0,1,1])
+                plt.imshow(s,cmap='grey',vmin=0,vmax=1.00,aspect='auto')
+                plt.axis('equal')
+                plt.savefig(output+'/'+name)
+                plt.close('all')
+
+        #os.system('rm -rf %s/jsoc2.stanford.edu/'%(raw_dir))
+                
+
+
+
+
+
+
+
+
+
 
 
 

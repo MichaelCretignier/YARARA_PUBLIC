@@ -85,6 +85,7 @@ myf.touch_dir(root+'/Yarara/%s/data/s1d/%s/FILM/ID'%(star,ins))
 
 
 star_info = pd.read_pickle(root+'/Yarara/%s/data/s1d/%s/STAR_INFO/Stellar_info_%s.p'%(star,ins,star))
+ccf = pd.read_csv(root+'/Yarara/%s/data/s1d/%s/STAR_INFO/CCF_RV_SYS.csv'%(star,ins),index_col=0)
 
 random_phase = np.random.randn(20)*0.5
 
@@ -120,12 +121,19 @@ for kw in list(star_info['FeH'].keys()):
     if kw=='YARARA':
         texte1 = texte1 + '      ---------------------------------------\n'
 
+    if kw=='SNAKY':
+        texte1 = texte1 + '      ---------------------------------------\n'
+
+bv = star_info['BV']['YARARA']
 Ts = star_info['Teff']['YARARA']
 Rs = star_info['Rstar']['YARARA']
 Ms = star_info['Mstar']['YARARA']
-bv = star_info['BV']['YARARA']
 
-vsini = try_field(star_info['Vsini'],'YARARA',default_flt=1,default_len=3)
+try:
+    vsini = try_field(star_info['Vsini'],'SNAKY',default_flt=1,default_len=3)
+except:
+    vsini = try_field(star_info['Vsini'],'YARARA',default_flt=1,default_len=3)
+
 rhk_print = try_field(star_info['RHK'],'YARARA',default_flt=2,default_len=4)
 rhk_inf = try_field(star_info['RHK'],'YARARA_INF',default_flt=2,default_len=4)
 rhk_sup = try_field(star_info['RHK'],'YARARA_SUP',default_flt=2,default_len=4)
@@ -134,6 +142,7 @@ Prot0 = try_field(star_info['Prot'],'VSINI',default_flt=1,default_len=4)
 Prot1 = try_field(star_info['Prot'],'YARARA',default_flt=1,default_len=4)
 Prot2 = try_field(star_info['Prot'],'YARARA_ISLAND',default_flt=1,default_len=4)
 Prot3 = try_field(star_info['Prot'],'FINCH',default_flt=1,default_len=4)
+SB2 = try_field(star_info['SB2'],'fixed',default_flt=0,default_len=1)
 
 try:
     rhk = float(rhk_sup)
@@ -165,7 +174,6 @@ hz_max = tab['HZ_sup'][index]
 phz_min = 365*hz_min**(3/2)/Ms**(0.5)
 phz_max = 365*hz_max**(3/2)/Ms**(0.5)
 
-
 try:
     kep_table = pd.read_pickle(root+'/Yarara/%s/data/s1d/%s/KEPLERIAN/table_keplerians.p'%(star,ins))
     p,k,ecc = np.array(kep_table[['p','k','e']].astype('float')).T
@@ -190,6 +198,13 @@ try:
     index2 = closest_2d(p,k,p2,k2)
     p_forbid_low = (p2*(1-ecc2)**(3/2))*0.995
     p_forbid_high = (p2*(1+ecc2)**(3/2))*1.005
+    loc = np.where(m2/330000>0.01)[0]
+    if len(loc):
+        loc = loc[0]
+        acrit, pcrit = myf.holman_stability(Ms, m2[loc]/330000, ecc2[loc], p2[loc]/365.25)
+        pcrit *= 365.25
+        p_forbid_high = np.insert(p_forbid_high,0,p_forbid_high[loc])
+        p_forbid_low = np.insert(p_forbid_low,0,pcrit)
 except:
     p2 = np.array([0])
     k2 = np.array([0])
@@ -198,7 +213,6 @@ except:
     index2 = np.array([0])
     p_forbid_low = np.array([])
     p_forbid_high = np.array([])
-
 
 try:
     transit_table = pd.read_pickle(root+'/Yarara/%s/data/s1d/%s/KEPLERIAN/table_transits.p'%(star,ins))
@@ -324,6 +338,24 @@ im_glow.paste(glow,(x0-100,800-100+400))
 im_glow2 = zero(alpha=0)
 im_glow2.paste(glow2,(int(800-500*Rs*2)+xoffset,int(800-500*Rs*2)))
 
+color_liste = {
+    'HARPS03':'C0',
+    'HARPS15':'C1',
+    'ESPRESSO18':'C2',
+    'HARPN':'C3',
+    'ESPRESSO19':'C4',
+    'CORALIE14':'C5',
+    'CORALIE98':'C6',
+    'CORALIE07':'C7',
+    'Xlum':'C8',
+    'Sidx':'C9',
+    'HIRES-1':'gold',
+    'HIRES-2':'pink',
+    'HKP-1':'cyan',
+    'HKP-2':'limegreen',
+    'SOPHIE':'coral',
+    'NEID':'tan',
+    'DUST':'k'}
 
 def draw_star(angle,alpha=0.0):
     im_star = zero()
@@ -392,7 +424,7 @@ for t in tqdm(time):
     plt.close('ID')
     plt.figure('ID',figsize=(372/241*9,9))
     plt.axes([0,0,1,1])
-    plt.text(2010,150,'YARARA ID card:\n%s'%(star),color='white',ha='center',fontsize=16)
+    plt.text(2010,150,'YARARA ID card:\n%s%s'%(star,['',' (SB2!)'][int(SB2)]),color='white',ha='center',fontsize=16)
     plt.imshow(backgrounds)
     plt.imshow(im_glow)
     
@@ -425,24 +457,31 @@ for t in tqdm(time):
             a = (ap+am)*0.5
             b = a*np.sqrt(1-0*ei**2) #not use ei such that curve do not cross each other
 
-            idpi = idp*(0.25*np.pi/8*8)/len(p) + 9*np.pi/8
-            plt.text(a*np.cos(idpi)+x0+foyer,np.sin(np.pi/6)*b*np.sin(idpi)+800-400,'%.0f d'%(pi),color='white',ha='right')
+            idpi = idp*(0.25*np.pi/8*8)/len(p) + 9.5*np.pi/8
+            pi_text = ['%.0f d'%(pi),'%.1f yr'%(pi/365.25)][int(pi>1000)]
+            plt.text(a*np.cos(idpi)+x0+foyer,np.sin(np.pi/6)*b*np.sin(idpi)+800-400,pi_text,color='white',ha='right')
             phi = np.linspace(0,2*np.pi,100)
             if mi>2000:
                 phase = 6
                 si = 200   
                 color='white'
                 phi = np.linspace(0,2*np.pi,100)[30:-30]
-                mi = mi/332946       
+                mi = mi/332946  
+                mprint= '%.2f'%(np.round(mi,2))           
             elif mi>50:
                 phase = 17
                 si = 200
+                mi = mi/318       
+                mprint= '%.1f'%(np.round(mi,1))  
             elif mi>10:
                 phase = 14
                 si = 80
+                mi = mi/17       
+                mprint= '%.1f'%(np.round(mi,1))  
             else:
                 phase = 12
                 si = 20
+                mprint= '%.0f'%(np.round(mi,0))      
 
             #plt.plot(a_earth*np.cos(phi)+x0,np.sin(np.pi/6)*a_earth*np.sin(phi)+800-400,color='g',lw=1.5)
             plt.plot(a*np.cos(phi)+x0+foyer,np.sin(np.pi/6)*b*np.sin(phi)+800-400,color='black',lw=2)
@@ -464,10 +503,7 @@ for t in tqdm(time):
             if color!='white':
                 plt.scatter([xs],[ys],marker='o',s=si,zorder=100+[-1,1][(phase%16)<8],color='k',alpha=1.0)
             plt.scatter([xp],[yp],marker='o',s=si,zorder=100,color=color,ec='white')
-            if color!='white':
-                plt.text(xp,yp-20,'%.0f'%(np.round(mi,0)),va='bottom',color='white',ha='center',zorder=101)
-            else:
-                plt.text(xp,yp-20,'%.2f'%(np.round(mi,2)),va='bottom',color='white',ha='center',zorder=101)
+            plt.text(xp,yp-20,mprint,va='bottom',color='white',ha='center',zorder=101)
             counter+=1
 
     #yarara system
@@ -493,24 +529,32 @@ for t in tqdm(time):
             a = (ap+am)*0.5
             b = a*np.sqrt(1-0*ei**2) #not use ei such that curve do not cross each other
 
-            idpi = idp*(0.25*np.pi/8*8)/len(p) + 9*np.pi/8
-            plt.text(a*np.cos(idpi)+x0+foyer,np.sin(np.pi/6)*b*np.sin(idpi)+800+400,'%.0f d'%(pi),color='white',ha='right')
+            idpi = idp*(0.25*np.pi/8*8)/len(p) + 9.5*np.pi/8
+            pi_text = ['%.0f d'%(pi),'%.1f yr'%(pi/365.25)][int(pi>1000)]
+
+            plt.text(a*np.cos(idpi)+x0+foyer,np.sin(np.pi/6)*b*np.sin(idpi)+800+400,pi_text,color='white',ha='right')
             phi = np.linspace(0,2*np.pi,100)
             if mi>2000:
                 phase = 6
                 si = 200       
                 color='white'  
                 phi = np.linspace(0,2*np.pi,100)[30:-30]
-                mi = mi/332946       
+                mi = mi/332946 
+                mprint= '%.2f'%(np.round(mi,2))      
             elif mi>50:
                 phase = 17
                 si = 200
+                mi = mi/318       
+                mprint= '%.1f'%(np.round(mi,1))      
             elif mi>10:
                 phase = 14
                 si = 80
+                mi = mi/17       
+                mprint= '%.1f'%(np.round(mi,1))      
             else:
                 phase = 12
                 si = 20
+                mprint= '%.0f'%(np.round(mi,0))      
 
             #plt.plot(a_earth*np.cos(phi)+x0,np.sin(np.pi/6)*a_earth*np.sin(phi)+800+400,color='g',lw=1.5)
             plt.plot(a*np.cos(phi)+x0+foyer,np.sin(np.pi/6)*b*np.sin(phi)+800+400,color='black',lw=2)
@@ -529,10 +573,7 @@ for t in tqdm(time):
             if color!='white':
                 plt.scatter([xs],[ys],marker='o',s=si,zorder=100+[-1,1][(phase%16)<8],color='k',alpha=1.0)
             plt.scatter([xp],[yp],marker='o',s=si,zorder=100,color=color,ec='white')
-            if color!='white':
-                plt.text(xp,yp-20,'%.0f'%(np.round(mi,0)),va='bottom',color='white',ha='center',zorder=101)
-            else:
-                plt.text(xp,yp-20,'%.2f'%(np.round(mi,2)),va='bottom',color='white',ha='center',zorder=101)
+            plt.text(xp,yp-20,mprint,va='bottom',ha='center',color='white',zorder=101)
             counter+=1
 
     #transit
@@ -555,7 +596,8 @@ for t in tqdm(time):
             else:
                 plt.scatter([x],[y],color='k',marker='o',s=20)
             plt.plot([2000-size/2,2000+size/2],[y,y],color='k',ls=':')
-            plt.text(x+30,y-30,'%.0f d'%(pi),color='white',ha='left',va='center')
+            pi_text = ['%.0f d'%(pi),'%.1f y'%(pi/365.25)][int(pi>1000)]
+            plt.text(x+30,y-30,pi_text,color='white',ha='left',va='center')
             #plt.text(x,y,'%.0f'%(ri),color='white',ha='center',va='center',fontsize=9)
             counter+=1
             
@@ -573,6 +615,29 @@ for t in tqdm(time):
     plt.text(1700+xoffset,2350,r""+texte2,color='white',fontsize=15,va='bottom',ha='left')
     plt.text(70,2350,r""+texte3,color='white',fontsize=15,va='bottom',ha='left')
     plt.axis('off')
+
+    plt.plot([830+xoffset,830+xoffset],[830-450,830+450],color='k',alpha=0.3,lw=1,ls='--')
+
+    if os.path.exists(root+'/Snaky/%s/data/s1d/%s/WORKSPACE/Analyse_samples.csv'%(star,ins)): 
+        samples_table = pd.read_csv(root+'/Snaky/%s/data/s1d/%s/WORKSPACE/Analyse_samples.csv'%(star,ins),index_col=0)
+        iby,ibx = np.histogram(np.arcsin(samples_table['sini'])*180/np.pi,bins=np.arange(0,180,1),density=True)
+        ibx = 0.5*(ibx[1:]+ibx[0:-1])
+        iby = iby/np.sum(iby)
+        iby = myf.smooth(iby,box_pts=5,shape='savgol')
+
+        theta = ibx*np.pi/180 ; r = 450 + 3000 * iby
+        X = r * np.cos(theta) ; Y = r * np.sin(theta)
+        Y = Y[X>0] ; X = X[X>0]
+        plt.plot(-X+830+xoffset, -Y+830, ls='-',color='white')
+
+        sinc = np.random.choice(samples_table['sini'],10000)
+        r = np.random.randn(10000)*30+450
+        plt.scatter(-np.sqrt(1-sinc**2)*r+830+xoffset,-sinc*r+830,color='white',marker='.',alpha=0.05,s=20)
+        for perc,lw in zip([16,50,84],[1,2,1]):
+            x = np.sqrt(1-np.nanpercentile(sinc,perc)**2)*450
+            y = np.nanpercentile(sinc,perc)*450
+            plt.plot([830+xoffset,-x+830+xoffset],[830,-y+830],color='k',lw=lw,ls=['-','-.'][int(lw==1)])
+            plt.text(830+xoffset-x*1.3,-y*1.3+830,'%.0f°'%(np.arcsin(y/450)*180/np.pi),color='white')
 
     try:
         finch_table = pd.read_csv(root+'/Yarara/%s/data/s1d/INS_MERGED/WORKSPACE/Finch_MHK_cleaned2.csv'%(star),index_col=0)
@@ -609,28 +674,22 @@ for t in tqdm(time):
     ins_std = [np.median(finch_table.loc[finch_table['species']==i,'proxy_std']) for i in instruments]
     instruments = instruments[np.argsort(ins_std)[::-1]]
     for instrument in instruments:
-        color = {
-            'HARPS03':'C0',
-            'HARPS15':'C1',
-            'ESPRESSO18':'C2',
-            'HARPN':'C3',
-            'ESPRESSO19':'C4',
-            'CORALIE14':'C5',
-            'CORALIE98':'C6',
-            'CORALIE07':'C7',
-            'Xlum':'C8',
-            'Sidx':'C9',
-            'HIRES-1':'gold',
-            'HIRES-2':'pink',
-            'HKP-1':'cyan',
-            'HKP-2':'limegreen',
-            'DUST':'k'}[instrument.split('_')[0]]
+        if instrument.split('_')[0] in color_liste:
+            color = color_liste[instrument.split('_')[0]]
+        else:
+            color = 'k'
         file_finch = finch_table.loc[finch_table['species']==instrument]
         file_finch['deciyear'] = myf.conv_time(np.array(file_finch['jdb']))[1]
         vec = myc.tableXY(np.array(file_finch['deciyear']),np.array(file_finch['proxy']),np.array(file_finch['proxy_std']))
         ax.set_facecolor('none')
         plt.scatter(vec.x,vec.y,s=10,alpha=0.6,color=color)
         
+    ax = plt.axes([0.65,0.8,0.15,0.15])
+    plt.plot(ccf['vrad'],ccf['ccf'],color='k',lw=2)
+    plt.plot(ccf['vrad'],ccf['ccf'],color='white',lw=1.5)
+    plt.axvline(x=0,color='white',alpha=0.4,lw=1)
+    plt.axis('off')
+
     ax = plt.axes([0.78,0.24,0.20,0.12])
     plt.ylim(-1,1)
     plt.xlim(-2.0,2.0)
@@ -721,9 +780,8 @@ for t in tqdm(time):
             for p1m,p1p in zip(p_forbid_low,p_forbid_high):
                 if p1m<5000:
                     if p1p>5000:
-                        p1p==5000
+                        p1p=5000
                     plt.axvspan(xmin=np.log10(p1m),xmax=np.log10(p1p),ymin=0.50,ymax=0.55,color='r',alpha=0.3,zorder=10)
-
     plt.show(block=False)
 
     if number==0:

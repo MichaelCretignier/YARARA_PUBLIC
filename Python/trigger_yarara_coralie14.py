@@ -316,9 +316,13 @@ except:
 # =============================================================================
 
 if stage==0:
-    #sts.yarara_inject_planet()
+
+    sts.yarara_homogeneous_reduction()
+    sts.import_raw()
+    sts.copy_spectrum()
     sts.yarara_analyse_summary()
     sts.yarara_simbad_query()
+    sts.yarara_simbad_check_coordinates(update=False)
     sts.yarara_db_query()
     sts.yarara_obs_info(kw=['instrument',[ins]])
     sts.yarara_galactic_coordinates()
@@ -329,15 +333,12 @@ if stage==0:
 
     sts.yarara_exploding_pickle()
 
-    bin_length = sts.yarara_get_bin_length()
     sts.import_dace_table_rv(bin_length=bin_length,dbin=0)
-    sts.import_table()
-    sts.yarara_obs_info(kw=['RV_shift',sts.table.rv_shift-sts.table.rv_drift/1000]) #for old s1d not corrected of drift
     sts.import_table()
     sts.yarara_flux_density()
 
-    sts.yarara_check_rv_sys()
-    sts.yarara_check_fwhm()
+    sts.yarara_rough_rv_sys()
+    sts.yarara_check_rv_sys_wrapper()
     plt.close('all')
     
     harps_mask = sts.yarara_ccf(mask=sts.mask_harps, ccf_oversampling=1, plot=True, save=True, rv_range=None) 
@@ -398,7 +399,6 @@ if stage==1:
 
     #ACTIVITY
     print('\n Compute activity proxy')
-    sts.import_dace_rhk(bin_length=bin_length)
     sts.yarara_activity_index(sub_dico='matching_diff', continuum = 'linear')
     sts.yarara_iron_lines(reference='snr')
     sts.yarara_atmos_xgb_spectroscopy(resolution=78000)
@@ -419,8 +419,9 @@ if stage==1:
     sts.yarara_get_first_wave()
     sts.yarara_cut_spectrum(wave_min=3900,wave_max=6865.00)
 
-    sts.yarara_get_seasons(Plot=False,airmass_max=1.5)
-
+    sts.yarara_get_seasons(Plot=True,airmass_max=1.5)
+    sts.yarara_get_all_seasons(airmass_max=1.5)
+    
     if close_figure:
         plt.close('all')
     
@@ -446,6 +447,11 @@ if stage==1:
                                 approx_telluric=False)
 
     sts.import_closest_sp()
+
+    try:
+        sts.yarara_snaky(sub_dico='matching_diff')
+    except:
+        pass
 
     os.system('touch '+root+'/Yarara/'+star+'/data/s1d/YARARA_LOGS/'+ins+'/rassine_finished.txt')
     print(' [INFO] RASSINE and initialization correctly up to the end !\n')
@@ -1658,26 +1664,12 @@ if stage==52:
     mag = sts.yarara_finch(proxy_name='MHK_cleaned',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!')
 
 if stage==53:
-    #sts.yarara_db_query()
-    #sts.yarara_check_rv_sys()
-    #sts.yarara_iron_lines(reference='snr')
-    #sts.yarara_iron_lines()
-    #sts.yarara_activity_index(sub_dico='matching_diff', continuum = 'linear')
-    #sts.yarara_atmos_xgb_spectroscopy()
+    mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',x_unit='years',predict='today')
+    sts.yarara_snaky(sub_dico='matching_diff')
+    sts.import_snaky()
 
-    sts.yarara_correct_continuum_absorption(model=None, T=None, g=None)
-    sts.yarara_ca2_cleaned2(sub_dico='matching_cosmics')
-    sts.yarara_activity_mhk(sub_dico='matching_cosmics',fit_model='amp')
-    mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!',predict='today')
-    #sts.yarara_check_rv_sys()
-
-    #harps_mask = sts.yarara_ccf(sub_dico='matching_diff', mask=sts.mask_harps, ccf_oversampling=1, plot=True, save=True, rv_range=None) 
-    #sts.yarara_statistic(sub_dico='matching_diff',ext_num='X',rv_label='YV0',ccf_mask='CCF_'+sts.mask_harps,match_drs_ylim=False)
-
-    #sts.yarara_statistic(sub_dico='matching_mad',ext_num='2',rv_label='YV1')
-    #sts.yarara_statistic(sub_dico='matching_empca',ext_num='3',rv_label='YV2')
-    
-    #sts.yarara_ID_card()
+    sts.yarara_ID_card()#ins='INS_MERGED')
+    sts.yarara_merge_ins_summary()
 
 if stage==61:
     myr.venting_params(star, instrument)
@@ -1726,6 +1718,13 @@ if stage==69:
     
     sts.plot_detection_limit2(file_ref=None, file=None, Mstar=None, overfit=3, color_line='k',cmap='viridis')
     
+if stage==84: 
+    sts.yarara_atmos_xgb_spectroscopy()
+    if False:
+        sts.yarara_snaky(sub_dico='matching_diff', tag=Number)
+    sts.import_snaky()
+    sts.yarara_ID_card()
+
 if stage==98:
     output = sts.yarara_ccf(mask=sts.mask_harps, 
                             sub_dico='matching_diff', 

@@ -9,8 +9,6 @@ import sys
 cwd = os.getcwd()
 root = '/'.join(cwd.split('/')[:-1])
 
-import warnings
-
 import Boo_functions as byf
 import Boo_variables as byv
 
@@ -35,6 +33,7 @@ from tqdm import tqdm
 from wpca import EMPCA
 from wpca import PCA as PCA_BACK
 from wpca import WPCA
+import warnings
 
 try:
     np.warnings.filterwarnings('ignore', category=RuntimeWarning)
@@ -803,7 +802,7 @@ class table(object):
                     plt.contour(xi1, yi1, z.reshape(xi1.shape), n_levels, colors=contour_color, levels=niveaux, linewidths=1)
                 
                 color = np.array(color_liste)[idx]                
-                sample = np.random.choice(np.arange(len(x)), np.int(fraction*len(x)), replace=False)
+                sample = np.random.choice(np.arange(len(x)), int(fraction*len(x)), replace=False)
                 if color_param is not None:
                     color =  np.array(self.table[color_param].iloc[sample])
                     iq = byf.IQ(color)
@@ -1172,7 +1171,7 @@ class tableXY(object):
                         cmapvalue = np.arange(len(self.x))[mask2][loc][sel]
                         plt.scatter(new_x[sel], self.y[mask2][loc][sel]+offset, marker='o', c=cmapvalue, cmap=cmap, s=markersize,zorder=zorder*100,vmin=np.nanpercentile(cmapvalue,16),vmax=np.nanpercentile(cmapvalue,84))
                         if periodic:
-                            for i in range(int(np.float(periodic))):
+                            for i in range(int(np.float64(periodic))):
                                 plt.errorbar(new_x[sel] - (i+1)*modulo/norm, self.y[mask2][loc][sel]+offset, xerr=self.xerr[mask2][loc][sel], yerr=self.yerr[mask2][loc][sel], fmt=fmt, color=color, alpha=0.3, capsize=capsize, markersize=markersize, zorder=zorder)
                                 plt.errorbar(new_x[sel] + (i+1)*modulo/norm, self.y[mask2][loc][sel]+offset, xerr=self.xerr[mask2][loc][sel], yerr=self.yerr[mask2][loc][sel], fmt=fmt, color=color, alpha=0.3, capsize=capsize, markersize=markersize, zorder=zorder)
                 else:
@@ -1776,45 +1775,49 @@ class tableXY(object):
             new_grid = np.linspace(self.x.min(),self.x.max(),10*len(self.x))
         if type(new_grid)==int:
             new_grid = np.linspace(self.x.min(),self.x.max(),new_grid*len(self.x))
-
-        if len(self.x)==len(new_grid):
-            if np.sum(new_grid!=self.x)!=0:
-                if replace:
-                    self.x_backup = self.x.copy()
-                    self.y_backup = self.y.copy()
-                    self.xerr_backup = self.xerr.copy()
-                    self.yerr_backup = self.yerr.copy()  
-                    self.y = interp1d(self.x, self.y, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
-                    if np.sum(abs(self.yerr)):
-                        self.yerr = interp1d(self.x, self.yerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
-                    else:
-                        self.yerr = np.zeros(len(new_grid))
-                    if (interpolate_x)&(bool(np.sum(abs(self.xerr)))):
-                        self.xerr = interp1d(self.x, self.xerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)  
-                    else:
-                        self.xerr = np.zeros(len(new_grid))
-                    self.x = new_grid
-                    self.mask_qc = np.ones(len(new_grid)).astype('bool')
-                    
-                    if scale!='lin':
-                        self.inv()
         
+        warning = 0
+        if len(self.x)==len(new_grid):
+            if np.sum(new_grid!=self.x)==0:
+                warning = 1
+        
+        if warning!=1:
+            if replace:
+                self.x_backup = self.x.copy()
+                self.y_backup = self.y.copy()
+                self.xerr_backup = self.xerr.copy()
+                self.yerr_backup = self.yerr.copy()  
+                self.y = interp1d(self.x, self.y, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
+                if np.sum(abs(self.yerr)):
+                    self.yerr = interp1d(self.x, self.yerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
                 else:
-                    self.y_interp = interp1d(self.x, self.y, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
-                    if np.sum(abs(self.yerr)):
-                        self.yerr_interp = interp1d(self.x, self.yerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
-                    else:
-                        self.yerr_interp = np.zeros(len(new_grid))
-                    if (interpolate_x)&(bool(np.sum(abs(self.xerr)))):
-                        self.xerr_interp = interp1d(self.x, self.xerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)        
-                    else:
-                        self.xerr_interp = np.zeros(len(new_grid))
-                    self.x_interp = new_grid
-                    self.interpolated = tableXY(self.x_interp,self.y_interp,self.xerr_interp,self.yerr_interp)
+                    self.yerr = np.zeros(len(new_grid))
+                if (interpolate_x)&(bool(np.sum(abs(self.xerr)))):
+                    self.xerr = interp1d(self.x, self.xerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)  
+                else:
+                    self.xerr = np.zeros(len(new_grid))
+                self.x = new_grid
+                self.mask_qc = np.ones(len(new_grid)).astype('bool')
+                
+                if scale!='lin':
+                    self.inv()
+    
+            else:
+                self.y_interp = interp1d(self.x, self.y, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
+                if np.sum(abs(self.yerr)):
+                    self.yerr_interp = interp1d(self.x, self.yerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)
+                else:
+                    self.yerr_interp = np.zeros(len(new_grid))
+                if (interpolate_x)&(bool(np.sum(abs(self.xerr)))):
+                    self.xerr_interp = interp1d(self.x, self.xerr, kind = method, bounds_error = False, fill_value = fill_value)(new_grid)        
+                else:
+                    self.xerr_interp = np.zeros(len(new_grid))
+                self.x_interp = new_grid
+                self.interpolated = tableXY(self.x_interp,self.y_interp,self.xerr_interp,self.yerr_interp)
 
-                    if scale!='lin':
-                        self.interpolated.inv()
-                        self.inv()
+                if scale!='lin':
+                    self.interpolated.inv()
+                    self.inv()
 
     def interpolate2d(self, z, new_grid = 'auto', method = 'linear', replace = True, fill_value = 'extrapolate'):
         

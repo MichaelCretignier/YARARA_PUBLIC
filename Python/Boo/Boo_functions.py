@@ -6,7 +6,6 @@
 import os
 import pickle
 import time
-import warnings
 
 import astropy.time as Time
 import Boo_variables as byv
@@ -19,6 +18,7 @@ from colorama import Fore
 from scipy.interpolate import interp1d
 from scipy.optimize import curve_fit
 from scipy.signal import savgol_filter
+import warnings
 
 try:
     np.warnings.filterwarnings('ignore', category=RuntimeWarning)

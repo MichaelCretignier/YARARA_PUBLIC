@@ -14,6 +14,7 @@ import multiprocessing as multicpu
 import os
 import sys
 import threading
+from colorama import Fore
 
 import numpy as np
 import pandas as pd
@@ -53,17 +54,17 @@ if len(sys.argv)>1:
             anchor_file = j[1]
         if j[0] == '-P': #only print end
             only_print_end = j[1]
-        if j[0] == '-n': #only print end
+        if j[0] == '-n': 
             nthreads = int(j[1])
-        if j[0] == '-e': #only print end
+        if j[0] == '-e': 
             plot_end = j[1]
         if j[0] == '-i': #instrument
             instrument = j[1]
         if j[0] == '-v': #process to run (PREPROCESS, MATCHING, RASSINE)
             process = j[1]     
-        if j[0] == '-p': #only print end
+        if j[0] == '-p': 
             plx_mas = float(j[1])
-        if j[0] == '-w': #only print end
+        if j[0] == '-w': 
             savgol_window = int(float(j[1]))
         if j[0] == '-d': 
             dlambda = j[1]
@@ -98,7 +99,6 @@ else:
     rassine_files_to_preprocess = np.sort(glob.glob(files_to_reduce+'*.fits'))
 
 rassine_files_to_reduce = np.sort(glob.glob(files_to_reduce+'*.p'))
-
 
 if output_dir=='':
     output_dir = os.path.dirname(rassine_files_to_reduce[0])+'/'
@@ -147,17 +147,21 @@ if process=='RASSINE':
     print(' Number of files to reduce %.0f'%(len(rassine_files_to_reduce)))
 
     if not len(rassine_files_to_reduce):
-        sys.exit(' [ERROR] No file found to be reduced')
+        sys.exit(Fore.RED+' [ERROR] No file found to be reduced'+Fore.RESET)
 
     if nthreads >= multicpu.cpu_count():
-        print('Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads))
+        print(Fore.YELLOW+' [WARNING] Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads)+Fore.RESET)
     else:
         if len(rassine_files_to_reduce)<nthreads:
             nthreads = len(rassine_files_to_reduce)
-            print('Less spectra than cpu, cpu reduced to : %s'%(nthreads))
+            print(Fore.YELLOW+' [WARNING] Less spectra than cpu, cpu reduced to : %s'%(nthreads)+Fore.RESET)
         chunks = [rassine_files_to_reduce[j::nthreads] for j in range(nthreads)]
+        for n,c in enumerate(chunks):
+            print(' Chunks to be processed in rassine multiprocessed (CPU=%.0f):'%(n))
+            print(pd.DataFrame(c))
         pool = multicpu.Pool(processes=nthreads, initializer=init, initargs=[multicpu.Lock()])
         pool.map(run_rassine, chunks)
+        print('[INFO] Number of core = %.0f'%(nthreads))
 
     make_sound('Racine Multiprocessing has finished')
 
@@ -167,17 +171,18 @@ elif process=='INTERSECT':
     print(' Number of files to reduce %.0f'%(len(rassine_files_to_reduce)))
 
     if not len(rassine_files_to_reduce):
-        sys.exit(' [ERROR] No file found to be intersected')
+        sys.exit(Fore.RED+' [ERROR] No file found to be intersected'+Fore.RESET)
 
     if nthreads >= multicpu.cpu_count():
-        print('Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads))
+        print(Fore.YELLOW+' [WARNING] Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads)+Fore.RESET)
     else:
         if len(rassine_files_to_reduce)<nthreads:
             nthreads = len(rassine_files_to_reduce)
-            print('Less spectra than cpu, cpu reduced to : %s'%(nthreads))
+            print(Fore.YELLOW+' [WARNING] Less spectra than cpu, cpu reduced to : %s'%(nthreads)+Fore.RESET)
         chunks = [rassine_files_to_reduce[j::nthreads] for j in range(nthreads)]
         pool = multicpu.Pool(processes=nthreads, initializer=init, initargs=[multicpu.Lock()])
         pool.map(run_intersect_continuum, chunks)
+        print('[INFO] Number of core = %.0f'%(nthreads))
 
     make_sound('Racine Multiprocessing has finished')
 
@@ -188,17 +193,18 @@ elif process=='SAVGOL':
     print(' Number of files to reduce %.0f'%(len(rassine_files_to_reduce)))
 
     if not len(rassine_files_to_reduce):
-        sys.exit(' [ERROR] No file found to be savgol scaled')
+        sys.exit(Fore.RED+' [ERROR] No file found to be savgol scaled'+Fore.RESET)
 
     if nthreads >= multicpu.cpu_count():
-        print(' Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads))
+        print(Fore.YELLOW+' [WARNING] Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads)+Fore.RESET)
     else:
         if len(rassine_files_to_reduce)<nthreads:
             nthreads = len(rassine_files_to_reduce)
-            print('Less spectra than cpu, cpu reduced to : %s'%(nthreads))
+            print(Fore.YELLOW+' [WARNING] Less spectra than cpu, cpu reduced to : %s'%(nthreads)+Fore.RESET)
         chunks = [rassine_files_to_reduce[j::nthreads] for j in range(nthreads)]
         pool = multicpu.Pool(processes=nthreads, initializer=init, initargs=[multicpu.Lock()])
         pool.map(run_matching_diff, chunks)
+        print('[INFO] Number of core = %.0f'%(nthreads))
 
     make_sound('Racine Multiprocessing has finished')
 
@@ -209,17 +215,18 @@ elif process=='PREPROCESS':
     print(' Number of files to preprocess %.0f'%(len(rassine_files_to_preprocess)))
 
     if not len(rassine_files_to_preprocess):
-        sys.exit(' [ERROR] No file found to be preprocessed')
+        sys.exit(Fore.RED+' [ERROR] No file found to be preprocessed')
 
     if nthreads >= multicpu.cpu_count():
-        print(' Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads))
+        print(Fore.YELLOW+' [WARNING] Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads)+Fore.RESET)
     else:
         if len(rassine_files_to_preprocess)<nthreads:
             nthreads = len(rassine_files_to_preprocess)
-            print('Less spectra than cpu, cpu reduced to : %s'%(nthreads))
+            print(Fore.YELLOW+' [WARNING] Less spectra than cpu, cpu reduced to : %s'%(nthreads)+Fore.RESET)
         chunks = np.array_split(rassine_files_to_preprocess, nthreads)
         pool = multicpu.Pool(processes=nthreads,initializer=init, initargs=[multicpu.Lock()])
         pool.map(run_preprocessing, chunks)
+        print('[INFO] Number of core = %.0f'%(nthreads))
 
     make_sound('Preprocessing in multiprocessed has finished')
 
@@ -232,7 +239,7 @@ elif process=='MATCHING':
     wave_min = None ; wave_max = None ; holes = None ; rv_mean = None ; stc_grid=None
 
     if not len(rassine_files_to_reduce):
-        sys.exit(' [ERROR] No file found to be match')
+        sys.exit(Fore.RED+' [ERROR] No file found to be match'+Fore.RESET)
 
     master_file = rassine_files_to_reduce[0].split('PREPROCESSED/')[0]+'MASTER/RASSINE_Master_spectrum*.p'
     master_file = glob.glob(master_file)
@@ -252,12 +259,12 @@ elif process=='MATCHING':
         wave_max_k = None
 
     if nthreads >= multicpu.cpu_count():
-        print('Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads))
+        print(Fore.YELLOW+' [WARNING] Your number of cpu (%s) is smaller than the number your entered (%s), enter a smaller value please'%(multicpu.cpu_count(),nthreads)+Fore.RESET)
     else:
         args = preprocess_prematch_stellar_frame(rassine_files_to_reduce, dlambda=dlambda, rv=rv, wave_min_k=wave_min_k, wave_max_k=wave_max_k, holes=holes, rv_mean=rv_mean, stc_grid=stc_grid)
         if len(rassine_files_to_reduce)<nthreads:
             nthreads = len(rassine_files_to_reduce)
-            print('Less spectra than cpu, cpu reduced to : %s'%(nthreads))
+            print(Fore.YELLOW+' [WARNING] Less spectra than cpu, cpu reduced to : %s'%(nthreads)+Fore.RESET)
         
         split = np.array_split(np.arange(len(rassine_files_to_reduce)), nthreads)
         
@@ -265,5 +272,6 @@ elif process=='MATCHING':
         
         pool = multicpu.Pool(processes=nthreads)
         pool.map(run_matching_wrapper, chunks)
-
+        print('[INFO] Number of core = %.0f'%(nthreads))
+    
     make_sound('Matching in multiprocessed has finished')

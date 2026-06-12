@@ -89,7 +89,7 @@ dico_path = {
     'new':{'HARPS03':[instrument,['HARPS'],['3.3.6'],'/projects/astro/HARPSNEWDRS/DRS-3.3.6/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
             'HARPS15':[instrument,['HARPS','HARPS+NIRPS'],['3.3.6','3.3.6'],'/projects/astro/HARPSNEWDRS/DRS-3.3.6/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
             #'HARPN':[instrument,'HARPN','2.3.5','/projects/astro/HARPNNEWDRS/DRS-2.3.5/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
-            'HARPN':[instrument,['HARPN'],['3.0.1'],'/projects/astro/HARPNNEWDRS/DRS-3.0.1/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
+            'HARPN':[instrument,['HARPN'],['3.3.12'],'/projects/astro/HARPNNEWDRS/DRS-3.3.12/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
             'ESPRESSO18':[instrument,['SINGLEHR11','SINGLEHR21'],['3.3.1-HR11','3.3.1-HR21'],disk_out+'/ESPRESSO_3.3.1/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
             'ESPRESSO19':[instrument,['SINGLEHR11','SINGLEHR21'],['3.3.1-HR11','3.3.1-HR21'],disk_out+'/ESPRESSO_3.3.1/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
             'CORALIE98':[instrument,['CORALIE'],['3.3'],disk_out+'/CORALIE/reduced','r.','_'+import_raw.upper()+'_A.fits','0'],
@@ -168,12 +168,16 @@ if len(old_star.split('_B'))>1:
 
 last_time = None
 if len(old_star.split('_E'))>1:
-    last_time = float(old_star.split('_E')[1]) #in jdb
+    last_time = float(old_star.split('_E')[1].split('_')[0]) #in jdb
     if len(old_star.split('_B'))>1:
         star = old_star.split('_B')[0]
     else:
         star = old_star.split('_E')[0]
     print('\n[INFO] Last jdb %s selected to be reduce for the star %s !'%(last_time,star))
+
+nnights = None
+if len(old_star.split('_n'))>1:
+    nnights = int(old_star.split('_n')[1].split('_')[0])
 
 star = star.replace('£',' ') 
 
@@ -205,7 +209,11 @@ if os.path.exists(root+'/Python/database/OBSERVATIONS/'+star+'.csv'):
     data_extract['drs_qc'] = True
     sigma_clipping = 0
 else:
-    if star=='Sun':   
+    if star=='Sun':  
+        if  len(old_star.split('_T'))!=1:
+            texp = int(old_star.split('_T')[1].split('_')[0]) #in minutes
+        if texp==0:
+            texp = 15
         instrument_mode = instrument_modes[0]
         drs_version = drs_versions[0]
         y1=365.25 
@@ -216,7 +224,10 @@ else:
         else:
             data_extract = pd.read_csv(root+'/Python/Material/Sun_table_%s.csv'%(instrument),index_col=0)
             data_extract = data_extract.loc[data_extract['rejected']==0]
-            print(' [INFO] Read the static solar table')
+            print(' [INFO] Read the static solar table!')
+
+        if (old_star=='Sun_B57000_E61000')|(old_star=='Sun_B57001_E61001')|(old_star=='Sun_B57002_E61002'):
+            data_challenge = True
 
         data_extract['sindex'] = data_extract['smw']
         data_extract['sindex_err'] = data_extract['smw_err']
@@ -229,11 +240,40 @@ else:
         data_extract = data_extract.loc[data_extract['obs_quality']>0.90]
         data_extract = data_extract.loc[data_extract['airmass']<2.25] #correction <= 1m/s due to extinction
 
-        if (old_star=='Sun_B57000_E61000')|(old_star=='Sun_B57001_E61001')|(old_star=='Sun_B57002_E61002'):
+        data_challenge = False
+        
+        if False:
+            
+            list_solar_chunck = [
+                #'B57200_E57500',
+                'B57450_E57700',
+                'B57700_E58000',
+                'B58150_E58400',
+                'B58400_E58650',
+                'B58570_E58820',
+                'B59000_E59250',
+                'B59250_E59500',
+                'B59500_E59750',
+                'B59750_E60000',
+                'B60000_E60250',
+                'B60520_E60770'
+            ]
+
+            query = [['Sun_'+l + '_T%.0f_n120' % t for t in [5, 10, 15, 20, 60]]
+                for l in list_solar_chunck]
+            
+            query = ','.join(list(np.hstack(query)))
+
+            for l in list_solar_chunck:
+                sub = data_extract.loc[(data_extract['rjd']>int(l.split('_')[0][1:]))&(data_extract['rjd']<int(l.split('_')[1][1:]))].copy()
+                print(len(np.unique(sub['date_night'])),len(sub))
+
+        if data_challenge|(len(old_star.split('_T'))!=1):
             code = int(old_star[-1])
             data_extract = data_extract.loc[1000*abs(data_extract['diff_ext_corr'])<0.05]
             rjd = ((data_extract['rjd']%y1+(y1/2-35))%y1-(y1/2))/(y1/12)
-            data_extract = data_extract.loc[abs(rjd)>(4/2+code*0.25)] #3.5 month gap
+            if data_challenge:
+                data_extract = data_extract.loc[abs(rjd)>(4/2+code*0.25)] #3.5 month gap
             data_extract = data_extract.loc[data_extract['rjd']>57000]
             data_extract = data_extract.loc[data_extract['obs_quality']>0.90]
             dt = np.diff(data_extract['rjd'])
@@ -241,11 +281,17 @@ else:
             data_extract = data_extract.reset_index(drop=True)
             nights = data_extract.loc[mask_dt,'date_night']
             counts = nights.value_counts()
-            all_index = np.array([nights.loc[nights==n].index[np.random.choice(np.arange(counts[n]),1)[0]] for n in counts.keys()])
-            all_index = np.hstack([all_index-1,all_index,all_index+1])
+            all_index0 = np.array([nights.loc[nights==n].index[np.random.choice(np.arange(counts[n]),1)[0]] for n in counts.keys()])
+            
+            all_index = all_index0.copy()
+            for j in [0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7][1:texp//5]:
+                all_index = np.hstack([all_index,all_index0+j])
             all_index = np.sort(all_index)
+            all_index = all_index[all_index>=0]
+            all_index = all_index[all_index<len(data_extract)]
+
             data_extract = data_extract.loc[all_index]
-            if code!=0:
+            if (code!=0)&(data_challenge):
                 unique_day = np.unique(data_extract['date_night'])
                 nights_preserved = np.random.choice(unique_day,int(len(unique_day)*(1-0.15*int(old_star[-1]))),replace=False)
                 data_extract = data_extract.loc[np.in1d(data_extract['date_night'],nights_preserved)]
@@ -356,6 +402,8 @@ else:
             print(' [INFO] %.0f observations selected on the pool of %.0f'%(len(all_index),len(data_extract)))
             data_extract = data_extract.loc[all_index].reset_index(drop=True)
 
+        data_extract = data_extract.drop_duplicates(subset=['rjd']).reset_index(drop=True)
+
 table_keplerian = syf.touch_pickle(root+'/Python/database/KEPLERIAN/table_keplerians.p')
 if star in table_keplerian.keys():
     tab_keplerian = table_keplerian[star]
@@ -384,6 +432,17 @@ if len(data_extract):
 
     if last_time is not None:
         data_extract = data_extract.loc[data_extract['rjd']<=last_time].reset_index(drop=True)
+
+    if nnights is not None:
+        nights = data_extract['date_night']
+        unique_day = np.unique(nights)
+        if nnights<len(unique_day):
+            np.random.seed(42)
+            nights_preserved = np.random.choice(unique_day,nnights,replace=False)
+            data_extract = data_extract.loc[np.in1d(data_extract['date_night'],nights_preserved)].reset_index(drop=True)
+            print(' [INFO] %s nights selected randomly on the pool of %s nights'%(nnights,len(unique_day)))
+        else:
+            print(' [INFO] The number of nights requested is larger than the number of nights available (%.0f)'%(len(unique_day)))
 
     nzp = root+'/Python/Material/NZP_%s_%s.csv'%(instrument,drs_versions[0])
     if os.path.exists(nzp)&(star.split('_')[0]!='Sun'):
@@ -456,7 +515,7 @@ if len(data_extract):
         sigma_clipping=0
     index = np.zeros((len(index_spectrum),9))
     main_mask = data_extract['mask']
-    
+        
     def index_selection(col='rv',Plot=False):
         index2 = np.arange(len(data_extract))
 

@@ -970,12 +970,12 @@ else:
     Dico_unblended['element'] = np.array(vald_table.loc[match,'element'])
     Dico_unblended['log_gf'] = np.array(vald_table.loc[match,'log_gf'])
     Dico_unblended['vald_depth'] = np.array(vald_table.loc[match,'depth_vald'])
-    Dico_unblended['diff_vald_wave'] = abs(match_vald)
+    Dico_unblended['diff_vald_wave'] = match_vald
     Dico_unblended['diff_vald_depth'] = Dico_unblended['line_depth'] - Dico_unblended['vald_depth']
     typ_shift = [np.median(Dico_unblended['diff_vald_wave'])-1.5*myf.IQ(Dico_unblended['diff_vald_wave']),
                  np.median(Dico_unblended['diff_vald_wave'])+1.5*myf.IQ(Dico_unblended['diff_vald_wave'])]
 
-    Dico_unblended = Dico_unblended.loc[(Dico_unblended['diff_vald_wave']<0.04)&(Dico_unblended['vald_depth']>0.02)]
+    Dico_unblended = Dico_unblended.loc[(abs(Dico_unblended['diff_vald_wave'])<0.04)&(Dico_unblended['vald_depth']>0.02)]
     Dico_unblended = Dico_unblended.reset_index(drop=True)
     count_element = Dico_unblended['element'].value_counts()    
     element_kept = count_element.loc[count_element>=20].keys()
@@ -1059,6 +1059,7 @@ for j in range(len(crit)):
     diff_wave = Dico.loc[j,'wave_fitted']-wave_model[loc_blend]
     diff_depth = Dico.loc[j,'line_depth']-depth_model[loc_blend]
     main_line = (diff_wave>typ_shift[0])&(diff_wave<typ_shift[1])
+
     if sum(main_line):
         diff_wave2 = diff_wave[main_line]
         diff_depth2 = diff_depth[main_line]
@@ -1077,23 +1078,23 @@ for j in range(len(crit)):
         contam.append(-99.9)
         delta_wave.append(np.nan)
 
-
 delta_wave = np.array(delta_wave)
 outliers = myf.rm_outliers(delta_wave,m=2,kind='inter')[0]
 delta_wave[~outliers] = np.nan
 main_line_index = np.array(main_line_index)
 main_line_index[np.arange(len(outliers))[~outliers]] = -99.9
 
-
 Dico['contam_blend'] = contam
 kw = ['wave_vald','depth_vald','depth_vald_corrected','element','atomic_number','log_gf','E_low','E_up','J_low','J_up','lande_low','lande_up','lande_mean','damp_rad','damp_stark','damp_waals','zeeman','ionisation_energy','mass_ion']
 for keyword in kw:
     Dico[keyword] = np.nan
 
+print(Fore.YELLOW + "\n[INFO] Number of lines identified with VALD : %.0f"%(sum(main_line_index!=-99.9))+Fore.WHITE)
+
 i=-1
 for j in tqdm(main_line_index):
     i+=1
-    if j !=-99.9:
+    if j != -99.9:
         for keyword in kw:
             Dico.loc[i,keyword] = vald_table.loc[j,keyword]
 

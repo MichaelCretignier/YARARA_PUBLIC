@@ -166,11 +166,11 @@ def DataDL(output_file, rvFile, Mstar, rangeP, rangeK, Nsamples=int(2000), Nphas
         file.write(str(P[i]) + ' ' + str(M[i]) + ' ' + str(detect_rate[i]) + '\n')
     file.close()
 
-def Stat_DataDL(output_file, percentage=95, nbins=20, axis_y_var='M'):
+def Stat_DataDL(output_file, percentage=95, nbins=20, axis_y_var='M', n_factor=1.0):
 
     output = pd.read_pickle(output_file)
     P = np.array(output['P'])
-    M =np.array(output[axis_y_var])
+    M =np.array(output[axis_y_var])/np.sqrt(n_factor)
     detect_rate = np.array(output['detect_rate'])
     Pmin = np.min(P) ; Pmax = np.max(P)
     Mmin = np.min(M) ; Mmax = np.max(M)
@@ -541,7 +541,7 @@ def Stability(KepParam, ML, Mstar, Nplanets, T, dt, min_dist, max_dist, Noutputs
 #############################
 ################### MAIN CODE
 #def DynDL(shift, Nplanets, param_file, DataDrivenLimitsFile, output_file, DetectLim0File):
-def DynDL(shift, keplerian_table, D95, output_dir, Mstar=1.0, T=None, dt=None, min_dist=3.0, max_dist=5.0, Nphases=1, Noutputs=20000, NAFF_Thresh=True, GR=True):
+def DynDL(shift, keplerian_table, D95, output_dir, fig_tagname='', Mstar=1.0, T=None, dt=None, min_dist=3.0, max_dist=5.0, Nphases=1, Noutputs=20000, NAFF_Thresh=True, GR=True):
     """
     Computation of the dynamical detection limits
     
@@ -555,8 +555,8 @@ def DynDL(shift, keplerian_table, D95, output_dir, Mstar=1.0, T=None, dt=None, m
     DetectLim0File (string): name of the dynamical detection limits output file
     """
     
-    output_file = output_dir+"AllStabilityRates.dat"
-    DetectLim0File = output_dir+"Final_DynamicalDetectLim.dat"
+    output_file = output_dir+"AllStabilityRates%s.dat"%(fig_tagname)
+    DetectLim0File = output_dir+"Final_DynamicalDetectLim%s.dat"%(fig_tagname)
 
     # --- If this is the first call to this function, create the output files
     if shift == int(0):

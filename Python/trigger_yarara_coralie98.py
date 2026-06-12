@@ -331,9 +331,10 @@ if stage==0:
     sts.import_table()
     sts.yarara_obs_info(kw=['RV_shift',sts.table.rv_shift-sts.table.rv_drift/1000]) #for old s1d not corrected of drift
     sts.import_table()
-    
-    sts.yarara_check_rv_sys()
-    sts.yarara_check_fwhm()
+    sts.yarara_flux_density()
+
+    sts.yarara_rough_rv_sys()
+    sts.yarara_check_rv_sys_wrapper()
     plt.close('all')
     
     sts.yarara_ccf(mask=sts.mask_harps, ccf_oversampling=1, plot=True, save=True, rv_range=None) 
@@ -443,6 +444,11 @@ if stage==1:
                                 approx_telluric=False)
 
     sts.import_closest_sp()
+
+    try:
+        sts.yarara_snaky(sub_dico='matching_diff')
+    except:
+        pass
 
     os.system('touch '+root+'/Yarara/'+star+'/data/s1d/YARARA_LOGS/'+ins+'/rassine_finished.txt')
     print(' [INFO] RASSINE and initialization correctly up to the end !\n')
@@ -1731,6 +1737,13 @@ if stage==69:
     
     sts.plot_detection_limit2(file_ref=None, file=None, Mstar=None, overfit=3, color_line='k',cmap='viridis')
     
+if stage==84: 
+    sts.yarara_atmos_xgb_spectroscopy()
+    if False:
+        sts.yarara_snaky(sub_dico='matching_diff', tag=Number)
+    sts.import_snaky()
+    sts.yarara_ID_card()
+
 if stage==98:
     output = sts.yarara_ccf(mask=sts.mask_harps, 
                             sub_dico='matching_diff', 

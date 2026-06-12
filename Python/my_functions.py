@@ -58,6 +58,8 @@ from tqdm import tqdm
 import arve
 import my_variables as myv
 import SG_G_P_SIM
+import SG_G_P_SIM_EXPO
+#import SG_G_P_SIM_JAX
 
 try:
     np.warnings.filterwarnings('ignore', category=RuntimeWarning)
@@ -68,9 +70,11 @@ import astroquery
 
 simbad_version = astroquery.__version__
 if simbad_version=='0.4.3':
+    simbad_ids = 'IDS'
     simbad_kws = myv.simbad_kws['0.4.3']
     gaia_kws = myv.gaia_kws['0.4.3']
 else:
+    simbad_ids = 'ids'
     simbad_kws = myv.simbad_kws['0.4.10']
     gaia_kws = myv.gaia_kws['0.4.10']
 
@@ -103,6 +107,13 @@ colors_cycle_mpl = prop_cycle.by_key()['color']
 
 # statistical
 
+def print_ram_available():
+    os.system(
+        'echo "CPU cores: $(sysctl -n hw.ncpu)"; '
+        'vm_stat | awk \'/Pages free/ {gsub("\\\\.","",$3); '
+        'print "Free memory: " $3 * 4096 / 1048576 " MB"}\''
+    )
+
 def print_ram(step=''):
     process = psutil.Process(os.getpid())
     mem_usage = process.memory_info().rss / (1024 * 1024)/1000  # Conversion en Mo
@@ -119,6 +130,7 @@ def mass_format(mass):
     code = '%.2f:%s:%s'%(mass2[loc],codeslatex[loc],codesname[loc])
     code2 = r'%s %s'%(code.split(':')[0],code.split(':')[1])
     return code2
+
 
 def find_turbulence(teff, logg):
     """From Bruntt+10 """
@@ -140,6 +152,22 @@ def find_turbulence(teff, logg):
         vmac = 1.0
 
     return vmic,vmac
+
+def find_stellar_mass_radius_MS(Teff, logg,samples=1000):
+    samples_T = np.random.randn(samples)*75+Teff
+    samples_g = np.random.randn(samples)*0.07+logg
+
+    samples_m = (samples_T/5772)**(4/3)*(10**(samples_g-4.437))**(-1/3)
+    mass = np.median(samples_m)
+    mass_std = mad(samples_m)
+
+    samples_m = samples_m[samples_m>0]
+
+    samples_R = 0.5*(4.437+np.log10(samples_m)-samples_g) #Smette 2005
+    radius = np.median(10**samples_R)
+    radius_std = mad(10**samples_R)
+
+    return mass, mass_std, radius, radius_std, samples_m, samples_R
 
 def find_stellar_mass_radius(Teff, sp_type='G2V'):
     """Habets 1981 calibration curve"""
@@ -163,6 +191,26 @@ def find_stellar_mass_radius(Teff, sp_type='G2V'):
 
     log_g = 2+np.log10(6.67e-11*(m*1.98e30)/(r*696342000)**2)
     return m[0], r[0], log_g[0]
+
+
+def sort_hd(names):
+    number = [n[2:] for n in names]
+    for n in np.arange(len(number)):
+        try:
+            int(number[n][-1])
+        except:
+            number[n] = number[n][:-1]
+    number = np.array(number).astype('int')
+    sort = np.argsort(number)
+    return names[sort],sort
+
+def readlines(filename,bytes_list=[[0,6],[79,85]]):
+    fin=open(filename,'r')
+    lines = fin.readlines()
+    output = []
+    for l in lines:
+        output.append([l[b[0]:b[1]].replace(' ','') for b in bytes_list])
+    return np.array(output)
 
 def sexagesimal_to_decimal(coord_str):
     """
@@ -259,7 +307,44 @@ def solar_vsini(jdb):
 
     return model
 
-def gp_activity_components(sptype='G2', Teff=None, Log_g=None, Ms=1.00, Rs=None, FeH=0.0, tspan=10, tstep=1, Plot=True, binning=0, white_noise=0, rv_range=7, figname='ACT_COMP_PSD'):
+def split_compiler(filename,max_size_mb=45,axis='X'):
+    
+    size_bytes = os.path.getsize(filename)
+    size_mb = size_bytes / (1024**2)
+    nb_split = int(np.ceil(size_mb/max_size_mb))
+    a = np.load(filename)
+
+    fileroot = '/'.join(filename.split('/')[0:-1])
+    fileroot = '/'.join(filename.split('/')[0:-1])
+    filename = filename.split('/')[-1]
+
+    tp = a[0,0]
+    count = 0
+
+    if axis=='X':
+        length = np.linspace(0,np.shape(a)[1],nb_split+1).astype('int')
+        length[-1] = length[-1]+1 
+        for i1,i2 in zip(length[0:-1],length[1:]):
+            count+=1
+            np.save(fileroot+'/compile_split_'+axis+'_N'+str(count)+'_of_file_'+filename,a[:,i1:i2].astype(tp))
+
+    if axis=='Y':
+        length = np.linspace(0,np.shape(a)[0],nb_split+1).astype('int')  
+        length[-1] = length[-1]+1 
+        for i1,i2 in zip(length[0:-1],length[1:]):
+            count+=1
+            np.save(fileroot+'/compile_split_'+axis+'_N'+str(count)+'_of_file_'+filename,a[i1:i2].astype(tp))
+
+    
+
+def get_info_lvl2(file,kw1,kw2):
+    try:
+        value = file[kw1][kw2]
+    except:
+        value = np.nan
+    return value
+
+def gp_activity_components(sptype='G2', Teff=None, Log_g=None, Ms=1.00, Rs=None, FeH=0.0, tspan=10, tstep=1, Plot=True, binning=0, white_noise=0, rv_range=7, figname='ACT_COMP_PSD', code='old'):
 
     if Ms<0.2:
         Ms=0.2
@@ -267,8 +352,13 @@ def gp_activity_components(sptype='G2', Teff=None, Log_g=None, Ms=1.00, Rs=None,
     if (Rs is None)&(Log_g is not None):
         Rs = np.sqrt(Ms*10**(4.437-Log_g))
 
-    t = np.arange(0,tspan,tstep/(24*60)) #in minutes
-    rv_test, rv_G, rv_SG, rv_P, params_fish, params_all, params_osc = SG_G_P_SIM.comp_sim(t, ['SG', 'G', 'P'], Ms, Rs, Teff,  wn = 0.0)
+    if code=='old':
+        t = np.arange(0,tspan,tstep/(24*60)) #in minutes
+        rv_test, rv_G, rv_SG, rv_P, params_fish, params_all, params_osc = SG_G_P_SIM.comp_sim(t, ['SG', 'G', 'P'], Ms, Rs, Teff,  wn = 0.0)
+    else:
+        texp_code = binning*60 #in minutes
+        t = np.arange(0,tspan,tstep/(24*60)) #in minutes
+        rv_test, rv_G, rv_SG, rv_P, params_fish = SG_G_P_SIM_EXPO.comp_sim(t, ['SG', 'G', 'P'], Ms, Rs, Teff, texp_code, wn = None)
 
     vrad_comp = {}
     vrad_comp["time_val"] = t*24*60
@@ -278,7 +368,7 @@ def gp_activity_components(sptype='G2', Teff=None, Log_g=None, Ms=1.00, Rs=None,
     vrad_comp["Total"] = (rv_P + rv_G + rv_SG)
     vrad_comp["White"] = np.random.randn(len(t))*white_noise
 
-    if binning:
+    if (binning)&(code=='old'):
         vrad_comp_bin = vrad_comp.copy() 
         index = np.array_split(np.arange(len(t)),int(len(t)/binning))
         for kw in list(vrad_comp_bin.keys()):
@@ -286,7 +376,7 @@ def gp_activity_components(sptype='G2', Teff=None, Log_g=None, Ms=1.00, Rs=None,
     else:
         vrad_comp_bin = vrad_comp.copy() 
         for kw in list(vrad_comp_bin.keys()):
-            vrad_comp_bin[kw] = vrad_comp_bin[kw]*0
+            vrad_comp_bin[kw] = vrad_comp_bin[kw]
         vrad_comp_bin['time_val'] = vrad_comp['time_val']
     vrad_comp_bin['White'] = np.random.randn(len(vrad_comp_bin['time_val']))*white_noise
 
@@ -337,7 +427,7 @@ def gp_activity_components(sptype='G2', Teff=None, Log_g=None, Ms=1.00, Rs=None,
     return vrad_comp
 
 
-def arve_activity_components(sptype='G2', Ms=None, Rs=None, Teff=None, Log_g=None, FeH=None, tspan=10, tstep=1, Plot=False, binning=0, white_noise=0, rv_range=7, figname='ACT_COMP_ARVE', xvar='h'):
+def arve_activity_components(sptype='G2', Ms=None, Rs=None, Teff=None, Log_g=None, FeH=None, tspan=10, tstep=1, Plot=False, binning=0, white_noise=0, SG=True, rv_range=7, figname='ACT_COMP_ARVE', xvar='h', col=[1,1], plot_wn=True, indicate=['ms','teff','logg','feh']):
     """tspan in days, tstep in minutes"""
 
     system = arve.ARVE()
@@ -362,8 +452,8 @@ def arve_activity_components(sptype='G2', Ms=None, Rs=None, Teff=None, Log_g=Non
     vrad_comp["time_val"] = vrad_comp["time_val"]*24*60
     vrad_comp["Oscillations"] = vrad_comp["Oscillations"]*1000
     vrad_comp["Granulation"] = vrad_comp["Granulation"]*1000
-    vrad_comp["Supergranulation"] = vrad_comp["Supergranulation"]*1000
-    vrad_comp["Total"] = vrad_comp["Total"]*1000
+    vrad_comp["Total"] = vrad_comp["Total"]*1000 - vrad_comp["Supergranulation"]*(1-int(SG))*1000
+    vrad_comp["Supergranulation"] = vrad_comp["Supergranulation"]*1000*int(SG)
     vrad_comp["White"] = np.random.randn(len(vrad_comp["time_val"]))*white_noise
 
     if bool(binning)&bool(Plot):
@@ -385,44 +475,67 @@ def arve_activity_components(sptype='G2', Ms=None, Rs=None, Teff=None, Log_g=Non
         norm = 1
     
     if Plot:
+        nrows = 4 + int(plot_wn)
+        row = 0
         plt.figure(figname,figsize=(6,9))
         if binning:
             plt.suptitle('ARVE | texp = %.0f min'%(binning*tstep))
         else:
             plt.suptitle('ARVE')
-        plt.subplot(5,1,1) ; ax = plt.gca()
-        plt.title(r'$M_s$ = %.2f | $T_{eff}$ = %.0f | Logg = %.2f | FeH = %.2f'%(Ms,Teff,Log_g,FeH))
-        plt.ylabel('RV WN [m/s]')
-        plt.plot(vrad_comp['time_val']/norm,vrad_comp['White'],label=r'rms = %.2f m/s'%(white_noise))
-        plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['White'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['White'])))
-        plt.legend(loc=1,ncol=2)
-        plt.subplot(5,1,2,sharey=ax,sharex=ax)
+        plt.subplot(nrows,col[0],row*col[0] + col[1]) ; ax = plt.gca()
+        row += 1
+        title = ''
+        for i in indicate:
+            if i=='ms':
+                title+=r'$M_s$ = %.2f | '%(Ms)
+            if i=='teff':
+                title+=r'$T_{eff}$ = %.0f | '%(Teff)
+            if i=='logg':
+                title+=r'Logg = %.2f | '%(Log_g)
+            if i=='feh':
+                title+=r'FeH = %.2f'%(FeH)
+        plt.title(title,fontsize=14)
         plt.plot(vrad_comp['time_val']/norm,vrad_comp['Oscillations'],label=r'rms = %.2f m/s'%(np.std(vrad_comp['Oscillations'])))
-        plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Oscillations'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Oscillations'])))
-        plt.legend(loc=1,ncol=2)
-        plt.ylabel('RV Osc. [m/s]')
+        if binning!=0:
+            plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Oscillations'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Oscillations'])))
+        plt.legend(loc=1,ncol=1)
+        plt.ylabel('Osc. [m/s]',fontsize=14)
         plt.tick_params(top=True,direction='inout')
-        plt.subplot(5,1,3,sharey=ax,sharex=ax)
+        plt.subplot(nrows,col[0],row*col[0] + col[1],sharey=ax,sharex=ax)
+        row += 1
         plt.plot(vrad_comp['time_val']/norm,vrad_comp['Granulation'],label=r'rms = %.2f m/s'%(np.std(vrad_comp['Granulation'])))
-        plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Granulation'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Granulation'])))
-        plt.legend(loc=1,ncol=2)
-        plt.ylabel('RV Gran. [m/s]')
+        if binning!=0:
+            plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Granulation'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Granulation'])))
+        plt.legend(loc=1,ncol=1)
+        plt.ylabel('Gran. [m/s]',fontsize=14)
         plt.tick_params(top=True,direction='inout')
-        plt.subplot(5,1,4,sharey=ax,sharex=ax)
+        plt.subplot(nrows,col[0],row*col[0] + col[1],sharey=ax,sharex=ax)
+        row += 1
         plt.plot(vrad_comp['time_val']/norm,vrad_comp['Supergranulation'],label=r'rms = %.2f m/s'%(np.std(vrad_comp['Supergranulation'])))
-        plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Supergranulation'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Supergranulation'])))
-        plt.legend(loc=1,ncol=2)
-        plt.ylabel('RV SGran. [m/s]')
+        if binning!=0:
+            plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Supergranulation'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Supergranulation'])))
+        plt.legend(loc=1,ncol=1)
+        plt.ylabel('SGran. [m/s]',fontsize=14)
         plt.tick_params(top=True,direction='inout')
-        plt.subplot(5,1,5,sharey=ax,sharex=ax)
+        
+        if plot_wn:
+            plt.subplot(nrows,col[0],row*col[0] + col[1],sharey=ax,sharex=ax)
+            row += 1
+            plt.ylabel('WN [m/s]',fontsize=14)
+            plt.plot(vrad_comp['time_val']/norm,vrad_comp['White'],label=r'rms = %.2f m/s'%(white_noise))
+            if binning!=0:
+                plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['White'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['White'])))
+            plt.legend(loc=1,ncol=1)
+        plt.subplot(nrows,col[0],row*col[0] + col[1],sharey=ax,sharex=ax)
         plt.plot(vrad_comp['time_val']/norm,vrad_comp['Total']+vrad_comp['White'],label=r'rms = %.2f m/s'%(np.std(vrad_comp['Total']+vrad_comp['White'])))
-        plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Total']+vrad_comp_bin['White'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Total']+vrad_comp_bin['White'])))
-        plt.legend(loc=1,ncol=2)
-        plt.ylabel('RV Tot. [m/s]')
+        if binning!=0:
+            plt.plot(vrad_comp_bin['time_val']/norm,vrad_comp_bin['Total']+vrad_comp_bin['White'],marker='.',markersize=3,color='k',label=r'rms = %.2f m/s'%(np.std(vrad_comp_bin['Total']+vrad_comp_bin['White'])))
+        plt.legend(loc=1,ncol=1)
+        plt.ylabel('Tot. [m/s]',fontsize=14)
         if xvar=='h':
-            plt.xlabel('Time [hours]')
+            plt.xlabel('Time [hours]',fontsize=14)
         else:
-            plt.xlabel('Time [min]')
+            plt.xlabel('Time [min]',fontsize=14)
         if rv_range:
             plt.ylim(-rv_range,rv_range)
         else:
@@ -497,43 +610,148 @@ def extract_files_from_nights(path,glob_kw='S1D_A'):
     for f in tqdm(all_files):
         os.system('mv %s %s'%(f,path))
 
+def simbag_get_coords(star_names):
+    
+    Simbad.add_votable_fields('ids')
+    results = Simbad.query_objects(star_names)
+    
+def simbad_cone_search(ra,dec,arcsec=10):
+    coord = SkyCoord(ra=ra*u.deg, dec=dec*u.deg, frame="icrs")
+    Simbad.add_votable_fields('sp', 'flux(V)')
+
+    for j in range(30):
+        print(arcsec)
+        res = Simbad.query_region(coord, radius=arcsec*u.arcsec)
+        vmag = np.array(res['V'])
+        if sum(vmag==vmag)!=0:
+            break
+        arcsec*=1.5
+
+    vmag = np.array(res['V'])
+    name = np.array(res['main_id'])
+    name = name[vmag==vmag]
+    vmag = vmag[vmag==vmag]
+    name = name[np.argsort(vmag)]
+
+
 
 # Function to get HD name
-def simbad_get_main_names(star_names):
+def simbad_get_main_names(star_names,star_ra=None,star_dec=None):
     # Enable VOTable fields for identifiers
     Simbad.add_votable_fields('ids')
     results = Simbad.query_objects(star_names)
     if results is None:
         return None
     
+    star_names2 = star_names.copy()
+    for m,n in enumerate(star_names):
+        new_name = n.replace(' ','')
+        if n[0:2]=='BD':
+            if n[-1].isdigit():
+                new_name = n[0:3]+str(int(n[3:].replace(' ',''))).replace('0','')
+            else:
+                new_name = n[0:3]+str(int(n[3:-1].replace(' ',''))).replace('0','')+n[-1]
+        elif n[0:2]=='CD':
+            if n[-1].isdigit():
+                new_name = n[0:3]+str(int(n[3:].replace(' ',''))).replace('0','')
+            else:
+                new_name = n[0:3]+str(int(n[3:-1].replace(' ',''))).replace('0','')+n[-1]
+        elif n[0:2]=='GJ':
+            if n[-1].isdigit():
+                if len(n[2:].split('.'))==1:
+                    new_name = 'GJ'+str(int(n[2:]))
+                else:
+                    new_name = 'GJ'+str(float(n[2:]))
+            else:
+                if len(n[2:-1].split('.'))==1:
+                    new_name = 'GJ'+str(int(n[2:-1]))+n[-1]
+                else:
+                    new_name = 'GJ'+str(float(n[2:-1]))+n[-1]
+        elif n[0:2]=='LP':
+            new_name = new_name+''
+        else:
+            new_name.replace('-','')
+        star_names2[m] = new_name
+
+    ra = np.array(results[simbad_kws['RA']])
+    dec = np.array(results[simbad_kws['DEC']])
+
     export = []
-    for ids in results['IDS']:
+    for ids in results[simbad_ids]:
         export.append(ids.split('|'))
 
+    for m in np.arange(len(export)):
+        for i,n in enumerate(export[m]):
+            n = n.replace(' ','')
+            new_name = n
+            if (n[0:2]=='BD')&(n[0:3]!='BDS'):
+                if n[-1].isdigit():
+                    new_name = n[0:3]+str(int(n[3:])).replace('0','')
+                else:
+                    new_name = n[0:3]+str(int(n[3:-1])).replace('0','')+n[-1]
+            elif n[0:2]=='CD':
+                if n[-1].isdigit():
+                    new_name = n[0:3]+str(int(n[3:])).replace('0','')
+                else:
+                    new_name = n[0:3]+str(int(n[3:-1])).replace('0','')+n[-1]
+            elif n[0:2]=='LP':
+                new_name = new_name+''
+            else:
+                new_name.replace('-','')
+            export[m][i] = new_name
+
     matching = []
-    for s in tqdm(star_names):
+    for i in tqdm(np.arange(len(star_names2))):
+        s = star_names2[i]
+        looping = np.arange(len(export))
+        if star_ra is not None:
+            dra = ra-star_ra[i]
+            ddec = dec-star_dec[i]
+            dist = np.abs(dra)+np.abs(ddec)
+            if np.sum(dist<3)!=0:
+                looping = np.where(dist<3)[0]
+
         matching.append('')
-        for s2 in export:
-            test = string_contained_in(np.array(s2),s)[0]
+        for j in looping:
+            s2 = export[j]
+            test,test2 = string_contained_in(np.array(s2),s)
             if np.sum(test):
                 matching[-1] = '|'.join(s2)
-                break
+                if s==test2[0]:
+                    break
 
-    names = {'HD':[],'HIP':[],'HR':[],'GJ':[],'TIC':[],'TOI':[],'Gaia DR3':[]}
+    names = {'HD':[],'HIP':[],'HR':[],'GJ':[],'TIC':[],'TOI':[],'GaiaDR3':[]}
     for n in names.keys():
         for s in matching:
             ids_list = s.split('|')
             hd = next((id_.strip() for id_ in ids_list if id_.strip().startswith(n)), None)
             if hd is not None:
                 hd = hd.replace(' ','')
-                if n=='Gaia DR3':
+                if n=='GaiaDR3':
                     hd = hd[7:]
             else:
                 hd = np.nan
             names[n].append(hd)
     names = pd.DataFrame(names)
 
-    return names
+    names["GAIA"] = np.where(
+        names["GaiaDR3"].notna(),
+        "Gaia DR3 " + names["GaiaDR3"].astype(str),
+        np.nan
+    )
+
+    del names['GaiaDR3']
+
+    names['INPUT'] = star_names
+    priority = ["HD", "HIP", "TIC", "TOI", "GAIA", "HR", "GJ", "INPUT"]
+    names["PRIMARY"] = names[priority].bfill(axis=1).iloc[:, 0]
+    
+    results2 = Simbad.query_objects(list(names['PRIMARY']))
+    ra = np.array(results2[simbad_kws['RA']])
+    dec = np.array(results2[simbad_kws['DEC']])
+    names['RA'] = ra
+    names['DEC'] = dec
+    return names[['INPUT','PRIMARY','HD','HIP','HR','GJ','TIC','TOI','GAIA','RA','DEC']]
 
 def simbad_starinfo(starname,ra=None,dec=None,mv=None,min_radius=0.3,dm=1):
     
@@ -541,6 +759,7 @@ def simbad_starinfo(starname,ra=None,dec=None,mv=None,min_radius=0.3,dm=1):
     
     table_simbad = pd.read_pickle(root+'/Python/database/SIMBAD/table_stars.p')
     if starname not in table_simbad.keys():
+        print(' [INFO] Star not found in the static SIMBAD table, updating...')
         customSimbad = Simbad()
         customSimbad.add_votable_fields('sp', 'sptype', 'velocity', 'plx','fe_h', 'flux(U)','flux(B)','flux(V)','flux(R)','pmdec','pmra')
         
@@ -570,6 +789,9 @@ def simbad_starinfo(starname,ra=None,dec=None,mv=None,min_radius=0.3,dm=1):
         if query is None:
             pass
         else:
+            if len(query)>1:
+                query = query[:1]
+            
             if simbad_version=='0.4.3':
                 ra = str(np.array(query[kws['RA']][0]))
                 dec = str(np.array(query[kws['DEC']][0]))
@@ -911,6 +1133,14 @@ def touch_pickle(filename):
         return {}
     else:
         return pd.read_pickle(filename)
+
+def touch_npy(filename):
+    if not os.path.exists(filename):
+        arr = np.array([]) 
+        np.save(filename, arr)
+        return arr
+    else:
+        return np.load(filename)
 
 def kurtosis(array,axis=0):
     k = stats.kurtosis(array,axis=axis)
@@ -2600,6 +2830,8 @@ def plot_copy_time(ax1=None,fmt='isot',time='x',split=0,label='',labelsize=16, t
     ax2.set_xticks(x)
     ax2.set_xticklabels(new_labels,fontsize=ticksize)
     ax2.set_xlabel(label,fontsize=labelsize,labelpad=10)
+    plt.sca(ax1)
+
     return ax1
 
 def my_colormesh(x,y,z,cmap='seismic',vmin=None,vmax=None,zoom=1,shading='auto', return_output=False, order=3, smooth_box=1, alpha=1, grid=False):
@@ -2849,7 +3081,7 @@ def map_unique(array):
         
     return new_index.astype('int')
 
-def identify_nearest(array1,array2):
+def identify_nearest_deprecated(array1,array2):
     """identify the closest elements in array2 of array1"""
     array1 = np.sort(array1)
     array2 = np.sort(array2)
@@ -2863,6 +3095,24 @@ def identify_nearest(array1,array2):
         begin=int(begin2)
     return np.ravel(identification)
     
+def identify_nearest(array1, array2):
+    array1 = np.sort(array1)
+    array2 = np.sort(array2)
+
+    # Find insertion positions
+    idx = np.searchsorted(array2, array1)
+
+    # Clip to valid range
+    idx = np.clip(idx, 1, len(array2) - 1)
+
+    # Compare left and right neighbors
+    left = array2[idx - 1]
+    right = array2[idx]
+
+    idx -= array1 - left < right - array1
+
+    return idx
+
 def fill_hole_mean(matrix,def_hole=0,axis=0):
     new_matrix = matrix.copy()
     matrix2 = np.roll(matrix,1,axis=axis)
@@ -2978,11 +3228,32 @@ def round_down_to(array, rounding=0.5, origin=0.0, maximum=None, extrapolate=Fal
     new = new + 1
     return new
 
+def ndim_binning_fast(
+    array = 2*np.random.randn(2,5000), 
+    bins = [np.linspace(-2,2,5),np.linspace(-2,2,2)]
+    ):
+
+    # Digitize each dimension
+    indices = np.vstack([
+        np.digitize(vec, b)
+        for vec, b in zip(array, bins)
+    ])
+
+    # Encode multidimensional bin indices into a single integer
+    dims = [len(b) + 1 for b in bins]
+    code = np.ravel_multi_index(indices, dims)
+
+    # Compress to consecutive labels
+    _, final_index = np.unique(code, return_inverse=True)
+
+    return final_index
+
 def ndim_binning(
     array = 2*np.random.randn(2,5000), 
     bins = [np.linspace(-2,2,5),np.linspace(-2,2,2)], 
     border = 'both',
     method='mean',
+    verbose=True,
     independent_var=None,
     Plot = False
     ):
@@ -3004,11 +3275,12 @@ def ndim_binning(
         index -= 1
         index_bin = np.sum(index*factor[0:dim,np.newaxis],axis=0)+1
         total_nb_bins = int(np.nanmax(index_bin))
-        print('\n [INFO] Nb groups = %.0f'%(total_nb_bins))
         index_bin_no_nan = np.unique(index_bin)
         index_bin_no_nan = index_bin_no_nan[index_bin_no_nan==index_bin_no_nan]
-        print('\n [INFO] Nb groups populated = %.0f'%(len(index_bin_no_nan)))
-        print('\n [INFO] Nb elements with a group = %.0f'%(np.sum(~np.isnan(index_bin))))
+        if verbose:
+            print('\n [INFO] Nb groups = %.0f'%(total_nb_bins))
+            print('\n [INFO] Nb groups populated = %.0f'%(len(index_bin_no_nan)))
+            print('\n [INFO] Nb elements with a group = %.0f'%(np.sum(~np.isnan(index_bin))))
 
         if total_nb_bins>(np.product([len(i)-1 for i in bins])):
             print('\n [WARNING] Error in the binning, number of groups larger than grid size')
@@ -3045,6 +3317,7 @@ def ndim_binning(
                 binned_values.append([np.median(a[index_bin==g]) for a in array])
                 if independent_var is not None:
                     binned_indep.append([np.median(independent_var[index_bin==g])])
+            binned_values[-1] = binned_values[-1]+[g]
 
         binned_values = np.array(binned_values)
         if independent_var is not None:
@@ -3458,7 +3731,7 @@ def flux_norm_std(flux, flux_std, continuum, continuum_std):
     return flux_norm, flux_norm_std 
     
     
-def ccf(wave, spec1, spec2, extended=1500, rv_range=45, oversampling=10, spec1_std=None):
+def ccf_deprecated(wave, spec1, spec2, extended=1500, rv_range=45, oversampling=10, spec1_std=None):
     "CCF for a equidistant grid in log wavelength spec1 = spectrum, spec2 =  binary mask"   
     dwave = np.median(np.diff(wave))
     
@@ -3492,7 +3765,54 @@ def ccf(wave, spec1, spec2, extended=1500, rv_range=45, oversampling=10, spec1_s
     shift_save = np.array(shift_save)
     sorting = np.argsort(shift_save)
     return (299.792e6*10**shift_save[sorting])-299.792e6, np.array(convolution)[sorting], np.array(convolution_std)[sorting]
+
+
+def ccf(wave, spec1, spec2, extended=1500, rv_range=45, oversampling=3, spec1_std=None, method='cubic'):
+    "CCF for a equidistant grid in log wavelength spec1 = spectrum, spec2 =  binary mask"   
+
+    dwave = np.median(np.diff(wave))
+        
+    if len(np.shape(spec1))==1:
+        spec1 = spec1[:,np.newaxis].T
+    #spec1 = np.hstack([np.ones(extended),spec1,np.ones(extended)])
     
+    spec1 = np.hstack([np.ones((len(spec1),extended)),spec1,np.ones((len(spec1),extended))])
+    spec2 = np.hstack([np.zeros(extended),spec2,np.zeros(extended)])
+    wave = np.hstack([np.arange(-extended*dwave+wave.min(),wave.min(),dwave),wave,np.arange(wave.max()+dwave,(extended+1)*dwave+wave.max(),dwave)])
+    #shift = np.linspace(0, dwave, oversampling + 1)[:-1]
+    shift = np.linspace(0, dwave, 2)[:-1] #oversample the product now
+
+    shift_save = []
+    sum_spec = np.nansum(spec2)
+    convolution = []
+
+    new_spec = np.array([interp1d(wave+j,spec2,kind='linear', bounds_error=False, fill_value='extrapolate')(wave) for j in shift])
+
+    spec1[spec1!=spec1] = 0
+    new_spec[new_spec!=new_spec] = 0
+
+    rv_max = int(np.log10((rv_range/299.792e3)+1)/dwave)
+    rv_shift = np.arange(-rv_max,rv_max+1,1)
+    for k in tqdm(rv_shift):
+        new_spec2 = np.hstack([new_spec[:,-k:],new_spec[:,:-k]])
+        result = spec1 @ new_spec2.T
+        result /= sum_spec
+        convolution.append(result)
+    convolution = np.hstack(np.array(convolution)).T
+
+    shift_save = (shift[None, :] + rv_shift[:, None] * dwave).ravel()
+    velocity = (299.792e6*10**shift_save)-299.792e6
+
+    if oversampling!=1:
+        vel_oversamp = np.arange(0,np.max(velocity)+0.001,np.diff(velocity)[0]/oversampling)
+        vel_oversamp = np.array(list(-vel_oversamp[1:][::-1])+list(vel_oversamp))
+        convolution = np.array([interp1d(velocity,conv,kind=method, bounds_error=False, fill_value='extrapolate')(vel_oversamp) for conv in convolution.T]).T
+        velocity = vel_oversamp
+
+    conv_std = np.zeros(np.shape(convolution))
+
+    return velocity, convolution, conv_std
+
 def gauss_vincent(x, cen, cen2, amp, amp2, offset, wid, wid2):
     return amp * np.exp(-0.5*(x-cen)**2 / (2*wid**2)) + amp2 * np.exp(-0.5*(x-cen2)**2 / (2*wid2**2)) + offset
 
@@ -3557,12 +3877,17 @@ def substract_model(x, y, *par):
     return y-model
 #
 
-def string_contained_in(array,string,inv=False):
+def string_contained_in(array,string,inv=False,exclusion=[]):
     array = np.array(array)
     split = np.array([len(i.split(string))-1 for i in array])
     mask = split.astype('bool')
     if inv:
         mask = ~mask
+
+    for exclu in exclusion:
+        split = np.array([len(i.split(exclu))-1 for i in array])
+        mask = mask&(~split.astype('bool'))
+
     return mask, array[mask]
     
 
@@ -3779,9 +4104,14 @@ def auto_axis(vec,axis='y',m=3):
         val2 = [ax.get_xlim()[1],q3+m*iq][q3+m*iq<ax.get_xlim()[1]]
         plt.xlim(val1,val2)
     
-def axis_lim(vec,axis='y'):
-    length = np.max(vec) - np.min(vec)
-    plt.ylim(np.min(vec)-0.1*length, np.max(vec)+0.1*length)
+def axis_lim(vec,axis='y',scale=0.05):
+    mini = np.nanmin(vec)
+    maxi = np.nanmax(vec)
+    length = maxi - mini
+    if axis=='y':
+        plt.ylim(mini-scale*length, maxi+scale*length)
+    else:
+        plt.xlim(mini-scale*length, maxi+scale*length)
 
 
 def sphinx(sentence,rep=None,s2=''):
@@ -4406,6 +4736,26 @@ def plot_hz(ms=1, ls_inf='-.', ls_sup=':', color_inf='r', color_sup='b', color_a
         plt.axvline(x=p_min,alpha=alpha,color=color_alpha)        
         plt.axvline(x=p_max,alpha=alpha,color=color_alpha)        
     
+def format_df_nan(df,col):
+    save = []
+    for val in df[col]:
+        try:
+            save.append(float(val))
+        except:
+            save.append(np.nan)
+    save = np.array(save)
+    df[col] = save
+    return df
+
+def holman_stability(m1,m2,e,P):
+    """Return Acrit in AU and Pcrit in years"""
+    M = m1+m2
+    mu = m2/(m1+m2)
+    acrit = (0.464 - 0.380*mu - 0.631*e + 0.586*mu*e + 0.150*e**2 - 0.198*mu*e**2)*(M*P**2)**(1/3)
+    pcrit = np.sqrt(acrit**3/m1)
+    return acrit,pcrit
+
+
 def plot_hill(x,y,hill_radius,color='k',ls=':',zorder=1):
     """Kopparapu(2013)"""
 
@@ -4709,9 +5059,12 @@ def star_berv(ra, dec, jdb, instrument='HARPS'):
     return np.array(barycorr)
 
 
-def star_airmass(ra,dec,jdb,instrument='HARPS'):
+def star_airmass(ra,dec,jdb,instrument='HARPS',units='hourangle'):
     obs_loc,utcoffset = observatory(instrument=instrument)
-    star = SkyCoord(ra,dec, unit=(u.hourangle, u.deg)) 
+    if units=='hourangle':
+        star = SkyCoord(ra,dec, unit=(u.hourangle, u.deg)) 
+    else:
+        star = SkyCoord(ra,dec, unit=(u.deg, u.deg)) 
     ut = conv_time(jdb-0.5)[2]
 
     altazframe = AltAz(obstime=ut, location=obs_loc)
@@ -5538,48 +5891,75 @@ def git_fetch_and_pull(repo_path):
     
     os.chdir(original_cwd)
 
-def rsync_YARARA_public():
+def rsync_FINCH(commit_message="Auto-commit from script"):
+    os.system('cp -rf /Users/cretignier/Documents/Python/FINCH /Users/cretignier/Documents/GitHub/')
+    git_push('/Users/cretignier/Documents/GitHub/FINCH/',commit_message=commit_message)
+
+def rsync_SNAKY(commit_message="Auto-commit from script"):
+    
+    os.system('cp -rf /Users/cretignier/Documents/Python/SNAKY /Users/cretignier/Documents/GitHub/')
+    #split_compiler('/Users/cretignier/Documents/GitHub/SNAKY/Material_snaky/template_star_ATLAS_3800_7000.npy',axis='Y')
+    os.system('rm /Users/cretignier/Documents/GitHub/SNAKY/Material_snaky/*.*')
+    os.system('rm -r /Users/cretignier/Documents/GitHub/SNAKY/Material_snaky/MASK_CCF/')
+    
+    with open("/Users/cretignier/Documents/GitHub/SNAKY/Material_snaky/README.txt", "w") as f:
+        f.write("Download the repository from https://doi.org/10.5281/zenodo.20659152 \n\nor \n\nrun the snaky_install.py code.\n")
+
+    git_push('/Users/cretignier/Documents/GitHub/SNAKY/',commit_message=commit_message)
+
+def rsync_YARARA_public(commit_message="Auto-commit from script"):
     files = [
         'Animation_ID.py',
         'trigger*.py',
         'dace*py',
-        'Finch*.py',
+        #'Finch*.py',
         'import_main*.py',
         'KitCat.py',
         'my_*.py',
         'Rassine_*.py',
         'setup_*.py',
-        'THE_TCS*.py',
+        #'THE_TCS*.py',
         'SG_G_P_SIM.py',
-        'yarara_compile.py']
+        'yarara_compile.py',
+        'yarara_install.py']
 
     for f in files:
         os.system('cp /Users/cretignier/Documents/GitHub/YARARA/Python/'+f+' /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
 
-    for f in ['my_audio_tools.py']:
+    for f in ['my_audio_tools.py','my_photometric_tools.py']:
         os.system('rm /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/'+f)
-
+    
     directories = [
         'ardent',
         'arve',
         'Bezier',
         'Boo',
         'VALD',
-        'l1periodogram',
+        #'l1periodogram',
         'build',
         'MASK_CCF',
         'waipy',
         'jadeR',
         'references',
+        #'SNAKY',
+        'TACS',
+        'FINCH',
         'Material_compile',
     ]
+
+    os.system('cp /Users/cretignier/Documents/GitHub/SNAKY/ /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
 
     for d in directories:
         os.system('cp -rf /Users/cretignier/Documents/GitHub/YARARA/Python/'+d+' /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
 
     git_push('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/')
 
-def rsync_YARARA():
+def rsync_YARARA(commit_message="Auto-commit from script"):
+
+    files = ['run_*.s']
+
+    for f in files:
+        os.system('cp /Users/cretignier/Documents/Python/'+f+' /Users/cretignier/Documents/GitHub/YARARA/Python/')
 
     directories = [
         'ardent',
@@ -5587,21 +5967,27 @@ def rsync_YARARA():
         'Bezier',
         'Boo',
         'VALD',
-        'l1periodogram',
+        #'l1periodogram',
         'build',
         'MASK_CCF',
         'waipy',
         'jadeR',
         'references',
         'Material_compile',
+        'SNAKY',
+        'FINCH',
+        'TACS',
     ]
 
     for d in directories:
         os.system('cp -rf /Users/cretignier/Documents/Python/'+d+' /Users/cretignier/Documents/GitHub/YARARA/Python/')
 
+    split_compiler('/Users/cretignier/Documents/GitHub/YARARA/Python/SNAKY/Material_snaky/template_star_ATLAS_3800_7000.npy',axis='Y')
+    os.system('rm /Users/cretignier/Documents/GitHub/YARARA/Python/SNAKY/Material_snaky/template_star_ATLAS_3800_7000.npy')
+
     os.system('cp /Users/cretignier/Documents/Python/*.py /Users/cretignier/Documents/GitHub/YARARA/Python')
     os.system('cp -rf /Users/cretignier/Documents/Python/Material_compile /Users/cretignier/Documents/GitHub/YARARA/Python')
-    git_push('/Users/cretignier/Documents/GitHub/YARARA/')
+    git_push('/Users/cretignier/Documents/GitHub/YARARA/',commit_message=commit_message)
 
 def pull_YARARA():
     git_fetch_and_pull('/Users/cretignier/Documents/GitHub/YARARA/')
@@ -5610,30 +5996,48 @@ def pull_YARARA():
     for f in files2:
         os.system('cp '+f+' /Users/cretignier/Documents/Python/')
     
+    os.system('cp /Users/cretignier/Documents/GitHub/YARARA/Python/run_*.s /Users/cretignier/Documents/Python/')
+
     files2 = glob.glob('/Users/cretignier/Documents/GitHub/YARARA/Python/Material_compile/*')
     for f in files2:
         os.system('cp '+f+' /Users/cretignier/Documents/Python/Material_compile')
 
-def rsync_THE():
-    files = glob.glob('/Users/cretignier/Documents/Python/THE_TCS*.py')
-    for f in files:
-        os.system('cp '+f+' /Users/cretignier/Documents/GitHub/TACS')
+    directories = [
+        'FINCH',
+        'SNAKY',
+        'TACS',
+        'ardent',]
     
-    files2 = glob.glob('/Users/cretignier/Documents/Python/TACS_Material/*.*')
-    for f in files2:
-        os.system('cp '+f+' /Users/cretignier/Documents/GitHub/TACS/TACS_Material')
+    for d in directories:
+        os.system('rm -rf /Users/cretignier/Documents/Python/'+d)
+        os.system('cp -rf /Users/cretignier/Documents/GitHub/YARARA/Python/'+d+' /Users/cretignier/Documents/Python/')
 
-    for i in ['THE_Master_table_v1.0','THE_Master_table_v2.0','THE_DACE','THE_YARARA','THE_EXPRES','THE_Stellar_atmos_parameters']:
+    #build
+    os.chdir('/Users/cretignier/Documents/Python/SNAKY/src_snaky/')
+    os.system('python snaky_build.py')
+    os.chdir('/Users/cretignier/Documents/Python/')
+
+def rsync_TACS(private=True,commit_message="Auto-commit from script"):    
+    os.system('cp -rf /Users/cretignier/Documents/Python/TACS /Users/cretignier/Documents/GitHub')
+    
+    for i in ['THE_DACE','THE_YARARA','THE_EXPRES']:
         a = pd.read_csv('/Users/cretignier/Documents/GitHub/TACS/TACS_Material/'+i+'.csv',index_col=0)
         a[0:2].to_csv('/Users/cretignier/Documents/GitHub/TACS/TACS_Material/'+i+'.csv')
-    git_push('/Users/cretignier/Documents/GitHub/TACS/')
 
+    if private:
+        os.system('rm -f /Users/cretignier/Documents/GitHub/TACS/TACS_Material/*PRIVATE*')
+    
+    os.system('rm -f /Users/cretignier/Documents/GitHub/TACS/TACS_OUTPUT/TAB_SCHEDULER/*.csv')
+    os.system('rm -f /Users/cretignier/Documents/GitHub/TACS/TACS_OUTPUT/TAB_SCHEDULER/*.png')
+    
+    git_push('/Users/cretignier/Documents/GitHub/TACS/',commit_message=commit_message)
 
 #def rsync_from_lesta(path_lesta='/hpcstorage/cretigni/Yarara/HD666/data/s1d/YARARA_LOGS', path_output=None, entry1='1', entry2='1'):
 def rsync_from_lesta(path_lesta='/srv/scratch/cretigni/Yarara/HD666/data/s1d/YARARA_LOGS', path_output=None, entry1='1', entry2='1'):
     if path_output is None:
         path_output = '.'
-    os.system('rsync -av --progress -e "ssh -A cretigni@login0'+str(entry1) +'.astro.unige.ch ssh" cretigni@lesta0'+str(entry2)+':'+path_lesta+' '+path_output)
+    #os.system('rsync -av --progress -e "ssh -A cretigni@login0'+str(entry1) +'.astro.unige.ch ssh" cretigni@lesta0'+str(entry2)+':'+path_lesta+' '+path_output)
+    os.system('rsync -av --progress -e "ssh -A cretigni@login0'+str(entry1) +'.astro.unige.ch ssh" cretigni@bonsai0'+str(entry2)+':'+path_lesta+' '+path_output)
 
 def rsync_from_oxford(path_lesta='/mnt/zfsusers/cretigni/AU_mic', path_output=None):
     os.system('ping -c 2 -s 999 glamdring.physics.ox.ac.uk')
@@ -5767,8 +6171,6 @@ def load_nested_dict_npz(filename):
     data = np.load(filename, allow_pickle=True)
     return _unflatten_dict({k: data[k] for k in data.files})
 
-
-
 if False:
     #decorateur
 
@@ -5785,3 +6187,5 @@ if False:
     def traitement_lourd():
         time.sleep(2)  # Simule un calcul lourd
         print("Traitement terminé !")
+
+

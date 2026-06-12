@@ -115,17 +115,18 @@ if preprocessed:
     if os.path.exists(rv_timeseries):
         print(' [INFO] Table correctly specified')
         os.system('python Rassine'+file_ver+'_multiprocessed.py -v PREPROCESS -s '+str(rv_timeseries)+' -n '+str(nthreads_preprocess)+' -i '+instrument+' -o '+output_dir) #reduce files in the fileroot column on the dace table 
+        ras.print_code_line('python Rassine'+file_ver+'_multiprocessed.py -v PREPROCESS -s '+str(rv_timeseries)+' -n '+str(nthreads_preprocess)+' -i '+instrument+' -o '+output_dir)
     else:
         print(' [INFO] Table uncorrectly specified : %s'%(rv_timeseries))
         os.system('python Rassine'+file_ver+'_multiprocessed.py -v PREPROCESS -s '+dir_spec_timeseries+' -n '+str(nthreads_preprocess)+' -i '+instrument+' -o '+output_dir)
-
+        ras.print_code_line('python Rassine'+file_ver+'_multiprocessed.py -v PREPROCESS -s '+dir_spec_timeseries+' -n '+str(nthreads_preprocess)+' -i '+instrument+' -o '+output_dir)
     if not len(glob.glob(dir_spec_timeseries+'PREPROCESSED/*.p')):
         error = sys.exit(' [ERROR] No file found in the preprocessing directory : %s'%(dir_spec_timeseries+'PREPROCESSED/'))
 
 if match_frame:
     print(' [STEP INFO] Matching frame...')
     os.system('python Rassine'+file_ver+'_multiprocessed.py -v MATCHING -s '+dir_spec_timeseries+'PREPROCESSED/'+' -n '+str(nthreads_matching)+' -d '+str(dlambda)+' -k '+str(rv_timeseries))
-
+    ras.print_code_line('python Rassine'+file_ver+'_multiprocessed.py -v MATCHING -s '+dir_spec_timeseries+'PREPROCESSED/'+' -n '+str(nthreads_matching)+' -d '+str(dlambda)+' -k '+str(rv_timeseries))
 
 if stacking:
     print(' [STEP INFO] Stacking frame...')
@@ -147,12 +148,13 @@ master_name = glob.glob(dir_spec_timeseries+'MASTER/Master_spectrum*.p')[0]
 if (rassine_normalisation_master)&(not master_done):
     print(' [STEP INFO] Normalisation master spectrum')
     os.system('python Rassine.py -s '+master_name+' -a '+str(bool(1-full_auto))+' -S True -e '+str(bool(1-full_auto)))
+    ras.print_code_line('python Rassine.py -s '+master_name+' -a '+str(bool(1-full_auto))+' -S True -e '+str(bool(1-full_auto)))
 
 master_name = glob.glob(dir_spec_timeseries+'MASTER/RASSINE_Master_spectrum*.p')[0]
 if rassine_normalisation:
     print(' [STEP INFO] Normalisation frame...')
     os.system('python Rassine'+file_ver+'_multiprocessed.py -v RASSINE -s '+dir_spec_timeseries+'STACKED/Stacked -n '+str(nthreads_rassine)+' -l '+master_name+' -P '+str(True)+' -e '+str(False))
-
+    ras.print_code_line('python Rassine'+file_ver+'_multiprocessed.py -v RASSINE -s '+dir_spec_timeseries+'STACKED/Stacked -n '+str(nthreads_rassine)+' -l '+master_name+' -P '+str(True)+' -e '+str(False))
 
 master_spectrum_name = None
 if use_master_as_reference:
@@ -163,7 +165,7 @@ if rassine_intersect_continuum:
     ras.intersect_all_continuum_sphinx(glob.glob(dir_spec_timeseries+'STACKED/RASSINE*.p'), feedback = bool(1-full_auto),  master_spectrum=master_spectrum_name, copies_master=0, kind='anchor_index', nthreads=6, fraction=0.2, threshold = 0.66, tolerance=0.5, add_new = True)
 
     os.system('python Rassine'+file_ver+'_multiprocessed.py -v INTERSECT -s '+dir_spec_timeseries+'STACKED/RASSINE -n '+str(nthreads_intersect))
-
+    ras.print_code_line('python Rassine'+file_ver+'_multiprocessed.py -v INTERSECT -s '+dir_spec_timeseries+'STACKED/RASSINE -n '+str(nthreads_intersect))
 
 if rassine_diff_continuum:
     print(' [STEP INFO] Normalisation diff continuum')
@@ -174,7 +176,8 @@ if rassine_diff_continuum:
         master_file, savgol_window = ras.matching_diff_continuum_sphinx(glob.glob(dir_spec_timeseries+'STACKED/RASSINE*.p'), master=master_name, sub_dico = 'matching_anchors', savgol_window = 200, zero_point=False)
 
     error = os.system('python Rassine'+file_ver+'_multiprocessed.py -v SAVGOL -s '+dir_spec_timeseries+'STACKED/RASSINE -n '+str(nthreads_intersect)+' -l '+master_name+' -P '+str(True)+' -e '+str(False)+' -w '+str(savgol_window))
-
+    ras.print_code_line('python Rassine'+file_ver+'_multiprocessed.py -v SAVGOL -s '+dir_spec_timeseries+'STACKED/RASSINE -n '+str(nthreads_intersect)+' -l '+master_name+' -P '+str(True)+' -e '+str(False)+' -w '+str(savgol_window))
+    
     if not error:
         os.system('touch '+dir_spec_timeseries+'rassine_finished.txt')
     

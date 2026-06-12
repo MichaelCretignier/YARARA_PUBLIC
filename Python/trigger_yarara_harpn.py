@@ -107,7 +107,7 @@ fast = False
 reference = None
 verbose = 2
 prefit_planet = False
-drs_version = '3.0.1'
+drs_version = '3.3.12'
 sub_dico_to_analyse = 'matching_diff'
 snr_simu = 0
 m_clipping = 3
@@ -187,6 +187,33 @@ else:
 obs_loc = astrocoord.EarthLocation(lat=28.754000*u.deg, lon=-17.889055*u.deg, height=2387.2) #HARPN
 
 instrument = ins#[0:5]
+
+def ram_variables():
+    try:
+        from pympler import asizeof
+
+        sizes = []
+
+        for name, obj in globals().items():
+            try:
+                size = asizeof.asizeof(obj)
+                sizes.append((name, size))
+            except:
+                pass
+
+        # sort largest → smallest
+        sizes = sorted(sizes, key=lambda x: x[1], reverse=True)
+        
+        total = sum(size for _, size in sizes)
+
+        print(f"\nTotal memory (locals): {total/1e6:.3f} MB\n")
+
+        # Only first 15
+        for name, size in sizes[:15]:
+            percent = 100 * size / total if total > 0 else 0
+            print(f"{name:30s} {size/1e6:10.3f} MB   ({percent:6.2f}%)")
+    except:
+        pass
 
 def monitor_ram(stage=0):
     snapshot = tracemalloc.take_snapshot()
@@ -318,8 +345,8 @@ if stage==0:
     sts.import_table()
     sts.yarara_flux_density()
 
-    sts.yarara_check_rv_sys()
-    sts.yarara_check_fwhm()
+    sts.yarara_rough_rv_sys()
+    sts.yarara_check_rv_sys_wrapper()
     plt.close('all')
         
     harps_mask = sts.yarara_ccf(mask=sts.mask_harps, ccf_oversampling=1, plot=True, save=True, rv_range=None) 
@@ -410,6 +437,7 @@ if stage==1:
     sts.yarara_cut_spectrum(wave_min=3900,wave_max=6865.00)
 
     sts.yarara_get_seasons(Plot=True,airmass_max=1.5)
+    sts.yarara_get_all_seasons(airmass_max=1.5)
 
     if close_figure:
         plt.close('all')
@@ -434,7 +462,15 @@ if stage==1:
                                 approx_telluric=False)
 
     sts.import_closest_sp()
-    sts.yarara_ID_card()
+
+    try:
+        sts.yarara_snaky(sub_dico='matching_diff')
+        sts.import_snaky()
+    except:
+        pass
+
+    sts.yarara_ID_card()  
+
 
     os.system('touch '+root+'/Yarara/'+star+'/data/s1d/YARARA_LOGS/'+ins+'/rassine_finished.txt')
     print(' [INFO] RASSINE and initialization correctly up to the end !\n')
@@ -1144,7 +1180,6 @@ if stage==18:
     yv1 = ccf_output['rv'].copy()
     bis_pca = sts.yarara_ccf_bis(ccf_output,sub_dico='matching_mad',reduction='pca')
     
-
     sts.keplerian_get_component()
     model_trend = sts.keplerian_trend_model.y
     model_unresolved = sts.keplerian_unresolved_model.y
@@ -1216,7 +1251,6 @@ if stage==19:
     v_unbinned = sts.convert_unbinned(v)
     v_unbinned.export_to_dace(sts.dir_root+'KEPLERIAN/'+sts.starname+'_yarara_v1_ccf_unbinned_timeseries.rdb',species=[sts.instrument]*len(v_unbinned.x))
 
-
     sts.update_basis_fitted()
 
     if False:
@@ -1233,6 +1267,8 @@ if stage==19:
 if stage==20:
     print('\n')
 
+    sts.yarara_venting_YVA() # venting matching_instrument for SNAKY
+    
     sts.yarara_map_all(wave_min=3920, wave_max=3980)
     plt.close('all')
     sts.yarara_map_all(wave_min=4430, wave_max=4500)
@@ -1774,7 +1810,7 @@ if stage==37:
     sts.import_lbl_iter()
     rv_std_sg = 0#sts.star_info['SG']['ARVE']
     rv_std_oscgran = np.array(sts.table.rv_texp_std)
-    rv_std_ins = np.sqrt(0.70**2 + rv_std_sg**2 + rv_std_oscgran**2) 
+    rv_std_ins = np.sqrt(0.55**2 + rv_std_sg**2 + rv_std_oscgran**2) 
     sts.keplerian_push_candidates()
     
     p_min = 2
@@ -1842,7 +1878,7 @@ if stage==38:
     sts.import_lbl_iter()
     rv_std_sg = 0#sts.star_info['SG']['ARVE']
     rv_std_oscgran = np.array(sts.table.rv_texp_std)
-    rv_std_ins = np.sqrt(0.70**2 + rv_std_sg**2 + rv_std_oscgran**2) 
+    rv_std_ins = np.sqrt(0.55**2 + rv_std_sg**2 + rv_std_oscgran**2) 
     #sts.keplerian_push_candidates()
     
     p_min = 2
@@ -1929,6 +1965,8 @@ if stage==38:
 
 
     mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',x_unit='years',predict='today')
+    sts.yarara_snaky(sub_dico='matching_diff')
+    sts.import_snaky()
 
     sts.yarara_ID_card()#ins='INS_MERGED')
     sts.yarara_merge_ins_summary()
@@ -2020,7 +2058,7 @@ if stage==40:
         print(' [WARNING] Cannot save the qc file yarara \n')
 
 if stage==43:
-    sts.yarara_ardent(NlocalCPU=20, force_reduction_stab=True, force_reduction_rv=True)
+    sts.yarara_ardent(NlocalCPU=[1,20][int(root.split('/')[1]=='srv')], force_reduction_stab=True, force_reduction_rv=True)
 
 # =============================================================================
 # SAVE TIME
@@ -2276,34 +2314,22 @@ if stage==52:
     except:
         sts.yarara_ca2_cleaned2(sub_dico='matching_diff')
         sts.yarara_activity_mhk(sub_dico='matching_diff',fit_model='amp')
+    sts.export_master_srf()
     mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',x_unit='years',predict='today')
     mag = sts.yarara_finch(proxy_name='MHK_cleaned',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!')
 
-
 if stage==53:
-    #sts.yarara_db_query()
-    #sts.yarara_check_rv_sys()
-    #sts.yarara_iron_lines(reference='snr')
-    #sts.yarara_iron_lines()
-    #sts.yarara_activity_index(sub_dico='matching_diff', continuum = 'linear')
-    #sts.yarara_atmos_xgb_spectroscopy()
+    mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',x_unit='years',predict='today')
+    sts.yarara_snaky(sub_dico='matching_diff')
+    sts.import_snaky()
 
-    sts.yarara_correct_continuum_absorption(model=None, T=None, g=None)
-    sts.yarara_ca2_cleaned2(sub_dico='matching_cosmics')
-    sts.yarara_activity_mhk(sub_dico='matching_cosmics',fit_model='amp')
-    mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!',predict='today')
-    #sts.yarara_check_rv_sys()
-
-    #harps_mask = sts.yarara_ccf(sub_dico='matching_diff', mask=sts.mask_harps, ccf_oversampling=1, plot=True, save=True, rv_range=None) 
-    #sts.yarara_statistic(sub_dico='matching_diff',ext_num='X',rv_label='YV0',ccf_mask='CCF_'+sts.mask_harps,match_drs_ylim=False)
-
-    #sts.yarara_statistic(sub_dico='matching_mad',ext_num='2',rv_label='YV1')
-    #sts.yarara_statistic(sub_dico='matching_empca',ext_num='3',rv_label='YV2')
-    
-    #sts.yarara_ID_card()
+    sts.yarara_ID_card()#ins='INS_MERGED')
+    sts.yarara_merge_ins_summary()
 
 if stage==54:
+    sts.yarara_atmos_xgb_spectroscopy()
     mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!',predict='today')
+    mag = sts.yarara_finch(proxy_name='MHK_cleaned',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!')
     sts.yarara_ID_card()
 
 
@@ -2373,6 +2399,7 @@ if stage==45:
 
 if stage==61:
     sts.yarara_activity_mhk(sub_dico='matching_cosmics',fit_model='amp')
+    sts.export_master_srf()
 
 if stage==62:
     for a,b in zip([1,2,5,3,5,2,4],[1,2,4,3,2,5,6]):
@@ -2572,6 +2599,10 @@ if stage==76:
     sts.yarara_CaII_ghost_analysis(drs_version=drs_version, force=Number)
     #myf.launch_os('python Ghost_analysis.py -s %s -i %s -f %.0f'%(sts.starname, sts.instrument, 1))
 
+if stage==84: 
+    sts.yarara_snaky(sub_dico='matching_diff', tag=Number)
+    sts.import_snaky()
+    sts.yarara_ID_card()
 
 if stage==82:
     sts.yarara_ccf(mask = 'kitcat_mask_'+sts.starname+'.p', 
@@ -2754,7 +2785,7 @@ if False:
                                       '5.54-R2.1':[60335.262371]})
 
     sts.keplerian_add_planets('TOI4499',
-                              list_par_kep=[[145.7191, 129.292, 0.35529, 295.548, 38.355, 55500, 'P'],
+                              list_par_kep=[[145.5041, 129.780, 0.35032, 297.509, 20.195, 55500, 'P'],
                                             [3.490212, 2.0, 0, 0, 296.046407, 55500, 'C'],
                                             [5.538772, 1.5, 0, 0, 95.551365, 55500, 'C'],
                                             ])
@@ -2924,10 +2955,10 @@ if False:
         ])
 
     d = sts.keplerian_add_planets('TOI1742',list_par_kep=[
-        [5000, 32.024, 0.3198, 354.974, 51.187, 55500, 'P'],
-        [21.269042, 2.069, 0.0, 0.0, 217.733102, 55500, 'P'],
-        [57.7070, 1.945, 0.0, 0.0, 91.30, 55500, 'P'],
-        [148.509, 1.833, 0.0, 0.0, 43.01, 55500, 'P'],
+        [2274.95, 22.091, 0.0, 0.0, 44.84, 55500, 'P'],
+        [21.269084, 2.107, 0.0, 0.0, 217.904775, 55500, 'P'],
+        [57.5266, 2.023, 0.0, 0.0, 6.20, 55500, 'P'],
+        [149.315, 2.066, 0.0, 0.0, 86.37, 55500, 'P'],
         ])
 
     sts.transit_add_model('TOI1742', {'21.2-R1.9':[60660.830697],
@@ -2949,6 +2980,15 @@ if False:
     d = sts.keplerian_add_planets('HD80653',list_par_kep=[
         [908.335, 180.849, 0.83928, 43.931, 111.410, 55500, 'P'],
         [0.719571, 3.273, 0.0, 0.0, 44.783611, 55500, 'P'],
+        ])
+
+    d = sts.keplerian_add_planets('HD4628',list_par_kep=[
+        [14.71611, 0.7665, 0.0, 0.0, 303.19, 55500, 'P'],
+        [26.4248, 0.4638, 0.0, 0.0, 240.90, 55500, 'C'],
+        ])
+
+    d = sts.keplerian_add_planets('HD128165',list_par_kep=[
+        [192.754, 0.9575, 0.0, 0.0, 215.796, 55500, 'P'],
         ])
 
     sts.keplerian_add_planets('TOI561',

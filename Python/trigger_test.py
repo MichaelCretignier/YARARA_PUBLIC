@@ -26,8 +26,9 @@ from astropy import units as u
 from colorama import Fore
 from tqdm import tqdm
 
-import my_classes as myc
 import my_functions as myf
+
+import my_classes as myc
 import my_rassine_tools as myr
 
 # =============================================================================

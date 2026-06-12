@@ -7,8 +7,21 @@ Created on Mon Oct 28 15:43:11 2019
 """
 
 import sys
+import os 
 
-sys.path.append('/Users/cretignier/Documents/GitHub/Rassine_public/')
+cwd = os.getcwd()
+root = '/'.join(cwd.split('/')[:-1])
+
+if root+'/Python/Rassine_public' not in sys.path:
+    sys.path.append(root+'/Python/Rassine_public')
+if root+'/Python/TACS' not in sys.path:
+    sys.path.append(root+'/Python/TACS') #Until TACS is pip installable
+if root+'/Python/FINCH' not in sys.path:
+    sys.path.append(root+'/Python/FINCH') #Until FINCH is pip installable
+if root+'/Python/SNAKY' not in sys.path:
+    sys.path.append(root+'/Python/SNAKY') #Until SNAKY is pip installable
+if '/Users/cretignier/Desktop/Market' not in sys.path:
+    sys.path.append('/Users/cretignier/Desktop/Market')
 
 import matplotlib
 
@@ -28,7 +41,7 @@ from astropy.io import fits
 from scipy.interpolate import interp1d
 from tqdm import tqdm
 
-import Finch as Finch
+import finch as Finch
 import my_classes as myc
 import my_functions as myf
 import my_rassine_tools as myr

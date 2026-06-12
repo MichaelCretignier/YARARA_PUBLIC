@@ -18,7 +18,14 @@ import sys
 cwd = os.getcwd()
 root = '/'.join(cwd.split('/')[:-1])
 
-sys.path.append(root+'/Python/Boo')
+if root+'/Python/Boo' not in sys.path:
+    sys.path.append(root+'/Python/Boo')
+if root+'/Python/TACS' not in sys.path:
+    sys.path.append(root+'/Python/TACS') #Until TACS is pip installable
+if root+'/Python/FINCH' not in sys.path:
+    sys.path.append(root+'/Python/FINCH') #Until FINCH is pip installable
+if root+'/Python/SNAKY' not in sys.path:
+    sys.path.append(root+'/Python/SNAKY') #Until SNAKY is pip installable
 
 # =============================================================================
 # Yet Another RAssine Related Arborescence (YARARA) 
@@ -59,12 +66,14 @@ from scipy.stats import rv_discrete as pdf_discrete
 
 import ardent as ard
 import calculate_RV_line_by_line3 as calculate_RV_line_by_line
-import Finch as Finch
 import my_classes as myc
 import my_functions as myf
 import my_variables as myv
 import Rassine_functions as ras
 import template_matching as tm
+import tacs
+import finch as Finch
+import src_snaky as Snaky
 
 try: 
     import rvmodel as rvm
@@ -82,8 +91,14 @@ try:
 except:
     warnings.filterwarnings('ignore', category=RuntimeWarning)
 
-yarara_v1_version = '3.1415'
-yarara_v2_version = '3.1415'
+__version_yv1__ = '3.14153'
+__version_yv2__ = '3.1415'
+
+print(Fore.GREEN+"""\n[INFO YARARA]
+[INFO USER] YARARA V1 version = """+__version_yv1__+""" 
+[INFO USER] YARARA V2 version = """+__version_yv2__+""" 
+[INFO USER] An issue or an upgrade? Contact me at:  michael.cretignier@physics.ox.ac.uk
+      """+Fore.RESET)
 
 # =============================================================================
 # PRODUCE THE DACE TABLE SUMMARIZING RV TIMESERIES
@@ -93,8 +108,6 @@ if True:#root.split('/')[1]=='Users':
     from tqdm import tqdm
 else:
     tqdm = myf.mytqdm
-
-
 
 def print_iter(verbose):
     if verbose==-1:
@@ -201,6 +214,12 @@ def change_path_yarara(path,product=None,star=None,instrument=None,directory=Non
     new_path = '/'.join(path_splitted)
     return new_path
 
+def clean_empty_dir():
+    directories = glob.glob(root+'/Yarara/*/data/s1d/*.*/')
+    for d in directories:
+        if not os.path.exists(d+'DACE_TABLE/Dace_extracted_table.csv'):
+            os.system('rm -rf '+d)
+
 def sun_model(match_x=False):
     tab = np.genfromtxt(root+'/Python/Material/Sun_model.txt')
     if type(match_x)==bool:
@@ -268,6 +287,57 @@ def yarara_produce_database_telluric(instrument,save=False):
         pickle.dump({'wave':wave,'flux_norm':final_master},open(root+'/Yarara/database/TELLURIC/%s_reference_spectrum.p'%(instrument),'wb'))
 
     return final_master
+
+def yarara_update_database_spectroscopy(wave_min=3900,wave_max=6700):
+    all_dir_yarara = list(np.sort(glob.glob(root+'/Yarara/*/data/s1d/*/WORKSPACE/Analyse_spectroscopy.p')))
+    all_dir_snaky = list(np.sort(glob.glob(root+'/Snaky/*/data/s1d/*/WORKSPACE/Analyse_spectroscopy.p')))
+    wave_grid = np.unique(np.round(np.arange(wave_min,wave_max+0.001,0.01),2))
+    
+    if not os.path.exists(root+'/Yarara/database/ATMOS/Master_spectra.npy'):
+        db = []
+        infos = pd.DataFrame(columns=["code", "star", "ins", "drs", "pipeline","teff", "logg", "feh", "mhk", "rhk"])
+    else:
+        db = list(np.load(root+'/Yarara/database/ATMOS/Master_spectra.npy'))
+        infos = pd.read_csv(root+'/Yarara/database/ATMOS/Master_spectra_infos.csv',index_col=0)
+
+    all_dir = all_dir_yarara + all_dir_snaky
+
+    c = 0
+    for f in tqdm(all_dir):
+        c+=1
+        file = pd.read_pickle(f)
+        instrument = f.split('/WORKSPACE')[0].split('/')[-1]
+        ins = instrument.split('_')[0]
+        drs = instrument.split('_')[-1]
+        star = f.split('/data')[0].split('/')[-1]
+        pipeline = f.split('/'+star)[0].split('/')[-1]
+        pipeline = pipeline.upper()
+        code = star+'_'+pipeline+'_'+instrument
+        if len(file):
+            loc = np.where(infos['code']==code)[0]
+            if len(loc):
+                loc = loc[0]
+                infos = infos.loc[infos['code']!=code].reset_index(drop=True)
+                db.pop(loc)
+                print(' [INFO] Entry updated for %s !'%(code))
+            teff = myf.get_info_lvl2(file,'Teff',pipeline)
+            logg = myf.get_info_lvl2(file,'Log_g',pipeline)
+            feh = myf.get_info_lvl2(file,'FeH',pipeline)
+            mhk = myf.get_info_lvl2(file,'MHK',pipeline)
+            rhk = myf.get_info_lvl2(file,'RHK',pipeline)
+            master = myc.tableXY(file['wave'],file['flux_corrected'],0*file['wave'])
+            master.interpolate(new_grid=wave_grid,fill_value=0,method='linear')
+            db.append(master.y*1e4)
+            infos.loc[-c] = [code,star,ins,drs,pipeline,teff,logg,feh,mhk,rhk]
+    db = np.round(db,0).astype('int')
+    infos = infos.reset_index(drop=True)
+
+    sorting = np.array(infos.sort_values(by='code').index)
+    db = db[sorting]
+    infos = infos.loc[sorting].reset_index(drop=True)
+
+    infos.to_csv(root+'/Yarara/database/ATMOS/Master_spectra_infos.csv')
+    np.save(root+'/Yarara/database/ATMOS/Master_spectra.npy',db.astype(np.int16))
 
 def yarara_produce_database_spectroscopy():
     myf.touch_dir(root+'/Yarara/database/ATMOS/')
@@ -341,6 +411,15 @@ def flat_star_info(star_info):
             new_dico[kw1+kw2] = value
     return new_dico
 
+def yarara_modify_db_starinfo(kw,entry):
+    files = glob.glob(root+'/Yarara/*/data/s1d/*/STAR_INFO/*.p')
+    for f in tqdm(files):
+        f2 = pd.read_pickle(f)
+        if entry is None:
+            del f2[kw]
+        else:
+            f2[kw] = entry
+        pickle.dump(f2,open(f,'wb'))
 
 def yarara_produce_database_star_info():
     
@@ -1050,6 +1129,9 @@ class spec_time_series(object):
         if not os.path.exists(self.dir_root+'CCF_MASK/'):
             os.system('mkdir '+self.dir_root+'CCF_MASK/')  
 
+        if not os.path.exists(self.dir_root+'WARNING/'):
+            os.system('mkdir '+self.dir_root+'WARNING/')  
+
         if not os.path.exists(self.dir_root+'PCA/'):
             os.system('mkdir '+self.dir_root+'PCA/')  
 
@@ -1116,12 +1198,16 @@ class spec_time_series(object):
                     'Vmicro':{'fixed':1.0},
                     'Vmacro':{'fixed':1.0},
                     'RHK':{'fixed':-5.00},
+                    'MHK':{'fixed':0.0},
                     'SG':{'fixed':0.70},
                     'Prot':{'fixed':25},
                     'Pmag':{'fixed':11},
+                    'Sini':{'fixed':1.0},
+                    'Inc':{'fixed':90},
                     'FWHM':{'fixed':6.0},
                     'Contrast':{'fixed':0.5},
                     'EW':{'fixed':0.0},
+                    'CCF_beta':{'fixed':2.0},
                     'CCF_delta':{'fixed':5},
                     'stellar_template':{'fixed':'MARCS_T5750_g4.5'},
                     'Contam_BERV':{'fixed':0},
@@ -1130,7 +1216,9 @@ class spec_time_series(object):
                     'FluxD':{'fixed':0.0},
                     'seasons_t0':{'fixed':0},
                     'seasons_t1':{'fixed':0},
-                    'RV_rms':{'fixed':0.00,'photon':999.99}
+                    'RV_rms':{'fixed':0.00,'photon':999.99},
+                    'SB1':{'fixed':0},
+                    'SB2':{'fixed':0}
                     }
 
             myf.pickle_dump(dico,open(self.dir_root+'STAR_INFO/Stellar_info_'+self.starname+'.p','wb'))
@@ -1200,7 +1288,7 @@ class spec_time_series(object):
 
     def gen_rand(self):
         return myc.tableXY(np.linspace(0,10,10),np.random.randn(10))
-        
+    
     def get_ram(self,frameinfo, word=''):
         self.ram.append([frameinfo.lineno, psutil.virtual_memory().percent, myf.conv_time([myf.today()])[2][0][11:], word, frameinfo.filename.split('/')[-1].split('.')[0]])
 
@@ -1650,6 +1738,44 @@ class spec_time_series(object):
         plt.xscale('log')
         plt.savefig(self.dir_root+'IMAGES/Mindex_RAW_extraction.png')
 
+    def import_sof(self):
+
+        tab = pd.read_csv(self.dir_root+'DACE_TABLE/Dace_extracted_table.csv', sep=',', index_col=0)
+        os.system('mkdir '+self.dir_root+'SOF/')
+        files = [t.split('reduced/')[1].replace('r.','').split('_S1D')[0] for t in np.array(tab['fileroot'])]
+        nights = list(tab['night'])
+        for n in np.unique(nights):
+            os.system('mkdir '+self.dir_root+'SOF/%s'%(n))
+
+        ins = self.instrument.split('_')[0][0:5] #to remove HARPS03 HARPS15
+        drs = self.instrument.split('_')[1]
+        sofs = [glob.glob('/projects/astro/%sNEWDRS/DRS-%s/sof/%s*.sof'%(ins,drs,f))[0] for f in files]
+
+        for n,s in zip(nights,sofs):
+            os.system('cp '+s+' '+self.dir_root+'SOF/%s/'%(n))
+
+
+    def yarara_sof_frozen(self, kw=['BLAZE_A','BLAZE_B','FSPECTRUM_A','FSPECTRUM_B','ORDER_PROFILE_A','ORDER_PROFILE_B','ORDER_TABLE_A','ORDER_TABLE_B']):
+        """to fix some calibration product to be the same on the dataset"""
+        files = np.sort(glob.glob(self.dir_root+'SOF/*/*.sof'))
+
+        with open(files[0], "r") as f:
+            lines_ref = f.readlines()
+        
+        for f2 in files[1:]:
+            with open(f2, "r") as f:
+                lines = f.readlines()
+
+            for k in kw:
+                loc = np.where(myf.string_contained_in(lines,k)[0])[0][0]
+                loc_ref = np.where(myf.string_contained_in(lines_ref,k)[0])[0][0]
+                lines[loc] = lines_ref[loc_ref]
+
+            print(lines[5])
+            
+            with open(f2, "w") as f:
+                f.writelines(lines)
+    
 
     def import_calib_products(self, num_min, num_max, path_calib='/projects/astro/HARPNNEWDRS/DRS-2.3.5/reduced/',contains_kw='',debug=False):
 
@@ -2172,7 +2298,7 @@ class spec_time_series(object):
         data_extract['berv'] /= 1000 
         data_extract['ccf_noise'] = data_extract['rv_err']  
         
-        return data_extract
+        return data_extract        
 
     def import_master_spectrum(self,correction_factor=False, srf=False):
         self.import_material()
@@ -2325,6 +2451,17 @@ class spec_time_series(object):
     # IMPORT SUMMARY TABLE
     # =============================================================================
     
+    def import_snaky(self, copy_info=True):
+        self.snaky_star_info = pd.read_pickle(self.dir_root.replace('Yarara','Snaky')+'STAR_INFO/Stellar_info_'+self.starname+'.p')  
+        if copy_info:
+            self.import_star_info()
+            for k in ['Rv_sys','Mstar','Rstar','Teff','Log_g','FeH','Vsini','RHK','MHK','stellar_template','SB1','SB2']:
+                try:
+                    self.star_info[k]['SNAKY'] = self.snaky_star_info[k]['SNAKY']
+                except:
+                    print(' [ERROR] %s not found'%(k))
+            self.update_star_info()
+
     def import_star_info(self):        
         #cannot implement ut load since should be load in all the case
         self.star_info = pd.read_pickle(self.dir_root+'STAR_INFO/Stellar_info_'+self.starname+'.p')  
@@ -2938,9 +3075,19 @@ class spec_time_series(object):
         file_test = self.table_params[file0]
         if 'planet_injected' in file_test.keys():
             par = file_test['planet_injected']
-            
+            t0 = par['t0']
+            del par['t0']
+            par_df = pd.DataFrame(par)
+            par_df = par_df.rename(columns={'amp':'k','amp_std':'k_std','period':'p','phase':'Tc','ecc':'e','peri':'peri'})
+            par_df['t0'] = t0
+            par['t0'] = t0
             jdb = np.array(self.table.jdb)
             jdb2 = np.linspace(np.min(jdb),np.max(jdb),10000)
+
+            self.planet_params = par
+            self.planet_params_df = par_df
+
+            print(par_df)
 
             rv = []
             rvi = np.zeros(len(jdb))
@@ -2948,20 +3095,23 @@ class spec_time_series(object):
             rv2 = []
             rvi2 = np.zeros(len(jdb2))
 
-            for k in range(len(par['amp'])):
-                amp,period,phi,t0 = par['amp'][k],par['period'][k],par['phase'][k],par['t0']
-                print(' Planet %.0f : %.1f, %.2f, %.0f'%(k+1,amp,period,phi))
-                rvj = amp*np.sin(2*np.pi*(jdb-t0)/period+phi*np.pi/180)
-                rvj2 = amp*np.sin(2*np.pi*(jdb2-t0)/period+phi*np.pi/180)
+            for i in range(len(par_df)):
+                k,k_std,p,phi,e,w,t0 = np.array(par_df.loc[i])
+                print('Keplerian model : K=%.2f m/s / P=%.2f days / ecc=%.2f / Tc=%.6f'%(k,p,e,phi))
+                planet = myc.tableXY(jdb,jdb*0,jdb*0)
+                planet2 = myc.tableXY(jdb2,jdb2*0,jdb2*0)
+                planet.evaluate_keplerian(par_df.loc[[i]])
+                planet2.evaluate_keplerian(par_df.loc[[i]])
+                rvj = planet.keplerian.y
+                rvj2 = planet2.keplerian.y
                 rvi += rvj
                 rvi2 += rvj2
-                rv.append(myc.tableXY(jdb,rvj,np.std(rvj)/10+0*rvj))
-                rv2.append(myc.tableXY(jdb2,rvj2,np.std(rvj2)/10+0*rvj2))
+                rv.append(myc.tableXY(jdb,rvj,rvj*0+0.10))
+                rv2.append(myc.tableXY(jdb2,rvj2,rvj2*0+0.10))
             
-            self.planet_params = par
             self.rv_planet_i = rv
             self.rv_planet_i_model = rv2
-            planet = myc.tableXY(jdb,rvi,np.std(rvi)/10+0*rvi)
+            planet = myc.tableXY(jdb,rvi,0*rvi+0.10)
             self.rv_planet = planet
 
     def import_rv_shift(self):
@@ -3185,7 +3335,7 @@ class spec_time_series(object):
     #     
     # =============================================================================
         
-    def yarara_db_query(self,starname=None):
+    def yarara_db_query(self,starname=None,save=True):
         self.import_star_info()
         star_info = self.star_info
         simbad_name = star_info['Simbad_name']['fixed']
@@ -3235,7 +3385,10 @@ class spec_time_series(object):
                         star_info['Rv_sys'][code] = np.round(float(entry['rv_sys'].values[0]),2)
             else:
                 print(' [INFO] Star missing from the database %s'%(sources))
-        myf.pickle_dump(star_info,open(self.dir_root+'STAR_INFO/Stellar_info_'+self.starname+'.p','wb'))
+        if save:
+            myf.pickle_dump(star_info,open(self.dir_root+'STAR_INFO/Stellar_info_'+self.starname+'.p','wb'))
+        else:
+            return star_info
 
     def yarara_simbad_delete(self,starname=None):
         table_simbad = myf.touch_pickle(root+'/Python/database/SIMBAD/table_stars.p') 
@@ -3588,22 +3741,22 @@ class spec_time_series(object):
     def yarara_star_info(self, 
             Rv_sys=None, simbad_name=None, magB=None, magV=None, magR=None, 
             BV=None, VR=None, Dist=None, sp_type=None, Mstar=None, Rstar=None, Vsini=None, Ruwe=None,
-            Vmicro=None, Vmacro=None, Teff=None, log_g=None, FeH=None, Age=None, Prot=None, Fwhm=None, RHK=None, SG=None,
-            Contrast=None, EW=None, CCF_delta=None, Pmag=None, stellar_template=None, 
+            Vmicro=None, Vmacro=None, Teff=None, log_g=None, FeH=None, Age=None, Prot=None, Fwhm=None, RHK=None, MHK=None, SG=None,
+            Contrast=None, EW=None, CCF_beta=None, CCF_delta=None, Pmag=None, stellar_template=None, 
             Contam_BERV=None, wave_min=None, wave_max=None, FluxD=None,
-            seasons_t0=None, seasons_t1=None, RV_rms=None):
+            seasons_t0=None, seasons_t1=None, RV_rms=None, SB2=None):
         
         kw = ['Rv_sys','Simbad_name','Sp_type','magB','magV','magR',
             'BV','VR','Dist_pc','Mstar','Rstar','Vsini','Ruwe','Age',
-            'Vmicro','Vmacro','Teff','Log_g','FeH','Prot','FWHM', 'RHK', 'SG',
-            'Contrast','EW','Pmag', 'stellar_template','CCF_delta',
-            'Contam_BERV','wave_min','wave_max','FluxD','seasons_t0','seasons_t1','RV_rms']
+            'Vmicro','Vmacro','Teff','Log_g','FeH','Prot','FWHM', 'RHK', 'MHK', 'SG',
+            'Contrast','EW','Pmag', 'stellar_template','CCF_beta','CCF_delta',
+            'Contam_BERV','wave_min','wave_max','FluxD','seasons_t0','seasons_t1','RV_rms','SB2']
         
         val = [Rv_sys, simbad_name, sp_type, magB, magV, magR, 
             BV, VR, Dist, Mstar, Rstar, Vsini, Ruwe, Age,
-            Vmicro, Vmacro, Teff, log_g, FeH, Prot, Fwhm, RHK, SG,
-            Contrast, EW, Pmag, stellar_template, CCF_delta, 
-            Contam_BERV,wave_min,wave_max,FluxD,seasons_t0,seasons_t1,RV_rms]
+            Vmicro, Vmacro, Teff, log_g, FeH, Prot, Fwhm, RHK, MHK, SG,
+            Contrast, EW, Pmag, stellar_template, CCF_beta, CCF_delta, 
+            Contam_BERV,wave_min,wave_max,FluxD,seasons_t0,seasons_t1,RV_rms,SB2]
 
         self.import_star_info()
         self.import_table()
@@ -3675,6 +3828,7 @@ class spec_time_series(object):
 
         med_rv = np.nanmedian(rvs)
         rvs -= med_rv
+        rvs[abs(rvs)>10*1000] = 0
 
         new_ccf = []
         for j in range(len(ccfs.T)):
@@ -4237,12 +4391,12 @@ class spec_time_series(object):
         self.import_table()
         self.import_info_reduction()
         info = self.info_reduction
-        info['pipeline']['version_yv1'] = yarara_v1_version
-        info['pipeline']['version_yv2'] = yarara_v2_version
+        info['pipeline']['version_yv1'] = __version_yv1__
+        info['pipeline']['version_yv2'] = __version_yv2__
         info['jdb'] = np.array(self.table['jdb'])
         myf.pickle_dump(info,open(self.dir_root+'REDUCTION_INFO/Info_reduction.p','wb'))
-        print(' [INFO] YARARA YV1 v.%s'%(yarara_v1_version))
-        print(' [INFO] YARARA YV2 v.%s'%(yarara_v2_version))
+        print(' [INFO] YARARA YV1 v.%s'%(__version_yv1__))
+        print(' [INFO] YARARA YV2 v.%s'%(__version_yv2__))
 
     def yarara_add_step_dico(self, sub_dico, step, sub_dico_used=None, chain=False, from_product='s1d'):
         """Add the step kw for the dico chain, if chain is set to True numbered the full chain"""
@@ -4735,15 +4889,83 @@ class spec_time_series(object):
         if return_ylim:
             return output
 
+    def yarara_final_rv_plot(self, comp_kep=[0.1, 365.25, 0.7, 'r'], yv1=True, yv2=True):
+        
+        plt.close('Statistic_RV_FINAL')
+
+        yv0 = self.yarara_statistic(
+            sub_dico = 'matching_diff',
+            ext_num = 'FINAL',
+            rv_label = 'DRS',
+            alpha = 0.00,
+            comp_kep = comp_kep,
+            ccf_mask = 'CCF_'+self.mask_harps,
+            match_drs_ylim = False,
+            tag = 'RV_FINAL',
+            figname = 'Statistic_RV_FINAL',
+            return_rv = True)
+
+        ax = plt.gca()
+        ylim = ax.get_ylim()
+        xlim = ax.get_xlim()
+        rms = myf.mad(yv0.y[yv0.mask_qc])
+        yticks = ax.get_yticks()[1:-1]
+        offset = -8*rms
+        plt.text(xlim[0]+(xlim[1]-xlim[0])*0.96,0,'DRS:\n%.2f m/s'%(rms),fontsize=8,ha='left',va='center')
+
+        if yv1:
+            yv1 = self.yarara_statistic(
+                sub_dico = 'matching_mad',
+                ext_num = 'FINAL',
+                rv_label = 'DRS',
+                alpha = 0.00,
+                comp_kep = comp_kep,
+                yoffset = offset,
+                ccf_mask = 'kitcat',
+                match_drs_ylim = False,
+                tag = 'RV_FINAL',
+                figname = 'Statistic_RV_FINAL',
+                return_rv = True)
+            rms1 = myf.mad(yv1.y[yv1.mask_qc])
+            plt.text(xlim[0]+(xlim[1]-xlim[0])*0.96,offset,'YV1:\n%.2f m/s'%(rms1),fontsize=8,ha='left',va='center')
+            offset += -8*rms
+
+        if yv2:
+            yv2 = self.yarara_statistic(
+                sub_dico = 'matching_empca',
+                ext_num = 'FINAL',
+                rv_label = 'DRS',
+                alpha = 0.00,
+                comp_kep = comp_kep,
+                yoffset = offset,
+                ccf_mask = 'kitcat',
+                match_drs_ylim = False,
+                tag = 'RV_FINAL',
+                figname = 'Statistic_RV_FINAL',
+                return_rv = True)
+            rms2 = myf.mad(yv2.y[yv2.mask_qc])
+            plt.text(xlim[0]+(xlim[1]-xlim[0])*0.96,offset,'YV2:\n%.2f m/s'%(rms2),fontsize=8,ha='left',va='center')
+
+        plt.yticks(yticks)
+
+        plt.savefig(self.dir_root+'IMAGES/Statistic_RV_FINAL.pdf')
+
+
     def yarara_statistic(self,
                          ccf_mask='kitcat',
                          sub_dico='matching_mad',
                          match_drs_ylim=True,
+                         return_rv=False,
                          ext_num='2',
-                         product='s1d', 
+                         product='s1d',
+                         yoffset=0, 
+                         alpha=0.25,
                          rv_label='',
+                         comp_kep=[0.00,365.25,0.0,'r'],
                          jdb_min=None,
-                         jdb_max=None):
+                         jdb_max=None,
+                         tag = '',
+                         figname=None):
         
         if ccf_mask is None:
             ccf_mask = self.mask_harps
@@ -4762,7 +4984,6 @@ class spec_time_series(object):
         else:
             ymin = None; ymax = None
 
-        tag = ''
         jdb = np.array(self.table.jdb)
         if jdb_min is None:
             jdb_min = np.min(jdb)-1
@@ -4798,7 +5019,7 @@ class spec_time_series(object):
         vec.detrend_poly.rms_w()
         vec.night_stack()
         
-        plt.figure(figsize=(15,6))
+        plt.figure(figname,figsize=(15,6))
         vec.x%=self.modulo_time
         vec.x-=self.jdb_t0
 
@@ -4806,11 +5027,14 @@ class spec_time_series(object):
         vec.detrend_poly.x-=self.jdb_t0
 
         mask_flag = ~(np.array(table.flag).astype('bool'))
-        vec.detrend_poly.plot(color='gray',alpha=0.25,capsize=0,label='rms2 : %.2f m/s'%(vec.detrend_poly.rms),species=species)
-        vec.plot(color='k',capsize=0,label='rms : %.2f m/s'%(vec.rms),fmt='o',mask=mask_flag)
+        vec.detrend_poly.plot(color='gray',alpha=alpha,capsize=0,label='rms2 : %.2f m/s'%(vec.detrend_poly.rms),species=species,offset=yoffset)
+        vec.plot(color='k',capsize=0,label='rms : %.2f m/s'%(vec.rms),fmt='o',mask=mask_flag,offset=yoffset)
         if np.sum(~mask_flag):
-            vec.plot(color='k',capsize=0,label='rms : %.2f m/s'%(vec.rms),fmt='x',mask=~mask_flag)
+            vec.plot(color='k',capsize=0,label='rms : %.2f m/s'%(vec.rms),fmt='x',mask=~mask_flag,offset=yoffset)
 
+        jdb_model = np.arange(np.min(vec.x),np.max(vec.x),0.1)
+        kep_model = np.sin(2*np.pi*jdb_model/comp_kep[1])*comp_kep[0]
+        plt.plot(jdb_model,kep_model+yoffset,color=comp_kep[-1],ls='-',alpha=comp_kep[2])
 
         plt.xlabel(r'Time BJD [days]',fontsize=16)
         plt.ylabel(r'RV %s [m/s]'%(rv_label),fontsize=16)
@@ -4841,6 +5065,9 @@ class spec_time_series(object):
             Kmin = myf.Amp_kurtosis_limit(sig=np.std(vec.detrend_poly.y),N=len(vec.x),Plot=True,color='k')
             plt.grid(which='both')
             plt.savefig(self.dir_root+'IMAGES/Statistic_RV_limit%s.pdf'%(ext_num))
+        
+        if return_rv:
+            return vec
 
     # =============================================================================
     #     IMPORT DACE KEPLERIAN MODEL
@@ -4992,6 +5219,9 @@ class spec_time_series(object):
             components = components[:,mask_flag]
             add_back = np.sum(components[np.array(table_kep['status']=='P')],axis=0) #inject back signal prefitted
             vec.y = vec.y + add_back
+            status = np.array(table_kep[['p','status']])
+        else:
+            status = np.array([])
 
         if fit_from!='raw': 
             if np.shape(components)[1]!=0:
@@ -5072,7 +5302,16 @@ class spec_time_series(object):
         if (len(table_kep)!=0)&(fit_from!='raw'):
             table_kep = table_kep.sort_values(by='p')
             vec.planet_fitted = pd.concat([table_kep,vec.planet_fitted])
-            
+
+        if len(status)!=0:
+            new_status = np.array(['N']*len(vec.planet_fitted))
+            if len(vec.planet_fitted)!=0:
+                match = myf.match_nearest(np.array(vec.planet_fitted['p']),status[:,0].astype('float'))
+                new_status[match[:,0].astype('int')] = status[match[:,1].astype('int')][:,1]
+            vec.planet_fitted['status'] = new_status
+        else:
+            vec.planet_fitted['status'] = 'N'
+        
         if len(vec.planet_fitted):
             vec.planet_fitted.index = ['planet %.0f'%(pi) for pi in np.arange(1,1+len(vec.planet_fitted))]
 
@@ -5218,6 +5457,7 @@ class spec_time_series(object):
         fold1.x += 0.25+0.5/8. ; fold2.x += 0.25+0.5/8. 
         fold1.x %= 1 ; fold2.x %= 1
         bins,phase_center,nbs = myf.ndim_binning(array=[fold1.x],bins=[np.linspace(0,1,9)],Plot=False)
+        phase_center = phase_center[:,:-1]
         phase_center = np.ravel(phase_center)-0.5/8
 
         fold2.x -= 0.5/8
@@ -6489,46 +6729,95 @@ class spec_time_series(object):
 
         return text_ncomm
 
+    def yarara_snaky(self, sub_dico='matching_diff'):
+        myf.launch_os('python snaky_trigger.py -s %s -i %s -S %s -b 1 -e 14'%(self.starname, self.instrument, sub_dico))
 
-    def yarara_ardent(self, NlocalCPU=1, integration_time = 10, dt = 0.01/365.25, force_reduction_stab = True, force_reduction_rv = True):
+    def yarara_ardent(self, NlocalCPU=1, integration_time = 10, dt = 0.01/365.25, force_reduction_stab = True, force_reduction_rv = True, keplerian=None, Ms=None, rv_tableXY=None):
+        """integration time in kyr, dt in yr, keplerian is the usual keplerian table, rv_tableXY if RV detection limit needed """
+        
+        myf.print_box('\n---- RECIPE : ARDENT N-BODY STABILITY ----\n')
+        print(' [INFO] Number of CPU used = %.0f'%(NlocalCPU))
+
         star = self.starname
         root = self.dir_root
         output_directory = root+'/DETECTION_LIMIT/'
 
-        starinfo = pd.read_pickle(root+'/STAR_INFO/Stellar_info_'+star+'.p')
-        keplerian = pd.read_pickle(root+'/KEPLERIAN/table_keplerians.p')
-        data = pd.read_csv(root+'/KEPLERIAN/RV_residual_YV2.csv',index_col=0)
+        if Ms is None:
+            starinfo = pd.read_pickle(root+'/STAR_INFO/Stellar_info_'+star+'.p')
+            Ms = starinfo['Mstar']['YARARA']
+        if keplerian is None:
+            keplerian = pd.read_pickle(root+'/KEPLERIAN/table_keplerians.p')
+        
+        if os.path.exists(root+'/KEPLERIAN/Planets_fitted_table_iter.p'):
+            model_YV2 = pd.read_pickle(root+'/KEPLERIAN/Planets_fitted_table_iter.p')['yarara_empca']
+            model_YV2 = model_YV2.loc[model_YV2['status']!='N']
+        else:
+            model_YV2 = pd.DataFrame(np.array([0]*8)[:,np.newaxis].T,columns=['p', 'k', 'e', 'peri', 'long', 't0', 'phi', 'mass'],index=['planet 1'])
 
-        vec = ard.ARD_tableXY(
-            data.loc[data['qc'].astype('bool'),'jdb'].values, 
-            data.loc[data['qc'].astype('bool'),'rv'].values, 
-            data.loc[data['qc'].astype('bool'),'rv_std'].values)
+        no_rv = False
+        if rv_tableXY==False:
+            no_rv = True
+            rv_tableXY = myc.tableXY(np.linspace(0,3000,100),np.random.randn(100))         
 
-        vec.ARD_AddStar(mass=starinfo['Mstar']['YARARA'],starname=star)  
-        vec.ARD_Set_output_dir(output_directory)  
-            
-        if len(keplerian):
-            keplerian = keplerian.sort_values(by='p')
-            for line in keplerian.index:
-                p, k, e, omega, mean_long, m = keplerian.loc[line][['p','k','e','peri','long','mass']].astype('float')
-                vec.ARD_AddPlanets(p=p, k=k, e=e, omega=omega, asc_node = 0.0, mean_long=mean_long, inc=90.0, mass=m) #set the planets
-            vec.ARD_PlotPlanets(new=True)
+        dico = {}
 
-        vec.ARD_DetectionLimitRV_auto(fap_level = 0.01, force_reduction = force_reduction_rv) 
+        if rv_tableXY is None:
 
-        vec.ARD_DetectionLimitStab(
-            NlocalCPU = NlocalCPU,
-            integration_time = integration_time, #kyr
-            dt = dt,      #years
-            Nphases = 1, 
-            min_dist = 1, 
-            max_dist = 5, 
-            Noutputs = 20000, 
-            force_reduction=force_reduction_stab, 
-            GR=1)
+            data = pd.read_csv(root+'/KEPLERIAN/'+star+'_yarara_v2_timeseries.rdb',sep='\t',skiprows=[1])
+            #qc = np.array(pd.read_csv(root+'/KEPLERIAN/RV_residual_YV2.csv',index_col=0)['qc']).astype('bool')
+            qc = np.ones(len(data)).astype('bool')
+            x = data.loc[qc,'jdb'].values
+            y = data.loc[qc,'vrad'].values
+            yerr = data.loc[qc,'svrad'].values
+            rv_tableXY = myc.tableXY(x,y,yerr)
+            rv_tableXY.substract_keplerian(model_YV2,replace=True)
+            rv_tableXY.substract_polyfit(2,replace=True)
 
-        vec.ARD_Plot_StabDL()
-        vec.ARD_FinalPlot()
+            drs = pd.read_csv(root+'/KEPLERIAN/'+star+'_yarara_drs_timeseries.rdb',sep='\t',skiprows=[1])
+            rv_drs = myc.tableXY(np.array(drs['jdb']).astype('float'),np.array(drs['vrad']).astype('float'),np.array(drs['svrad']).astype('float'))
+            rv_drs.substract_keplerian(model_YV2,replace=True)
+            rv_drs.yerr += np.median(rv_tableXY.yerr) - np.median(rv_drs.yerr)
+            rv_drs.substract_polyfit(2,replace=True)
+
+            dico['_DRS'] = rv_drs
+            dico['_YV2'] = rv_tableXY
+        else:
+            if not no_rv:
+                dico[''] = rv_tableXY
+
+        for d in dico.keys():
+            rv_XY = dico[d]
+
+            vec = ard.ARD_tableXY(rv_XY.x,rv_XY.y,rv_XY.yerr) 
+            vec.ARD_AddStar(mass=Ms,starname=star)  
+            vec.ARD_Set_output_dir(output_directory)  
+            vec.fig_tagname = d
+
+            if len(keplerian):
+                keplerian = keplerian.sort_values(by='p')
+                for line in keplerian.index:
+                    p, k, e, omega, mean_long, m = keplerian.loc[line][['p','k','e','peri','long','mass']].astype('float')
+                    vec.ARD_AddPlanets(p=p, k=k, e=e, omega=omega, asc_node = 0.0, mean_long=mean_long, inc=90.0, mass=m) #set the planets
+                vec.ARD_PlotPlanets(new=True)
+
+            if not no_rv:
+                vec.ARD_DetectionLimitRV_auto(fap_level = 0.01, force_reduction = force_reduction_rv) 
+
+            if d!='_DRS':
+                vec.ARD_DetectionLimitStab(
+                    NlocalCPU = NlocalCPU,
+                    integration_time = integration_time, #kyr
+                    dt = dt,      #years
+                    Nphases = 1, 
+                    min_dist = 1, 
+                    max_dist = 5, 
+                    Noutputs = 20000, 
+                    force_reduction=force_reduction_stab, 
+                    GR=1)
+
+                vec.ARD_Plot_StabDL()
+                vec.ARD_FinalPlot()
+        vec.ARD_PlotKM_limit(output_files=None)
     
     def simu_detection_limit(self, rv, rv_ref = None, add_noise = 0.0, degree_detrending=2,
                         nb_phase = 36, nb_perm=1, ofac=3, fap = 0.99,
@@ -7451,16 +7740,16 @@ class spec_time_series(object):
         mean_vrad -= np.nanmedian(mean_vrad)
                         
         if len(files)!=len(group):
-            print('Matching of DACE and YARARA table failed.')                    
+            print(Fore.YELLOW+'\n [WARNING] Matching of DACE and YARARA table failed. This is a non-usual behaviour, check the issue.'+Fore.RESET)                    
+            dico = pd.DataFrame({'rv_dace':np.zeros(len(files)),'rv_dace_std':np.zeros(len(files)),'drift_used':np.zeros(len(files))})
         else:                    
             dace = myc.tableXY(mean_jdb,mean_vrad,mean_svrad)
             plt.figure()
             dace.plot()
             dico = pd.DataFrame({'rv_dace':mean_vrad,'rv_dace_std':mean_svrad,'drift_used':mean_drift})
-            self.yarara_obs_info(kw=dico)
-            self.yarara_analyse_summary() 
-            self.import_table()
-
+        self.yarara_obs_info(kw=dico)
+        self.yarara_analyse_summary() 
+        self.import_table()
 
     def yarara_get_seasons(self, Plot=False, airmass_max=1.5, year0=2021, ins=None):
         self.import_star_info()
@@ -7499,8 +7788,7 @@ class spec_time_series(object):
             all_t0 = []
             all_t1 = []
             for air_max in [1.50,1.75,2.00,airmass_max]:
-                self.debug = airmass,air_max
-                pouet
+                #self.debug = airmass,air_max
                 v,borders = myf.clustering(airmass<air_max,0.5,0.5)
                 if len(borders)<2:
                     t0=np.nan
@@ -7546,6 +7834,17 @@ class spec_time_series(object):
         
         self.update_star_info()
 
+    def yarara_get_all_seasons(self,airmass_max=1.5):
+        self.import_star_info()
+        ra = myf.sexagesimal_to_decimal(self.star_info['Ra']['fixed'])*360/24
+        dec = myf.sexagesimal_to_decimal(self.star_info['Dec']['fixed'])
+        plt.figure(figsize=(15,8))
+        for n,ins in enumerate(['HARPN','HARPS','NEID','ESPRESSO','KPF','SOPHIE']):
+            star = tacs.tcs(sun_elevation=-18, instrument=ins)
+            star.set_star(ra=ra,dec=dec) # change for a DEC vs RA input
+            plt.subplot(2,3,n+1) ; star.compute_nights(airmass_max=airmass_max, weather=False, plot=True) ; plt.title(ins)
+        plt.subplots_adjust(left=0.05,right=0.96,hspace=0.30,top=0.95)
+        plt.savefig(self.dir_root+'IMAGES/Seasons_observability_all_ins.pdf')
 
     def yarara_simulate_sampling(self,jdb_min=None,jdb_max=None,dstep=1,season_gap=True,random_hour=True):
         try:
@@ -8206,7 +8505,6 @@ class spec_time_series(object):
         if supress_outliers:
             print('\n [INFO] Those spectra will be deleted')
             self.supress_time_spectra(liste=outliers_snr,comment_line='snr_anomaly',supress=False)
-
         
     def yarara_transit_properties(self):
         self.import_table()
@@ -8845,17 +9143,69 @@ class spec_time_series(object):
         RV_sys = np.round(np.median(RV),2)
         print(' [INFO] Rough RV_sys estimation = %.2f km/s'%(RV_sys))
 
+        self.yarara_star_info(Rv_sys=['APPROX',np.round(RV_sys,2)])
+
         #file_test = myc.tableXY(wave,flux[0],0*wave)
         #mask = np.genfromtxt(root+'/Python/MASK_CCF/A0.txt')
         #file_test.ccf(mask, rv_range=100,rv_sys=RV_sys*1000)
 
         return RV_sys                
 
+    def yarara_check_rv_sys_wrapper(self):
+        
+        save = []
+        for fwhm in [6,10,20,50,100,200][::-1]:
+            self.yarara_star_info(Fwhm=['fixed',np.round(fwhm,2)])
+            sinfo2 = self.yarara_check_rv_sys()
+            self.import_star_info()
+            sinfo = self.star_info
+            if sinfo['FWHM']['fixed']>500:
+                save.append([fwhm,-999,-999,-999,sinfo['Rv_sys']['APPROX']])
+            else:
+                save.append([fwhm,sinfo['FWHM']['fixed'],sinfo2[2],sinfo['Rv_sys']['fixed'],sinfo2[5],sinfo['Rv_sys']['APPROX']])
+        save = np.array(save)
+        plt.close('all')
 
-    def yarara_check_rv_sys(self):
+        print(' [INFO] Table summary FWHM | RV_SYS \n')
+        save[save[:,3]==save[:,5],2] = -999
+        save[save[:,4]<0.70,3] = -998
+
+        validated = (save[:,3]>-900)
+        if sum(validated)==0:
+            index = np.arange(len(save))[save[:,3]!=-999]
+            selected = index[np.argsort(save[index,4])[-1]]
+            validated[selected] = True
+            rvsys_backup[~validated] = -999
+            save[:,3] = rvsys_backup
+        kept = save[validated]
+
+        summary = pd.DataFrame(save,columns=['RVRANGE','FWHM','CT','RV','RCORR','RV_APPROX'])
+        summary['!'] = ''
+        if np.max(kept[:,2])>0.01: 
+            fwhm1 = kept[np.argmin(abs(kept[:,3]-kept[:,5])),1]
+            loc = np.argmin(abs(kept[:,0]-fwhm1))
+        else: #if CT < 1% likely fast rotating stars and RV not reliable
+            loc = np.argmax(kept[:,2])
+        fwhm = save[loc,1]
+        old_rv_sys = self.star_info['Rv_sys']['APPROX']
+        rv_sys = save[loc,3]
+        summary.loc[loc,'!'] = '<--'
+        print(summary)
+        print('\n [INFO] Best FWHM detected is %.2f km/s \n'%(fwhm))
+        self.yarara_star_info(Fwhm=['fixed',np.round(fwhm,2)])
+        self.yarara_star_info(Rv_sys=['APPROX',np.round(rv_sys,2)]) #temporary modified for the method
+        sinfo = self.yarara_check_rv_sys()
+        self.yarara_star_info(Rv_sys=['APPROX',old_rv_sys])
+
+        if self.fwhm<50:
+            self.yarara_check_fwhm()
+
+    def yarara_check_rv_sys(self,num=None):
         self.import_star_info()
         self.import_table()
-        file_test = self.spectrum(num=np.argmax(self.table.snr),norm=True)
+        if num is None:
+            num = np.argmax(self.table.snr)
+        file_test = self.spectrum(num=num,norm=True)
         
         rv_sys2 = self.import_spectrum(num=0)['parameters']['RV_sys']
         rv_sys1 = self.star_info['Rv_sys']['fixed']
@@ -8867,12 +9217,12 @@ class spec_time_series(object):
         mask = np.genfromtxt(root+'/Python/MASK_CCF/Magicat.txt')
         mask = np.array([0.5*(mask[:,0]+mask[:,1]),mask[:,2]]).T
         
-        rv_range = [15,self.star_info['FWHM']['fixed']][int(self.star_info['FWHM']['fixed']>15)]
-        if self.star_info['Sp_type']['fixed'][0]=='F':
-            #rv_range=45
-            rv_range=rv_range
+        fwhm = self.star_info['FWHM']['fixed']
+        rv_range = [15,fwhm][int(fwhm>15)]
+        #if self.star_info['Sp_type']['fixed'][0]=='F':
+        #    rv_range=45
 
-        rv_sys_fit = self.yarara_rough_rv_sys()*1000 # Update 28.08.24
+        rv_sys_fit = self.star_info['Rv_sys']['APPROX']*1000 # Update 28.08.24
         rv_sys_est1 = rv_sys_fit/1000
         if abs(rv_sys_est1)>300:
             print(Fore.YELLOW + '\n [WARNING] RV sys (%.1f km/s) larger than 300 km/s!'%(rv_sys_est1) + Fore.RESET)
@@ -8882,9 +9232,9 @@ class spec_time_series(object):
         rv_sys_fit += file_test.ccf_params['cen'].value
         
         rv_sys_fit = np.round(rv_sys_fit/1000,2)
-        contrast_fit = 100*(abs(file_test.ccf_params['amp'].value))
 
-        self.fwhm = file_test.ccf_params['wid'].value/1000*2.355
+        self.fwhm = np.min([100,file_test.ccf_params['wid'].value/1000*2.355])
+
         self.yarara_star_info(Fwhm=['MAGICAT',np.round(self.fwhm,2)])
         print('\n [INFO] FWHM value fitted as %.2f kms'%(self.fwhm))
 
@@ -8898,14 +9248,15 @@ class spec_time_series(object):
             if abs(rv_sys_est1)<300:
                 print(' [INFO] Second attempt to fit a CCF with standard HARPS DRS mask')
                 mask = np.genfromtxt(root+'/Python/MASK_CCF/%s.txt'%(self.mask_harps))
-                mask = np.array([0.5*(mask[:,0]+mask[:,1]),mask[:,2]]).T   
+                mask = np.array([0.5*(mask[:,0]+mask[:,1]),mask[:,2]]).T 
                 file_test.ccf(mask, weighted=True, rv_range=rv_range*1.5,rv_sys=rv_sys_est1*1000)
                 rv_sys_fit = rv_sys_est1*1000 + file_test.ccf_params['cen'].value
                 rv_sys_fit = np.round(rv_sys_fit/1000,2)
                 rv_sys_est3 = rv_sys_fit
-                print('\n [INFO] %.1f km/s | %.1f km/s | %.1f km/s'%(rv_sys_est1,rv_sys_est2,rv_sys_est3))
-                if (abs(rv_sys_est1-rv_sys_est3)/abs(rv_sys_est3)*100)>20:
-                    if (abs(rv_sys_est2-rv_sys_est3)/abs(rv_sys_est3)*100)<20:
+                self.fwhm = file_test.ccf_params['wid'].value/1000*2.355
+                print('\n [INFO] %.1f km/s | %.1f km/s | %.1f km/s for FWHM = %.1f'%(rv_sys_est1,rv_sys_est2,rv_sys_est3,self.fwhm))
+                if (abs(rv_sys_est1-rv_sys_est3)/self.fwhm*100)>20:
+                    if (abs(rv_sys_est2-rv_sys_est3)/self.fwhm*100)<20:
                         rv_sys_fit = rv_sys_est3
                     else:
                         rv_sys_fit = rv_sys_est1
@@ -8919,16 +9270,20 @@ class spec_time_series(object):
         if warning:
             self.fwhm = 15 # generic value 
 
-        if self.fwhm>100:
-            self.fwhm=100
-
         if warning:
-            print('\n [INFO] FWHM value fixed to %.2f kms'%(self.fwhm))
+            print(Fore.YELLOW +'\n [WARNING] FWHM value fixed to %.2f kms'%(self.fwhm) + Fore.RESET)
         else:
             self.fwhm = file_test.ccf_params['wid'].value/1000*2.355
             print('\n [INFO] FWHM value fitted as %.2f kms'%(self.fwhm))
 
+        self.yarara_star_info(Fwhm=['fixed',np.round(self.fwhm,2)])
         self.yarara_star_info(Fwhm=['YARARA',np.round(self.fwhm,2)])
+        self.yarara_star_info(CCF_beta=['YARARA',np.round(file_test.params_beta,2)])
+
+        contrast_fit = 100*(abs(file_test.ccf_params['amp'].value))
+        fwhm = np.round(self.fwhm,2)
+        ccf_beta = np.round(file_test.params_beta,2)
+        contrast = np.round(contrast_fit/100,3)
 
         y_min = 1-2*contrast_fit/100
         if y_min<0:
@@ -8939,7 +9294,14 @@ class spec_time_series(object):
         self.yarara_star_info(Rv_sys=['YARARA',np.round(rv_sys_fit,2)])
         
         plt.savefig(self.dir_root+'IMAGES/RV_sys_fitting.pdf')
-        
+        SB1 = 0
+        if file_test.warning_multipeak==1:
+            SB1 = 1
+            self.yarara_star_info(SB2=['fixed',1])
+            plt.savefig(self.dir_root+'WARNING/WARNING_RV_sys_fitting.pdf')
+        else:
+            self.yarara_star_info(SB2=['fixed',0])
+
         if criterion&(abs(rv_sys2-rv_sys1)>0.5):
             print(Fore.YELLOW + ' [WARNING] RV_sys incompatible between star_info (%.1f) and RASSINE output (%.1f)'%(rv_sys1,rv_sys2) + Fore.RESET)
 
@@ -8947,9 +9309,14 @@ class spec_time_series(object):
             self.yarara_star_info(Rv_sys=['fixed',rv_sys_fit])
             self.yarara_star_info(Contrast=['fixed',np.round(contrast_fit/100,3)])
             self.yarara_obs_info(kw=['RV_sys',rv_sys_fit])
+            ccf = pd.DataFrame(np.array([file_test.ccf_profile.x/1000,file_test.ccf_profile.y]).T,columns=['vrad','ccf'])
+            ccf.to_csv(self.dir_root+'STAR_INFO/CCF_RV_SYS.csv')
         else:
             print(' [INFO] Both RV_sys match : star info (%.2f) & RASSINE output (%.2f) kms'%(rv_sys1,rv_sys2))
             
+        output = (fwhm,rv_sys_fit,contrast,ccf_beta,SB1,np.round(file_test.ccf_Rcorr,2),ccf)
+        return output
+
     def yarara_check_fwhm(self,delta_window=5):
         
         mask = np.genfromtxt(root+'/Python/MASK_CCF/Magicat.txt')
@@ -8972,17 +9339,19 @@ class spec_time_series(object):
                             display_ccf=True)
                         
             new_fwhm = np.nanmedian(output['fwhm'].y)
-            if (new_fwhm>100)|(new_fwhm<3):
+            if (new_fwhm>250)|(new_fwhm<3):
                 self.warning_rv_borders = True
             
             warning_rv_borders = self.warning_rv_borders
             if iteration==4:
-                warning_rv_borders = True
+                warning_rv_borders = False
                 new_fwhm = 6 
                 print(Fore.YELLOW + ' [WARNING] The algorithm does not found a proper FWHM' + Fore.RESET)
 
             self.fwhm = np.round(new_fwhm,1)
-
+            if self.fwhm>250:
+                self.fwhm = 250
+            
         self.yarara_star_info(Fwhm=['YARARA',np.round(self.fwhm,2)])
         
         print('\n [INFO] FWHM measured as %.1f kms'%(self.fwhm))
@@ -10652,6 +11021,25 @@ class spec_time_series(object):
     # EXTRACT BERV AT A SPECIFIC TIME
     # =============================================================================
 
+    def yarara_venting_YVA(self):
+        print(' [INFO] Venting YVA continuum in RASSINE_Stacked*.p, wait...')
+        self.import_table()
+        tab = self.table
+        continuum_mad = np.load(self.dir_root+'WORKSPACE/CONTINUUM/Continuum_matching_mad.npy')
+        if os.path.exists(self.dir_root+'CORRECTION_MAP/map_matching_activity.npy'):
+            activity_map = np.load(self.dir_root+'CORRECTION_MAP/map_matching_activity.npy')
+        else:
+            activity_map = 0*continuum_mad
+        for n,file in enumerate(self.table['filename']):
+            f = pd.read_pickle(file)
+            flux_corrected = f['flux']/continuum_mad[n]+activity_map[n]
+            new_continuum = f['flux']/flux_corrected
+            mask = (flux_corrected<=0)|(flux_corrected>10)
+            new_continuum[mask] = f['matching_diff']['continuum_linear'][mask]
+            f['matching_instrument'] = {'continuum_linear':new_continuum}
+            pickle.dump(f,open(file,'wb'))
+        print(' [INFO] Venting YVA done!')
+
     def yarara_get_berv_value(self, time_value, Draw=False, new=True, light_graphic=False, save_fig=True):
         """Return the berv value for a given jdb date"""
         
@@ -12198,7 +12586,7 @@ class spec_time_series(object):
         
         if bin_length==1:
             final_count = len(np.unique(all_tables['valid']['night']))
-            plt.title('%s sample (%.0f/%.0f=%.0f%%)'%(self.starname,final_count,nbn,100*final_count/nbn))
+            plt.title('%s [%s] sample (%.0f/%.0f=%.0f%%)'%(self.starname,self.instrument,final_count,nbn,100*final_count/nbn))
             
             plt.pie(list(p2.values())[::-1], 
             labels=list(p2.keys())[::-1], 
@@ -12212,7 +12600,7 @@ class spec_time_series(object):
 
         elif bin_length==0:
             final_count = np.sum(table_dace['comment']=='valid')
-            plt.title('%s sample (%.0f/%.0f=%.0f%%)'%(self.starname,final_count,nbi,100*final_count/nbi))
+            plt.title('%s [%s] sample (%.0f/%.0f=%.0f%%)'%(self.starname,self.instrument,final_count,nbi,100*final_count/nbi))
             
             plt.pie(list(p1.values())[::-1], 
             labels=list(p1.keys())[::-1], 
@@ -12312,6 +12700,7 @@ class spec_time_series(object):
         self.import_table()
         files = np.array(self.table['filename'])
         all_flux_density = []
+        plt.figure('flux_density',figsize=(7,7))
         for j in tqdm(files):
             file = pd.read_pickle(j)
             mask = (file['wave']<6250)&(file['wave']>4000)
@@ -12323,6 +12712,8 @@ class spec_time_series(object):
             ha /= np.nanmax(ha)
             metric = hb[myf.find_nearest(ha,np.array([0.05,0.10,0.15,0.20,0.25]))[0]]
             all_flux_density.append(metric)
+            plt.plot(hb,ha,color='C0',alpha=0.7)
+            plt.scatter(metric,np.array([0.05,0.10,0.15,0.20,0.25]),marker='.',color='k',alpha=0.4)
 
         all_flux_density = np.array(all_flux_density)
         all_flux_density = np.median(all_flux_density,axis=0)
@@ -12342,6 +12733,15 @@ class spec_time_series(object):
         output = model.predict(all_flux_density[:,np.newaxis].T)
         Teff_rough_est = int(np.round(output[0,0],0)) # not better than +/- 300K
         FeH_rough_est = np.round(output[0,1],3) # not better than +/- 0.15 dex
+
+        plt.scatter(all_flux_density,np.array([0.05,0.10,0.15,0.20,0.25]),zorder=10,color='k',alpha=1.0,label='Teff=%.0f +/- 300 K \n FeH = %.2f +/- 0.15 dex'%(Teff_rough_est,FeH_rough_est))
+        plt.legend(loc=2)
+        plt.xlabel('Flux normalised')
+        plt.ylabel('CDF')
+        plt.grid()
+        plt.xlim(0,1)
+        plt.ylim(0,1)
+        plt.savefig(self.dir_root+'IMAGES/Teff_approximated.png')
 
         print(' [INFO] Rough Teff estimation %.0f +/- 300 K'%(Teff_rough_est))
 
@@ -13732,6 +14132,10 @@ class spec_time_series(object):
 
             rel_error = np.sqrt(np.sum(abs(log_template)*flux_std**2,axis=1))/abs(np.sum(log_template*flux,axis=1))
 
+            ccf_smooth = np.array([myf.smooth(c,box_pts=13,shape='savgol') for c in ccf_power.T]).T
+            ccf_power_std = myf.mad(ccf_power-ccf_smooth,axis=0)
+            ccf_power_std = ccf_power_std*np.ones(len(vrad))[:,np.newaxis]
+
             mask_binary_ccf = np.ones(len(vrad)).astype('bool')
             middle = np.where(vrad==0)[0][0]
             dlength = int(middle-(len(vrad)-1)/2)
@@ -13744,7 +14148,7 @@ class spec_time_series(object):
             ccf_power = ccf_power[mask_binary_ccf]
             ccf_power_std2 = ccf_power_std[mask_binary_ccf]
 
-            ccf_power_std = (abs(ccf_power[int(len(vrad)/2)])*rel_error*np.ones(len(vrad))[:,np.newaxis]) #because the CCF algo not designed for negative weights
+            #ccf_power_std = (abs(ccf_power[int(len(vrad)/2)])*rel_error*np.ones(len(vrad))[:,np.newaxis]) #because the CCF algo not designed for negative weights
 
             self.ccf_tomography[mask_ccf] = {
                 'vrad':vrad,
@@ -14647,36 +15051,65 @@ class spec_time_series(object):
         
         print(' [INFO] EW:',np.round(np.hstack(ew.T),2))
 
+        rv_sys = star_info['Rv_sys']['YARARA']
+
         R_ratio = resolution/110000 # CORALIE and ESPRESSO similar on HD10700
         factor = 1 # Update 31.10.24 seems no more useful now that EW is used
 
-        xgb_obj = pickle.load(open(root+xgb_file,'rb'))
-        model = xgb_obj['model']
-        means = xgb_obj['mean']
-        stds = xgb_obj['std']
+        warning = 0
+        if np.sum(ew)==np.sum(ew):
+            xgb_obj = pickle.load(open(root+xgb_file,'rb'))
+            model = xgb_obj['model']
+            means = xgb_obj['mean']
+            stds = xgb_obj['std']
 
-        norm_mean = np.array(means[[l+' EW' for l in lines]])
-        norm_std = np.array(stds[[l+' EW' for l in lines]])
-        ew = (ew-norm_mean)/norm_std
+            norm_mean = np.array(means[[l+' EW' for l in lines]])
+            norm_std = np.array(stds[[l+' EW' for l in lines]])
+            ew = (ew-norm_mean)/norm_std
 
-        output = model.predict(ew[:,np.newaxis].T)
-        output = pd.DataFrame(output,columns=['teff','feh','logg'])
+            output = model.predict(ew[:,np.newaxis].T)
+            output = pd.DataFrame(output,columns=['teff','feh','logg'])
 
-        norm_mean = np.array(means[['teff','feh','logg']])
-        norm_std = np.array(stds[['teff','feh','logg']])
+            norm_mean = np.array(means[['teff','feh','logg']])
+            norm_std = np.array(stds[['teff','feh','logg']])
 
-        output = output*norm_std+norm_mean
-        teff,feh,logg = output.values[0]
-        teff = int(teff)
-        feh = np.round(feh,3)
-        logg = np.round(logg,3)
+            output = output*norm_std+norm_mean
+            teff,feh,logg = output.values[0]
 
-        M, dust, dust = myf.find_stellar_mass_radius(teff, sp_type='G2V')
-        M_inf, dust, dust = myf.find_stellar_mass_radius(teff-75, sp_type='G2V')
-        M_sup, dust, dust = myf.find_stellar_mass_radius(teff+75, sp_type='G2V')
-        dM = 0.5*(M_sup-M_inf)
-        R = np.exp(0.5*(4.437+np.log(M)-logg)) #Smette 2005
-        dR = 0.08*np.exp(0.5*(4.437+np.log(M)-logg))
+            teff_rough = star_info['Teff']['FluxD']
+
+            if (teff_rough>6500)|(abs(teff-teff_rough)>650): #outside calibration range
+                if abs(teff-teff_rough)>300:
+                    print(Fore.YELLOW + '\n [WARNING] Too much difference (dT=%.0fK) in Teff (%.0fK) with FluxD (%.0fK). XGB skipped.'%(abs(teff-teff_rough),teff,teff_rough)+Fore.RESET)
+                    logg = 4.44
+                else:
+                    print(Fore.YELLOW + '\n [WARNING] The temperature is outside the calibration range. XGB skipped.'+Fore.RESET)
+                    logg = 4.0
+                teff = int(teff_rough)
+                feh = 0
+
+            elif teff_rough<4000: #outside calibration range
+                print(Fore.YELLOW + '\n [WARNING] The temperature is outside the calibration range. XGB skipped.'+Fore.RESET)
+                teff = int(teff_rough)
+                feh = 0
+                logg = 5.0            
+            else:
+                teff = int(teff)
+                feh = np.round(feh,3)
+                logg = np.round(logg,3)
+        else:
+            print(Fore.YELLOW+'\n [WARNING] NaN detected indicated missing lines. Parameters computation skipped.'+Fore.RESET)
+            teff,feh,logg,M,R,BV,vmicro,vmacro = np.nan*np.ones(8)   
+            teff = star_info['Teff']['FluxD']
+            logg = 4.5
+            feh = 0.0
+            warning = 1
+
+        dteff = [75,300][warning]
+        dlogg = [0.07,0.25][warning]
+        dfeh = [0.07,0.5][warning]
+
+        M, dM, R, dR, samples_ms, samples_rs = myf.find_stellar_mass_radius_MS(teff, logg, samples=1000) #new function
         M = np.round(M,2)
         R = np.round(R,2)
 
@@ -14713,6 +15146,18 @@ class spec_time_series(object):
             logg=3.5
         elif logg>5.0:
             logg=5.0
+
+        current = plt.gca()
+        fig = plt.gcf()
+        name = fig.get_label()
+        if name=='All_profiles':
+            xlim = current.get_xlim()[1]
+            fwhm = xlim/3
+            plt.axes([0,0,1,0.1])
+            plt.axis('off')
+            plt.text(0.5,0.5,'FWHM = %.2f km/s | RV_sys = %.1f km/s\n'%(fwhm,rv_sys)+r'$T_{eff}$'+' = %.0f +/- 70 K  |  logg = %.2f +/- 0.07 dex  |  [Fe/H] = %.2f +/- 0.07 dex\n Ms = %.2f +/- %.2f |  Rs = %.2f +/- %.2f'%(teff,logg,feh, M, dM, R, dR),ha='center',va='center',fontsize=15)
+            plt.savefig(self.dir_root+'IMAGES/Atmos_all.pdf')
+            plt.close('All_profiles')
 
         suffixe = 'ATLAS_T%.0f_g%.1f'%(np.round(teff,-2),np.round(logg,1))
         print(' [INFO] Atmospheric model set to : %s'%(suffixe))
@@ -16241,6 +16686,7 @@ class spec_time_series(object):
         proxy_std = np.array(table.RHK_std)
 
         rv_sys = self.star_info['Rv_sys']['YARARA']
+        fwhm = self.star_info['FWHM']['YARARA']
 
         table_marcs = pd.read_pickle(root+'/Python/Material/template_star_MARCS.p')
 
@@ -16383,7 +16829,10 @@ class spec_time_series(object):
                     #calib.masked(mask)
                     #index_vec = index_vec[mask]
                     #plt.scatter(line_wave[index_vec],quiet.interpolated.y[index_vec])
-
+                if calib.lin_slope_w<0:
+                    calib.lin_slope_w = 1.0
+                    calib.lin_intercept_w = 0.0
+                
                 index_vec = np.in1d(np.arange(len(ref)),index_vec)
                 mat.table-=calib.lin_intercept_w
                 mat.table/=calib.lin_slope_w
@@ -16669,6 +17118,8 @@ class spec_time_series(object):
         dico['RHK_cleaned'] = MHK_RHK
         dico['RHK_cleaned_std'] = MHK_RHK_std
 
+        self.yarara_star_info(MHK=['YARARA',np.round(np.nanmean(dico['MHK_cleaned']),1)])
+
         self.yarara_star_info(RHK=['YARARA',np.round(np.nanmean(MHK_RHK),3)])
         self.yarara_star_info(RHK=['YARARA_INF',np.round(np.nanpercentile(MHK_RHK,16),3)])
         self.yarara_star_info(RHK=['YARARA_SUP',np.round(np.nanpercentile(MHK_RHK,84),3)])
@@ -16744,7 +17195,22 @@ class spec_time_series(object):
         print(' [INFO] All instruments available:',np.unique(finch_merged['ins']))
 
         plt.figure('CaII_filling',figsize=(18,10))
-        plt.subplot(3,1,1) ; ax = plt.gca()
+
+        plt.subplot(3,1,3) 
+        plt.tick_params(right=True)       
+        plt.scatter(jdb,index,color='green',marker='.')
+        plt.errorbar(jdb,dico['MHK'],dico['MHK_std'],color='gray',capsize=0,fmt='.')
+        plt.errorbar(jdb,dico['MHK_cleaned'],dico['MHK_cleaned_std'],color='k',capsize=0,fmt='.')
+        plt.errorbar(jdb,dico['MHK_cleaned2'],dico['MHK_cleaned2_std'],color='b',capsize=0,fmt='.')
+        plt.ylabel(r'$M_{HK}$ [%]',fontsize=15)
+        plt.xlabel('Jdb - 2,400,000 [days]',fontsize=15)
+        plt.axhspan(-np.nanmedian(index_std),np.nanmedian(index_std),color='g',alpha=0.1)
+        plt.axhline(y=np.nanpercentile(index,10),color='k',ls=':',lw=1)
+        plt.axhline(y=np.nanpercentile(index,90),color='k',ls=':',lw=1)
+        ax = plt.gca()
+        xlim = ax.get_xlim()
+
+        plt.subplot(3,1,1,sharex=ax)
         plt.errorbar(jdb,rhk_dace,rhk_dace_std,capsize=0,fmt='.',color='gray')
         plt.ylabel(r'$\log R^{\prime}_{HK}$ DRS',fontsize=15)
         plt.ylim(-5.3,-4.0)
@@ -16767,17 +17233,7 @@ class spec_time_series(object):
         if np.array(table.CaII_cleaned)[0] is not None:
             ca2_cleaned.plot(color='k',capsize=0,fmt='.')
 
-        plt.subplot(3,1,3,sharex=ax) 
-        plt.tick_params(right=True)       
-        plt.scatter(jdb,index,color='green',marker='.')
-        plt.errorbar(jdb,dico['MHK'],dico['MHK_std'],color='gray',capsize=0,fmt='.')
-        plt.errorbar(jdb,dico['MHK_cleaned'],dico['MHK_cleaned_std'],color='k',capsize=0,fmt='.')
-        plt.errorbar(jdb,dico['MHK_cleaned2'],dico['MHK_cleaned2_std'],color='b',capsize=0,fmt='.')
-        plt.ylabel(r'$M_{HK}$ [%]',fontsize=15)
-        plt.xlabel('Jdb - 2,400,000 [days]',fontsize=15)
-        plt.axhspan(-np.nanmedian(index_std),np.nanmedian(index_std),color='g',alpha=0.1)
-        plt.axhline(y=np.nanpercentile(index,10),color='k',ls=':',lw=1)
-        plt.axhline(y=np.nanpercentile(index,90),color='k',ls=':',lw=1)
+        plt.xlim(xlim)
         plt.subplots_adjust(top=0.96,left=0.08,right=0.93,bottom=0.11)
         plt.savefig(self.dir_root+'IMAGES/Activity_filling_MHK_%s.pdf'%(save['CaIIK']['fmodel']))
 
@@ -16953,7 +17409,13 @@ class spec_time_series(object):
         self.import_table()
         jdb = np.array(self.table['jdb'])
         snrs = np.array(self.table['snr'])
-        
+
+        try:
+            self.import_star_info()
+            fwhm = self.star_info['FWHM']['YARARA']
+        except:
+            fwhm = 6.0
+
         self.import_material()
         load = self.material
         kw = '_planet'*self.planet
@@ -17151,6 +17613,13 @@ class spec_time_series(object):
         all_rslope = []
         for p in all_proxies:
             c, l, r, lh, rh, lc, rc = find_proxy(p)
+            fwhm_line = r - l
+            fwhm_wave = 1.5*fwhm*waves[c]/3e5
+            fwhm_sampling = int(fwhm_wave/dgrid) 
+            if fwhm_line<fwhm_sampling:
+                vel_extension = int(0.5*(fwhm_sampling-fwhm_line))
+                r = r+vel_extension
+                l = l-vel_extension
             mask_activity[l:r] = 1            
             proxy, proxy_std, rcorr, rslope = extract_proxy(p)
             all_rcorr.append(rcorr)
@@ -17670,7 +18139,11 @@ class spec_time_series(object):
         mas = myc.tableXY(np.arange(len(mas_wave)),mas/np.max(mas)*0.2+0.2)
 
         plt.figure(figsize=(18,7))
-        plt.axes([0.05,0.57,0.26,0.4])
+        ax1 = plt.axes([0.37,0.57,0.28,0.4])
+        ax2 = plt.axes([0.05,0.09,0.93,0.4])
+        ax3 = plt.axes([0.05,0.57,0.26,0.4])
+
+        plt.sca(ax3)
         if deg_detrend:
             plt.title('Detrending = %.0f'%(deg_detrend),fontsize=11)
         plt.imshow(X.table,aspect='auto')
@@ -17681,7 +18154,7 @@ class spec_time_series(object):
         ax = plt.gca()
         ax.tick_params(axis='both', which='major', labelsize=13)
 
-        plt.axes([0.37,0.57,0.28,0.4])
+        plt.sca(ax1)
         if len(proxies)>1:
             plt.plot(mas.y,color='k')
             plt.scatter(mas.x,mas.y,c=mas_wave,cmap='jet',s=3)
@@ -17708,7 +18181,7 @@ class spec_time_series(object):
         
         for j in range(nb_comp):
 
-            plt.axes([0.37,0.57,0.28,0.4])
+            plt.sca(ax1)
             #v = myf.transform_min_max(base_vec.T[j])*0.2
             v = base_vec.T[j]*0.15
             if len(proxies)>1:
@@ -17723,6 +18196,7 @@ class spec_time_series(object):
             t.low_pass_filter()
 
             plt.axes([0.70,0.97-0.4/nb_comp*(j+1),0.28,0.4/nb_comp])   
+            
             if len(t.x)>6:
                 t.periodogram(color='C%.0f'%(j),Norm=True,p_min=self.pmin_periodogram,alpha=0.2,alpha_fap=0.0)
                 ymax = np.max(t.power)
@@ -17736,7 +18210,7 @@ class spec_time_series(object):
             t.yerr /= (np.max(t.y) - np.min(t.y))
             t.y /= (np.max(t.y) - np.min(t.y))
             
-            plt.axes([0.05,0.09,0.93,0.4])
+            plt.sca(ax2)
             #plt.scatter(t.x,t.y,color='gray',alpha=0.4)
             plt.errorbar(t.x,t.y-j*1.5,t.yerr,color='C%.0f'%(j),fmt='o',markersize=3,capsize=0,label=r'$F_{%.0f}$ / %.2f'%(j+1,1/factor))
             plt.scatter(t.x,t.y-j*1.5,color='C%.0f'%(j),edgecolor=ec,zorder=100,s=10)#,label=r'Coeff %.0f x %.0f'%(j+1,factor))
@@ -17760,7 +18234,7 @@ class spec_time_series(object):
 
         self.proxies_pca_coeff = [myc.tableXY(jdb,X.coeff_fitted[:,j],X.coeff_fitted_std[:,j]) for j in range(nb_comp)]
         self.proxies_pca_vectors = [myc.tableXY(mas_wave,b) for b in base_vec.T]
-
+        
         if save:
             table = pd.DataFrame(np.array([X.coeff_fitted[:,0],X.coeff_fitted_std[:,0]]).T,columns=['CaII_cleaned2','CaII_cleaned2_std'])
             self.yarara_obs_info(kw=table)
@@ -17820,12 +18294,17 @@ class spec_time_series(object):
 
             vec_hk = self.proxies_pca_coeff[0]
 
-
-    def yarara_finch(self, proxy=None, proxy_name='',default_proxy='sindex',ext='',trend_degree=0, harm=0, offset_instrument='yes', automatic_fit=True, data_driven_std=True,load_archive=True,x_unit='years',predict='today',baseline_factor=1, print_reference=True, rm_source=[]):
-        """"proxy being a tableXY instance"""
+    def yarara_finch(self, proxy=None, proxy_name='',default_proxy='sindex',ext='', create_hydra=True, trend_degree=0, harm=0, offset_instrument='yes', automatic_fit=True, data_driven_std=True,load_archive=True,x_unit='years',predict='today',baseline_factor=1, print_reference=True, rm_source=['DACE','Teklu+25'], add_source=[], rm_ins=[], add_ins=[], offset_fixed=['SNAKY','HYDRA']):
+        """"proxy being a tableXY instance
+        
+        HYDRA
+        (Hybrid YARARA–SNAKY Data Reduction Algorithm)
+        
+        """
 
         myf.print_box('\n---- RECIPE : FINCH MAGNETIC CYCLE PERIOD ----\n')
 
+        starname = self.starname
         if proxy is None:
             x=[] ; y=[] ; yerr=[] ; instrument = [] ; reference = [] ; flag = []
             if proxy_name=='':
@@ -17842,13 +18321,24 @@ class spec_time_series(object):
                     flag.append([False]*len(table))
             else:
                 folder = '/'.join(self.dir_root.split('/')[0:-2])
-                table = pd.read_csv(folder+'/INS_MERGED/WORKSPACE/Analyse_Finch_table.csv',index_col=0)
-                yerr.append(np.array(table[proxy_name.lower()+'_std']))
-                y.append(np.array(table[proxy_name.lower()]))
-                x.append(np.array(table['jdb']))
-                instrument.append(np.array(table['ins']))   
-                reference.append(np.array(table['source']))   
-                flag.append(np.array(table['flag']))   
+                files = list(glob.glob(folder.replace('Yarara','Snaky')+'/*/WORKSPACE/Analyse_Finch_table.csv'))
+                files = [folder+'/INS_MERGED/WORKSPACE/Analyse_Finch_table.csv']+ files
+                print('[INFO] The following FINCH tables were found:\n')
+                for file in files:
+                    print(file)
+                    branch = file.split('/'+starname)[0].split('/')[-1]
+                    table = pd.read_csv(file,index_col=0)
+                    if branch=='Snaky':
+                        yerr.append(np.array(table['mhk_std']))
+                        y.append(np.array(table['mhk']))
+                    else:
+                        yerr.append(np.array(table[proxy_name.lower()+'_std']))
+                        y.append(np.array(table[proxy_name.lower()]))
+                    x.append(np.array(table['jdb']))
+                    instrument.append(np.array(table['ins']))   
+                    reference.append(np.array(table['source']))   
+                    flag.append(np.array(table['flag']))
+                print('\n')
 
             if load_archive:
                 folder = self.dir_root.split('/Yarara')[0]
@@ -17866,11 +18356,13 @@ class spec_time_series(object):
                         reference.append(table['source'].values)   
                         flag.append(table['flag'].values)   
 
-            
             db_finch = Finch.get_star(
                 self.starname.split('_')[0],
                 finch_offset = True,
                 rm_source = rm_source,
+                add_source = add_source,
+                rm_ins = rm_ins,
+                add_ins = add_ins,
                 ) # HIRES
             
             if db_finch is not None:
@@ -17898,13 +18390,22 @@ class spec_time_series(object):
             instrument = np.array(self.table['ins'])
 
         instrument = np.array([i.split('_')[0] for i in instrument])
-
+        reference[(instrument=='NEID')|(instrument=='NEID-HE')] = 'snaky'
 
         #solar_cycle = pd.read_csv(root+'/Python/Material/Solar_Mg2.csv',index_col=0)[::10]
         #proxy = myc.tableXY(myf.conv_time(solar_cycle['deciyear'])[0],solar_cycle['plage_fill'],0.2+0*solar_cycle['deciyear'])
         #proxy.masked(proxy.x%365.25<250)
         #instrument = np.array(['HARPN']*len(proxy.x))
         #reference = np.array(['YARARA']*len(proxy.x))
+
+        input_table = pd.DataFrame({
+            'jdb':proxy.x,
+            'proxy':proxy.y,
+            'proxy_std':proxy.yerr,
+            'instrument':instrument,
+            'reference':reference,
+            'flag':flag})
+        #input_table.to_csv(self.dir_root+'EXPORT/Finch_input.csv')
 
         raw_vec = myc.tableXY(proxy.x, proxy.y, proxy.yerr)
 
@@ -17920,29 +18421,32 @@ class spec_time_series(object):
             logg=self.star_info['Log_g']['YARARA'],
             feh=self.star_info['FeH']['YARARA'],
             )
+
         if not print_reference:
             vec.print_reference = False
 
-        #self.debug = vec,trend_degree,harm,automatic_fit,automatic_fit,offset_instrument,predict,x_unit
+        if create_hydra:
+            vec.create_hydra()
+        
+        self.debug = vec,trend_degree,harm,automatic_fit,automatic_fit,offset_instrument,predict,x_unit
 
         if ((np.max(vec.x)-np.min(vec.x))/365.25)>4: #at least 4 years baseline to fit
+            self.debug = vec
+
             vec.fit_period_cycle(
                 trend_degree = trend_degree, 
                 harm=harm,
                 automatic_fit = automatic_fit, 
                 data_driven_std = True, 
-                offset_instrument=offset_instrument, 
-                predict=predict,
-                x_unit=x_unit)
-
+                offset_instrument = offset_instrument, 
+                offset_fixed = offset_fixed,
+                predict = predict,
+                x_unit = x_unit)
+            
             plt.savefig(self.dir_root+'IMAGES/Finch_magnetic_cycle'+ext+'.png')
             plt.savefig(self.dir_root.replace(self.instrument,'INS_MERGED')+'IMAGES/Finch_magnetic_cycle'+ext+'.png')
 
-            for i in np.unique(vec.out_model_offset.instrument):
-                value_offset = np.median(vec.out_model_offset.y[vec.out_model_offset.instrument==i])
-                vec.y[vec.instrument==i] -= value_offset
-                vec.bin.y[vec.bin.instrument==i] -= value_offset
-
+            vec.remove_ins_offset()
         else:
             dust = vec.prepare_data(debug=False, data_driven_std=True)
             vec.out_convergence_flag = False
@@ -17963,18 +18467,6 @@ class spec_time_series(object):
         if predict!='today':
             predict = myf.conv_time([predict])[1][0]
         fig_gp = vec.fit_gp(baseline_factor=baseline_factor, runalgo=bool(vec.out_convergence_flag), predict=predict)
-
-        solar_cycle = pd.read_csv(root+'/Python/Material/Solar_Mg2.csv',index_col=0)
-        sun_mag = myc.tableXY(solar_cycle['deciyear'],solar_cycle['plage_fill'],0*solar_cycle['deciyear'])
-        sun_mag.smooth(box_pts=100,shape='savgol')
-        plt.plot(sun_mag.x,sun_mag.y,color='gold',lw=1,alpha=0.7)
-        plt.fill_between(sun_mag.x,0,sun_mag.y,color='gold',alpha=0.25)
-        ax = plt.gca()
-        ylim = ax.get_ylim()
-        if ylim[0]>0:
-            plt.ylim(0,None)
-        if ylim[1]<10:
-            plt.ylim(None,10)
 
         self.yarara_star_info(Pmag=['FINCH_GP',np.round(vec.out_gp_pmag,1)])        
         plt.savefig(self.dir_root+'IMAGES/Finch_magnetic_cycle'+ext+'_GP.png')
@@ -18012,6 +18504,7 @@ class spec_time_series(object):
             residual.y -= ins_offsets
             residual.masked(~flag.astype('bool'))
             residual.x = residual.x+np.random.randn(len(residual.x))*0.001 # to avoid duplicate x values that crash later
+            residual.supress_nan()
             residual.order()
             match = myf.find_nearest(time_epochs,residual.x)[0]
             residual.y -= model.y_interp[match]
@@ -18024,8 +18517,8 @@ class spec_time_series(object):
             plt.figure()
             metric = np.nanmean(output[2],axis=0)
             t = np.sort(myf.local_max(metric,vicinity=5)[1])[::-1]
-            condition = int((t[0]*0.75>t[1])|(t[0]>1))
-
+            #condition = int((t[0]*0.75>t[1])|(t[0]>1))
+            condition = int((t[0]-0.15>t[1])|(t[0]>1))
 
             plt.plot(output[0],metric,color='k')
             loc = np.argmax(metric)
@@ -18048,7 +18541,8 @@ class spec_time_series(object):
             plt.axhline(y=1,color='gray',ls='-',label='1% FAP')
             plt.axvspan(xmin=prot_inf,xmax=prot_sup,alpha=0.2,color='k')
             plt.scatter(prot,metric[loc],color='k')
-            plt.axhline(y=metric[loc]*0.75,color=['r','g'][condition],ls='-')
+            #plt.axhline(y=metric[loc]*0.75,color=['r','g'][condition],ls='-')
+            plt.axhline(y=metric[loc]-0.15,color=['r','g'][condition],ls='-')
             plt.legend(loc=2)
             plt.title('Prot = %.1f +/- %.1f days (%.0f%%)'%(prot, prot_std,rel_std))
             plt.xscale('log')
@@ -21064,6 +21558,7 @@ class spec_time_series(object):
             plt.legend(loc=3)
             plt.title('FeIU')
             plt.ylim(0.0,1.1)
+            plt.xlim(-rv_range,rv_range)
             count=1
 
             for species in ['FeIS','FeIIS','TiI','VI','MnI','NdII','TiII','CrI','NiI','CoI','CaI','SiI','ScII','CaH','LiI']:
@@ -21093,10 +21588,10 @@ class spec_time_series(object):
                 plt.legend(loc=3)
                 plt.title(species)
                 plt.ylim(0.0,1.1)
+                plt.xlim(-rv_range,rv_range)
             plt.subplots_adjust(hspace=0.35,wspace=0.35,top=0.95,left=0.07,right=0.96)
             plt.savefig(self.dir_root+'IMAGES/Atmos_all.pdf')
-            plt.close('All_profiles')
-           
+
     def yarara_metallicity(self, ref = [root+'/Python/Material/kitcat_cleaned_mask_Sun.p',5800], continuum_tresh=0.95, min_nb_lines=10):
         
         """
@@ -21495,11 +21990,13 @@ class spec_time_series(object):
         if mask is None:
             mask = 'telluric'
         
+        save_ins_res = False
         if type(mask)==str:
             if mask == 'h2o':
                 telluric_tag = 'h2o'
             elif mask == 'o2':
                 telluric_tag = 'o2'
+                save_ins_res = True
             mask = np.genfromtxt(root+'/Python/MASK_CCF/mask_telluric_'+mask+'.txt')
             mask = mask[mask[:,0].argsort()]
             #mask = mask[(mask[:,0]>6200)&(mask[:,0]<6400)]
@@ -21550,7 +22047,7 @@ class spec_time_series(object):
         
         extra = int(np.round(7*(110000/resolution),0)) #Update 16.05.24 for CORALIE Master Telluric CCF
 
-        self.yarara_ccf(sub_dico=sub_dico, continuum=continuum, mask=mask, weighted=weighted, delta_window=delta_window,
+        self.yarara_ccf(sub_dico=sub_dico, continuum=continuum, mask=mask, weighted=weighted, delta_window=delta_window, analytical_model='gaussian',
                              reference=reference, plot=True, save=False, ccf_oversampling=ccf_oversampling, check_non_transform=check_non_transform,
                              display_ccf=display_ccf, normalisation=normalisation,  ratio=ratio, reference_ratio=reference_ratio, rv_borders=10,
                              rv_range=int(berv_max+extra), rv_sys = 0, rv_shift = rv_shift, berv_shift = berv_shift, wave_max=wave_max, wave_min=wave_min, ext_image_name=ext_image_name)
@@ -21585,6 +22082,9 @@ class spec_time_series(object):
         dico = pd.DataFrame({telluric_tag+i:output[j] for i,j in zip(['_ew','_contrast','_rv','_fwhm','_center','_depth'],[0,1,2,7,9,11])})
         self.yarara_obs_info(kw=dico)
         
+        if save_ins_res:
+            self.yarara_star_info(Fwhm=['O2',np.round(np.median(self.ccf_fwhm.y),5)])
+
         self.yarara_analyse_summary() 
 
         frameinfo = getframeinfo(currentframe()) ; self.get_ram(frameinfo,word=recipe_word)
@@ -21594,8 +22094,8 @@ class spec_time_series(object):
     # COMPUTE THE CCF OF THE RASSINE SPECTRUM
     # =============================================================================
     
-    def yarara_ccf(self, sub_dico='matching_diff', continuum='linear', mask = None, mask_name = None, ccf_name=None, ext_image_name=None,
-                   mask_col='weight_rv', treshold_telluric=1, ratio=False, element=None, analytical_model='gaussian', rm_core_kms=0, include_rejected_wave=True,
+    def yarara_ccf(self, sub_dico='matching_diff', continuum='linear', mask = None, mask_name = None, ccf_name=None, ext_image_name=None, unique_spectra=False,
+                   mask_col='weight_rv', treshold_telluric=1, ratio=False, element=None, analytical_model='auto', rm_core_kms=0, include_rejected_wave=True,
                    reference=True, reference_ccf='median', reference_ratio='master',weighted=True, plot=False, display_ccf=False, save=True, save_ccf_profile=False, save_in_raw=True, normalisation='left', 
                    del_outside_max = False, bis_analysis=False, ccf_oversampling=1, check_non_transform=True, check_snr_line=True,continuum_method='flux',
                    rv_range=None, rv_borders=None, bis_range=None, delta_window=5, debug = False, rv_sys=None, rv_shift=None, berv_shift=None, speed_up=True, force_brute=False, fold_transit=False,
@@ -21639,14 +22139,20 @@ class spec_time_series(object):
         if rv_range is None:
             rv_range=int(3*self.fwhm)
             print(' [INFO] RV range updated to : %.1f kms'%(rv_range))
+        else:
+            print(' [INFO] RV range set to : %.1f kms'%(rv_range))
         
         if rv_borders is None:
             rv_borders=int(2*self.fwhm)
             print(' [INFO] RV borders updated to : %.1f kms'%(rv_borders))
-        
+        else:
+            print(' [INFO] RV borders set to : %.1f kms'%(rv_borders))
+
         if bis_range is None:
             bis_range=np.round(0.33*self.fwhm,1)
             print(' [INFO] BISSPAN borders updated to : %.1f kms'%(bis_range))
+        else:
+            print(' [INFO] BISSPAN borders set to : %.1f kms'%(bis_range))
 
         kw = '_planet'*planet
         if kw!='':
@@ -21664,11 +22170,23 @@ class spec_time_series(object):
         
         epsilon = 1e-12
 
+        xlabel = 'Jdb - 2,400,000 [days]'
+
         file_random = self.import_spectrum()
         self.import_table()
         self.import_material()
         self.import_star_info()
         load = self.material
+
+        if analytical_model=='auto':
+            analytical_model = 'gaussian'
+            try:
+                beta0 = self.star_info['CCF_beta']['YARARA']
+                if beta0>2.5:
+                    analytical_model = 'GND%.1f'%(beta0)
+            except:
+                pass
+        print(' [INFO] CCF analytical model :',analytical_model)
 
         wave = np.array(load['wave'])
         berv = np.array(self.table['berv'])        
@@ -21772,6 +22290,10 @@ class spec_time_series(object):
         grid = wave.copy()
         
         flux,flux_err,wave = self.yarara_map(sub_dico=sub_dico, planet=self.planet, wave_min=None, wave_max=None, Plot=False, reference=False, substract_map=substract_map, add_map=add_map, correction_factor=False) #04.08.21 in order to include add and substract map
+        
+        if type(unique_spectra)!=bool:
+            flux0 = flux[unique_spectra]
+            flux = flux*0 + flux0 + np.random.randn(np.shape(flux)[0],np.shape(flux)[1])*(1/400)*np.sqrt(np.nanmedian(flux,axis=0)) #create same spectra for test purpose and inject SNR=1000 of noise
         
         if np.sum(abs(shift_rv))!=0:
             for j in tqdm(range(len(flux))):
@@ -21963,7 +22485,7 @@ class spec_time_series(object):
         
         vrad, ccf_power, ccf_power_std = myf.ccf(log_grid[used_region], flux[:,used_region], log_template[used_region], 
                                                  rv_range = rv_range, oversampling = ccf_oversampling, spec1_std = flux_err[:,used_region]) #to compute on all the ccf simultaneously
-        
+
         del flux
         del flux_err
 
@@ -21976,12 +22498,10 @@ class spec_time_series(object):
         print('\n CCFs computed (Current time %.0fh%.0fm%.0fs)'%(now.hour, now.minute, now.second))
         print('\n [INFO] CCF velocity step : %.0f m/s'%(dv))
 
-        try:
-            self.all_ccf_saved[ccf_name] = (vrad, ccf_power, ccf_power_std) 
-        except AttributeError:
-            self.all_ccf_saved = {ccf_name:(vrad, ccf_power, ccf_power_std)}   
-                        
-        ccf_ref = np.median(ccf_power,axis=1)
+        if reference==False:
+            ccf_ref = np.mean(ccf_power,axis=1)
+        else:
+            ccf_ref = np.median(ccf_power,axis=1)
 
         if continuum_method=='flux':
             continuum_ccf = np.argmax(ccf_ref)
@@ -22003,19 +22523,41 @@ class spec_time_series(object):
         if (beta0>2.5)&(analytical_model=='gaussian'):
             print(Fore.YELLOW +' \n [WARNING] Significant Kurtosis detected.' + Fore.RESET)
 
+        #Update 04.03.26 in order to not have large RV propagating in uncertainties due to empirical uncertainties
+
+        ccf_shifted = ccf_power/ccf_power[continuum_ccf]
+        approx_center = np.nansum((1-ccf_shifted).T*vrad,axis=1)/np.nansum(1-ccf_shifted,axis=0)
+        dv = np.diff(vrad)[0]
+        vel_roll = abs(approx_center)//dv*np.sign(approx_center)
+        approx_center = approx_center - dv*vel_roll
+        ccf_shifted = np.array([np.roll(c,-int(v)) for c,v in zip(ccf_shifted.T,vel_roll)]).T
+
+        for n in np.arange(len(vel_roll)):
+            ccf_temp = myc.tableXY(vrad-approx_center[n],ccf_shifted[:,n],0*vrad)
+            ccf_temp.interpolate(new_grid=vrad,method='cubic',fill_value=1,replace=True)
+            ccf_shifted[:,n] = ccf_temp.y
+
         if reference==False:
             factor_ccf = np.median(ccf_power/ccf_ref[:,np.newaxis],axis=0)
             ccf_snr = 1/(np.std((ccf_power/factor_ccf-ccf_ref[:,np.newaxis])[top_ccf],axis=0)/np.mean(ccf_power[continuum_ccf]))
             print(' [INFO] SNR CCF continuum median : %.0f'%(np.median(ccf_snr)))            
         else:
             dccf2 = (ccf_power-ccf_ref[:,np.newaxis])[top_ccf]/np.mean(ccf_power[continuum_ccf])*100
-            dccf2 -= np.median(dccf2,axis=0)
+            dccf2 -= np.nanmedian(dccf2,axis=0)
+
+            #Update 04.03.26 
+            ccf_ref2 = np.nanmedian(ccf_shifted,axis=1) 
+            
+            dccf2 = (ccf_shifted-ccf_ref2[:,np.newaxis])[top_ccf]/np.nanmean(ccf_shifted[continuum_ccf])*100
+            dccf2 -= np.nanmedian(dccf2,axis=0)
+            
             #plt.figure()
             #plt.imshow(dccf2.T,aspect='auto',vmin=np.percentile(dccf2,16),vmax=np.percentile(dccf2,84),cmap='jet')
             #plt.colorbar()
 
             #ccf_snr = 1/(np.std((ccf_power-ccf_ref[:,np.newaxis])[top_ccf],axis=0)/np.mean(ccf_power[continuum_ccf]))
-            ccf_snr = 1/np.std(dccf2,axis=0)*100
+            ccf_snr = 1/myf.mad(dccf2,axis=0)*100
+            ccf_snr *= 0.12/0.14  #factor determined from the PLATO Challenge and the RV shift appendix 
             print(' [INFO] SNR CCF continuum median : %.0f'%(np.median(ccf_snr)))
         
         if reference_ccf=='transit':
@@ -22027,7 +22569,8 @@ class spec_time_series(object):
             ccf_snr = 1/(np.std((ccf_power-ccf_ref2)[top_ccf],axis=0)/np.mean(ccf_power[continuum_ccf]))
             print(' [INFO] SNR CCF continuum median (transit) : %.0f\n'%(np.median(ccf_snr)))
 
-        noise_ccf = [(np.sqrt(ccf_ref/np.max(ccf_ref))*ccf_ref[continuum_ccf])[:,np.newaxis]/ccf_snr, ccf_power_std][int(ratio)] #assume that the noise in the continuum is white (okay for matching_mad but wrong when tellurics are still there)
+        noise_ccf = (np.sqrt(ccf_ref/np.max(ccf_ref))*ccf_ref[continuum_ccf])[:,np.newaxis]/ccf_snr #assume that the noise in the continuum is white (okay for matching_mad but wrong when tellurics are still there)
+
         sigma_rv = noise_ccf/(abs(np.gradient(ccf_ref))/np.gradient(vrad))[:,np.newaxis]
         w_rv = (1/sigma_rv)**2
         svrad_phot = 1/np.sqrt(np.sum(w_rv,axis=0))
@@ -22052,6 +22595,12 @@ class spec_time_series(object):
         print(' [INFO] Photon noise RV from calibration : %.2f m/s '%(np.median(svrad_phot2['rv'])*1000))
 
         self.debug = []
+        ccf_power_std = noise_ccf.copy() #Update 23.02.26 (No more uncertainties in the fast CCF)
+
+        try:
+            self.all_ccf_saved[ccf_name] = (vrad, ccf_power, ccf_power_std) 
+        except AttributeError: 
+            self.all_ccf_saved = {ccf_name:(vrad, ccf_power, ccf_power_std)}   
 
         mask_rv_kms = abs(vrad/1000)>=rm_core_kms
         print(' [INFO] All the core values smaller than |V|<%.2f km/s removed from the fit'%(rm_core_kms))
@@ -22066,7 +22615,6 @@ class spec_time_series(object):
             ccf_power_old = ccf_power[:,j]
             ccf_power_old_std = ccf_power_std[:,j]
             ccf = myc.tableXY(vrad/1000,ccf_power_old,ccf_power_old_std)
-
             ccf_backup = ccf.copy()
             ccf_backup.yerr/=np.percentile(ccf_backup.y,75)
             ccf_backup.y/=np.percentile(ccf_backup.y,75)
@@ -22261,6 +22809,12 @@ class spec_time_series(object):
             print(Fore.YELLOW + ' [WARNING] The CCF is larger than the RV borders for the fit' + Fore.RESET)
             self.warning_rv_borders = True
         
+        if type(unique_spectra)!=bool:
+            jdb = rv_shift
+            xlabel = 'RV injected [m/s]'
+            rvs = rvs + rv_shift/1000
+            rvs = rvs - rvs[unique_spectra]
+
         self.ccf_rv = myc.tableXY(jdb,np.array(rvs)*1000,np.array(rvs_std)*1000)
         self.ccf_centers = myc.tableXY(jdb,np.array(centers)*1000,np.array(centers_std)*1000)        
         self.ccf_contrast = myc.tableXY(jdb,amplitudes,amplitudes_std)
@@ -22482,13 +23036,17 @@ class spec_time_series(object):
                 ccf_rv_plot.yerr/=1000
                 ccf_rv_plot.y/=1000                      
             else:
-                plt.ylabel('RV [m/s]')
+                if type(unique_spectra)!=bool:
+                    plt.ylabel(r'RV - $RV_{inj}$ [m/s]')
+                else:
+                    plt.ylabel('RV [m/s]')
             
             yerr_tot = np.sqrt(ccf_rv_plot.yerr**2+rv_std_texp**2)
             ccf_rv_plot_tot = ccf_rv_plot.copy()
             ccf_rv_plot_tot.yerr = yerr_tot
 
-            ccf_rv_plot_tot.plot(color='r',modulo=self.modulo_time,shift_mod=self.jdb_t0,transit_table=transit_table,capsize=0,fmt='.') ; plt.legend()
+            if type(unique_spectra)==bool:
+                ccf_rv_plot_tot.plot(color='r',modulo=self.modulo_time,shift_mod=self.jdb_t0,transit_table=transit_table,capsize=0,fmt='.') ; plt.legend()
             ccf_rv_plot.plot(label=r'rms : %.2f | $\sigma_{\gamma}$ : %.2f'%(self.ccf_rv.rms,np.median(self.svrad_phot)*1000),modulo=self.modulo_time,shift_mod=self.jdb_t0,transit_table=transit_table,capsize=0,fmt='.',mask=mask_flag) ; plt.legend()
             if np.sum(~mask_flag):
                 ccf_rv_plot.plot(modulo=self.modulo_time,shift_mod=self.jdb_t0,capsize=0,fmt='x',mask=~mask_flag) 
@@ -22536,7 +23094,7 @@ class spec_time_series(object):
                 plt.ylabel(r'RV $-$ Center (VSPAN) [m/s]')
                 #plt.ylim(np.nanpercentile(ccf_vspan_plot.y[~mask_contrast],25) - 2*myf.IQ(ccf_vspan_plot.y[~mask_contrast]), np.nanpercentile(ccf_vspan_plot.y[~mask_contrast],75) + 2*myf.IQ(ccf_vspan_plot.y[~mask_contrast]))
             indicate_transit() 
-            plt.xlabel('Jdb - 2,400,000 [days]')
+            plt.xlabel(xlabel)
 
             plt.subplots_adjust(left=0.08,right=0.93,top=0.95,bottom=0.06,wspace=0.35,hspace=0.32)
             plt.savefig(self.dir_root+'IMAGES/ccf_summary_%s.pdf'%(ext_image_name))
@@ -23444,7 +24002,7 @@ class spec_time_series(object):
                 pmax = np.max([pmax,old.power_max])
             else:
                 pmax = np.max([pmax,old.amplitude_max])   
-        if axis_y_var!='p':        
+        if axis_y_var=='k':        
             plt.ylabel(r'K [m/s]',fontsize=fontsize)
 
         for p in periods:
@@ -25676,6 +26234,7 @@ class spec_time_series(object):
         if os.path.exists(root+'/Yarara/database/STAR_INFO/Stellar_info.csv'):
             tab = pd.read_csv(root+'/Yarara/database/STAR_INFO/Stellar_info.csv',index_col=0)
             tab = tab.loc[tab['Ins']==tab['Ins']]
+            tab = tab.loc[tab['Starname']==tab['Starname']]
             table = list(np.array(tab))
             codes = [t[0]+'-'+t[1] for t in table]
         else:
@@ -25724,6 +26283,8 @@ class spec_time_series(object):
         table = np.array(table)
         table = pd.DataFrame(table,columns=['Starname','Ins','Ra','Dec','Sp_type','mv','RV_sys','Teff','Log_g','Feh','FWHM_tel','FWHM_mgk','FWHM_hrp','FWHM_ktk','Vsini','Prot','Pmag','RHK','SNR','Nb_night'])
         table = table.loc[table['Ins']==table['Ins']]
+        table = table.loc[table['Starname']==table['Starname']]
+        table = table.loc[table['Nb_night']==table['Nb_night']]
         table = table.sort_values(by=['Starname','Ins']).reset_index(drop=True)
 
         table['mv'] = np.round(table['mv'].astype(float),2)
@@ -26858,7 +27419,7 @@ class spec_time_series(object):
         dico['wave'] = spectrum1.x
         dico['flux'] = spectrum1.y
         dico['flux_corrected'] = spectrum2.y
-        for kw in ['Sp_type','Mstar','Rstar','Teff','Log_g','FeH','Vsini','Vmicro','Prot','FWHM','Contrast','stellar_template']:
+        for kw in ['Sp_type','Mstar','Rstar','Teff','Log_g','FeH','Vsini','Vmicro','Prot','Pmag','RHK','MHK','FWHM','Contrast','stellar_template']:
             dico[kw] = star_info[kw]
         
         pickle.dump(dico,open(self.dir_root+'WORKSPACE/Analyse_spectroscopy.p','wb'))
@@ -29863,6 +30424,7 @@ class spec_time_series(object):
                 array = np.array([pixel,order]),
                 bins = [np.linspace(0,np.max(pixel)+1,ncutx+1),np.linspace(0,np.max(order)+1,ncuty+1)], 
                 Plot = plot_bins)
+            output = (output[0],output[1][:,:-1],output[2])
         else:
             sepx =  np.linspace(0,4096,4+1)
             sepy = np.array([0,12,24,36,46,58,71])
@@ -31641,6 +32203,7 @@ class spec_time_series(object):
                     vector_bins.append(np.array(catalog['depth_rel']))
 
                 output = myf.ndim_binning(array=vector_bins, bins=border_bins, border='left', Plot=False)
+                output = (output[0],output[1][:,:-1],output[2])
 
                 species = np.unique(output[0])
                 species = species[species==species].astype('int')
@@ -39022,7 +39585,7 @@ class spec_time_series(object):
         out = (collection.table > sup[:,np.newaxis])|(collection.table <  inf[:,np.newaxis])
         weights[out] = np.min(weights)/100
 
-        mask_flag = ~np.array(self.table.flag).astype('bool')          # Update 30.10.24
+        mask_flag = np.array(self.table.flag).astype('bool')          # Update 30.10.24
         weight_snr = np.array(self.table.snr_computed)  # Update 30.10.24
         weight_snr /= np.nanmax(weight_snr)             # Update 30.10.24
         weight_snr = weight_snr**2                      # Update 30.10.24
@@ -39031,8 +39594,7 @@ class spec_time_series(object):
         
         base_vec = np.vstack([np.ones(len(flux)), (jdb-np.median(jdb))/np.std(jdb), ((jdb-np.median(jdb))**2)/np.std(jdb**2)]) # fit offset + para trend par oxygene line (if binary drift substract)
         base_vec = np.vstack([np.ones(len(flux))]) # Update 30.10.24 weird behaviour of the trend for some cases.
-        self.debug = (base_vec,weights,collection)
-
+        
         collection.fit_unique_base(base_vec, weight=weights)
         correction = np.ones((len(wave),len(jdb))) 
         correction[inside_oxygene] = collection.coeff_fitted.dot(base_vec)
@@ -42948,4 +43510,4 @@ class spec_time_series(object):
             
         self.yarara_analyse_summary(rm_old=True)
         self.import_table()
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
