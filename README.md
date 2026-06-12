@@ -229,16 +229,16 @@ run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
 
 ```python
 run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 3 and not 2!
+# -r option specify to the code that the master spectrum (created in STAGE=14) has to be used
 ```
--r option specify to the code that the master spectrum (created in STAGE=14) has to be used
 
 *The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.*
 
 ## ⑦ Updating the Keplerian signals, including transit information and iterative processing
 
-*In YARARA, large RV shift signals induced by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. *
+*In YARARA, large RV shift signals induced by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series.*
 
-*Once you are convinced a RV signal is induced by companions, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: *
+*Once you are convinced a RV signal is induced by companions, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`:*
 
 ```python
 table_keplerians.p = {
