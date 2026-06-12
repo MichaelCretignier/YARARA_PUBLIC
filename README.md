@@ -166,9 +166,9 @@ Yarara/
 
 The process is initialized by the input table `Dace_extracted_table.csv` that should be located in `Yarara/STARNAME/data/s1d/INS_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains the minimal information required.
 
-Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) jdb time, 2) CCF RVs 3) BERV 4) fileroots of spectra to process and so on. 
+Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499). 
 
-In principle the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.  
+In principle, the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.  
 
 ## ⑥ Tutorial 
 
@@ -182,13 +182,15 @@ ipython
 YARARA is made of four steps:
 
 	1) The reading and processing of all the S1D *.fits spectra using RASSINE
-	2) The YARARA initialisation
+	2) The YARARA initialisation (YV0)
 	3) The creation of a master quiet spectrum by calling YV1 once
-	4) The second iteration loop pushing toward YV2
+	4) The second iteration loop of YV1 followed by YV2
 
 Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code inside `Python/`:
 
+```python
 	run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
+```
 
 A step can't be launched without the previous ones. 
 And all of them have to be launched individually (not packed in a single "main.py" python file)
@@ -225,9 +227,9 @@ The second iteration loop start on stage 3 and not 2 since stage 2 is erasing th
 
 ## ⑦ Updating the Keplerian signals, including transit information and iterative processing
 
-In YARARA, large RV shift signals induce by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
+In YARARA, large RV shift signals induced by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
 
-Once you are convinced a RV signal is induced by planets, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: 
+Once you are convinced a RV signal is induced by companions, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: 
 
 ```python
 table_keplerians.p = {
