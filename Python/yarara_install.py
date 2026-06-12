@@ -11,13 +11,13 @@ check2 = False
 #LOADING SNAKY
 
 if not os.path.exists(dir_root+'/SNAKY/'):
-    print('[ERROR] SNAKY/ directory is missing from your YARARA Python/ folder.')
+    print('\n[ERROR] SNAKY/ directory is missing from your YARARA Python/ folder.\n')
     pouet
 
 if os.path.exists(dir_root+'/Material_snaky/'+file_to_check_snaky):
     print('\n[INFO] SNAKY Material_snaky directory already exists. Delete it first to download it again.\n')
 else:
-    print('\n[INFO] Loading SNAKY Material_snaky directory (0.30Gb) from the Zenodo repository... Wait...\n')
+    print('\n[INFO] Loading SNAKY Material_snaky directory (0.30Gb) from the Zenodo repository... Wait... (~1min)\n')
 
     os.system("curl -L https://zenodo.org/records/20659152/files/Material_snaky.zip -o Material_snaky.zip && unzip -o Material_snaky.zip")
 
@@ -34,7 +34,7 @@ else:
 if os.path.exists(dir_root+'/Material/'+file_to_check_yarara):
     print('\n[INFO] YARARA Material directory already exists. Delete it first to download it again.\n')
 else:
-    print('\n[INFO] Loading YARARA Material directory (4.76Gb) from the Zenodo repository... Wait...\n')
+    print('\n[INFO] Loading YARARA Material directory (4.76Gb) from the Zenodo repository... Wait... (~10min)\n')
     
     os.system("curl -L https://zenodo.org/records/20662204/files/Material.zip -o Material.zip && unzip -o Material.zip")
 
@@ -48,7 +48,7 @@ else:
 #FINAL CHECK AND LOG
 
 if check1&check2:
-    print('[INFO] Material directories successfully installed!')
+    print('\n[INFO] Material directories successfully installed!\n')
 else:
-    print('[ERROR] Material directories not installed.')
+    print('\n[ERROR] Material directories not installed.\n')
 

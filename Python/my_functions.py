@@ -5908,6 +5908,9 @@ def rsync_SNAKY(commit_message="Auto-commit from script"):
     git_push('/Users/cretignier/Documents/GitHub/SNAKY/',commit_message=commit_message)
 
 def rsync_YARARA_public(commit_message="Auto-commit from script"):
+
+    os.makedirs('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/', exist_ok=True)
+
     files = [
         'Animation_ID.py',
         'trigger*.py',
@@ -5935,22 +5938,51 @@ def rsync_YARARA_public(commit_message="Auto-commit from script"):
         'Bezier',
         'Boo',
         'VALD',
-        #'l1periodogram',
+        'l1periodogram',
         'build',
         'MASK_CCF',
         'waipy',
         'jadeR',
         'references',
-        #'SNAKY',
+        'SNAKY',
         'TACS',
         'FINCH',
         'Material_compile',
     ]
 
-    os.system('cp /Users/cretignier/Documents/GitHub/SNAKY/ /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
-
     for d in directories:
         os.system('cp -rf /Users/cretignier/Documents/GitHub/YARARA/Python/'+d+' /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
+
+    for d in ['l1periodogram']:
+        os.system('cp -rf /Users/cretignier/Documents/Python/'+d+' /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/')
+
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/Material')
+
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/SNAKY/Snaky_data/')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/SNAKY/Material_snaky')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/SNAKY/src_snaky/__pycache__')
+
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/THE_TCS*.py')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/TACS_Material/PRIVATE*.csv')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/TACS_Material/SNAKY*.csv')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/TACS_Material/THE_Master_table_v*.csv')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/TACS_Material/SNAKY*.npy')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/TACS_Material/Lightcurves*.npz')
+    os.system('rm -rf /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/TACS/TACS_Material/RV_stars*.csv')
+
+    os.makedirs('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/database/KEPLERIAN/', exist_ok=True)
+    os.makedirs('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/database/SIMBAD/', exist_ok=True)
+
+    table1 = {'TOI4499':pd.read_pickle('/Users/cretignier/Documents/Python/database/KEPLERIAN/table_keplerians.p')['TOI4499']}
+    pickle.dump(table1,open('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/database/KEPLERIAN/table_keplerians.p','wb'))
+
+    table2 = {'TOI4499':pd.read_pickle('/Users/cretignier/Documents/Python/database/KEPLERIAN/table_transits.p')['TOI4499']}
+    pickle.dump(table2,open('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/database/KEPLERIAN/table_transits.p','wb'))
+
+    table3 = {'TOI4499':pd.read_pickle('/Users/cretignier/Documents/Python/database/SIMBAD/table_stars.p')['TOI4499']}
+    pickle.dump(table3,open('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/database/SIMBAD/table_stars.p','wb'))
+
+    os.system('rm /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/.DS_Store')
 
     git_push('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/')
 
@@ -5967,7 +5999,7 @@ def rsync_YARARA(commit_message="Auto-commit from script"):
         'Bezier',
         'Boo',
         'VALD',
-        #'l1periodogram',
+        'l1periodogram',
         'build',
         'MASK_CCF',
         'waipy',
