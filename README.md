@@ -86,7 +86,19 @@ The versioning of the libraries can be found in:
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
 
-Instead to install all the libraries with the requirement.txt files, it is recommanded to follow the step-by-step guide here below.
+
+```bash
+conda create -n yarara python=3.13.5
+conda activate yarara
+```
+
+*Check if the `yarara` environment exists and is active:*
+
+```bash
+conda env list
+```
+
+Instead to install all the libraries with the requirement.txt files (e.g `pip install -r requirements_3.13.5.txt`), it is recommanded to follow the step-by-step guide here below.
 
 Move into the directory `Python/` and open an IPython shell:
 
