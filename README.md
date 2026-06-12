@@ -81,11 +81,11 @@ This guarantees an easier debugging of the code.*
 `Ipython 7.22.0` (for an old `Python 3.8.8`, old Mac Intel Chip) \
 `Ipython 9.5.0` (for a new `Python 3.13.5`, new Mac M4 Chip)
 
-*The versioning of the libraries can be found in: 
+*The versioning of the libraries can be found in:* 
 	
 	1) requirement_3.8.8.txt (for an old Python 3.8.8, old Mac Intel Chip)
 	2) requirement_3.13.5.txt (for a new Python 3.13.5, new Mac M4 Chip)
-*
+
 
 ```bash
 conda create -n yarara python=3.13.5
@@ -150,10 +150,10 @@ python setup_periodogram_new.py build
 
 ## ⑤ Directory tree-architecture 
 
-YARARA uses a specific file tree architecture that can't be changed 
-It follows a star → instrument nesting.
+*YARARA uses a specific file tree architecture that can't be changed 
+It follows a star → instrument nesting.*
 
-In Yarara, an instrument is considered as a spectrograph + a DRS versioning (see below)
+*In Yarara, an instrument is considered as a spectrograph + a DRS versioning (see below):*
 
 ```bash
 Yarara/
@@ -173,38 +173,38 @@ Yarara/
                     └── *.fits
 ```
 
-The process is initialized by the input table `Dace_extracted_table.csv` that should be located in `Yarara/STARNAME/data/s1d/INS_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains the minimal information required.
+*The process is initialized by the input table `Dace_extracted_table.csv` that should be located in `Yarara/STARNAME/data/s1d/INS_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains the minimal information required.*
 
-Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499). 
+*Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499).* 
 
-In principle, the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.  
+*In principle, the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.*  
 
 ## ⑥ Tutorial 
 
-Open a terminal and launch an IPython shell. 
+*Open a terminal and launch an IPython shell.* 
 
 ```bash
 cd ../YARARA_PUBLIC/Python/
 ipython
 ```
 
-YARARA is made of four steps:
+*YARARA is made of four steps:*
 
 	1) The reading and processing of all the S1D *.fits spectra using RASSINE
 	2) The YARARA initialisation (YV0)
 	3) The creation of a master quiet spectrum by calling YV1 once
 	4) The second iteration loop of YV1 followed by YV2
 
-Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code inside `Python/`:
+*Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code inside `Python/`:*
 
 ```python
 	run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
 ```
 
-A step can't be launched without the previous ones. 
-And all of them have to be launched individually (not packed in a single "main.py" python file)
+*A step cannot be launched without the previous ones.* 
+*And all of them have to be launched individually (not packed in a single "main.py" python file)*
 
-As an example for the benchmark star:
+*As an example for the benchmark star:*
 
 1) RASSINE:
 
@@ -232,13 +232,13 @@ run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 
 ```
 -r option specify to the code that the master spectrum (created in STAGE=14) has to be used
 
-The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.
+*The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.*
 
 ## ⑦ Updating the Keplerian signals, including transit information and iterative processing
 
-In YARARA, large RV shift signals induced by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. 
+*In YARARA, large RV shift signals induced by massive planets or binaries have to be prefitted prior to YARARA since their signature on the spectra can become the dominant sources of dflux variations in the spectra time-series. *
 
-Once you are convinced a RV signal is induced by companions, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: 
+*Once you are convinced a RV signal is induced by companions, this latter should be included in the static dictionary table `Python/database/KEPLERIAN/table_keplerians.p` of planetary signals by specifying its Keplerian parameters in a `pd.DataFrame`: *
 
 ```python
 table_keplerians.p = {
