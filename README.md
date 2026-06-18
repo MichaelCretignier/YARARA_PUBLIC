@@ -175,6 +175,12 @@ Yarara/
                     └── *.fits
 ```
 
+*The directory tree can be created using the following command line:*
+
+```bash
+python yarara_tree.py -s STARNAME -i SPECTRO_DRS
+```
+
 *The process is initialized by the input table `Dace_extracted_table.csv` that should be located in `Yarara/STARNAME/data/s1d/SPECTRO_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains the minimal information required.*
 
 *Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499).* 
