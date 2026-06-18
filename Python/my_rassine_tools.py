@@ -13128,7 +13128,6 @@ class spec_time_series(object):
             plt.subplots_adjust(left=0.07,right=0.97,top=0.95,bottom=0.10,hspace=0.40)
             
             plt.savefig(self.dir_root+'IMAGES/Correction_1d_%s.png'%(analysis))
-
     
     # =============================================================================
     #     CREATE MEDIAN SPECTRUM TELLURIC SUPRESSED

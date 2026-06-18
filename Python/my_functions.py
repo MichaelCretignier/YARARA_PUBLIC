@@ -5922,8 +5922,9 @@ def rsync_YARARA_public(commit_message="Auto-commit from script"):
         'Rassine_*.py',
         'setup_*.py',
         #'THE_TCS*.py',
-        'SG_G_P_SIM.py',
+        'SG_G_P_SIM*.py',
         'yarara_compile.py',
+        'yarara_tree.py',
         'yarara_install.py']
 
     for f in files:
@@ -5981,6 +5982,12 @@ def rsync_YARARA_public(commit_message="Auto-commit from script"):
 
     table3 = {'TOI4499':pd.read_pickle('/Users/cretignier/Documents/Python/database/SIMBAD/table_stars.p')['TOI4499']}
     pickle.dump(table3,open('/Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/database/SIMBAD/table_stars.p','wb'))
+
+    os.system('cp /Users/cretignier/Documents/Python/calculate_RV_line_by_line3.cpython-313-darwin.so /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python')
+    os.system('cp /Users/cretignier/Documents/Python/periodogram_new3.cpython-313-darwin.so /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python')
+    os.system('cp /Users/cretignier/Documents/Python/periodogram_new.c /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python')
+    os.system('cp /Users/cretignier/Documents/Python/calculate_RV_line_by_line_Bouchy.c /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python')
+    os.system('rm /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/Python/l1periodogram/l1_periodogram_tutorial_I.ipynb')
 
     os.system('rm /Users/cretignier/Documents/GitHub/YARARA_PUBLIC/.DS_Store')
 
