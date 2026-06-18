@@ -175,7 +175,7 @@ Yarara/
                     └── *.fits
 ```
 
-*The directory tree can be created using the following command line:*
+*The directory tree can be created using the following command line from `yarara_tree.py`:*
 
 ```bash
 python yarara_tree.py -s STARNAME -i SPECTRO_DRS
