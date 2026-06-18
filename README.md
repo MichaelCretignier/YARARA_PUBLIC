@@ -206,7 +206,7 @@ ipython
 *Each step of this sequence are performed via a `trigger_INSTRUMENT.py` code inside `Python/`:*
 
 ```python
-	run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
+run trigger_yarara_INSTRUMENT.py -s STARNAME -b START_STAGE -e END_STAGE -D DRS
 ```
 
 *A step cannot be launched without the previous ones.* 
