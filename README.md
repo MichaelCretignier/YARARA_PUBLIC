@@ -140,13 +140,7 @@ import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 conda install -c conda-forge gsl
 ```
 
-*Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).*
-
-```bash
-macosx_python_include_dir = ['/opt/miniconda3/envs/yarara/lib/python3.13/site-packages/numpy/core/include/numpy/']
-```
-
-*Once path modified, run in a terminal:*
+*Run in a terminal:*
 
 ```bash
 python setup_periodogram_new.py build
