@@ -2,17 +2,20 @@ import os
 import sys
 from distutils.core import Extension, setup
 
-import numpy
+gsl_path = sys.prefix
 
-gsl_1_include_dir = ['/opt/miniconda3/envs/yarara/include']
-gsl_1_lib_dir = ['/opt/miniconda3/envs/yarara/lib']
+import numpy as np
+
+gsl_include = os.path.join(gsl_path, "include")
+gsl_lib = os.path.join(gsl_path, "lib")
+
+gsl_1_include_dir = [gsl_include]
+gsl_1_lib_dir = [gsl_lib]
 
 if (sys.version_info > (3, 0)):
     print(3)
-    macosx_python_include_dir = ['/opt/miniconda3/envs/yarara/lib/python3.13/site-packages/numpy/core/include/numpy/']
-    linux_python_include_dir = ['/opt/miniconda3/envs/yarara/lib/python3.13/site-packages/numpy/core/include/numpy/']
     module1 = Extension('calculate_RV_line_by_line3',
-            include_dirs = ['.',numpy.get_include()] + gsl_1_include_dir + macosx_python_include_dir + linux_python_include_dir,
+            include_dirs = ['.',np.get_include()] + gsl_1_include_dir,
             library_dirs = gsl_1_lib_dir,
             libraries = ['gsl','gslcblas'],
             sources = ['calculate_RV_line_by_line_Bouchy.c'])
