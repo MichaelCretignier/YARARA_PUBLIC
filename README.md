@@ -196,6 +196,19 @@ python yarara_tree.py -s STARNAME -i SPECTRO_DRS
 
 *Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499).* 
 
+*Open the DACE table of the TOI4499 dataset and update the path of the 'fileroot' columns to point correctly on your local machine*
+
+```python
+import pandas as pd
+
+file = pd.read_csv('../YARARA_PUBLIC/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv',index_col=0)
+
+file['fileroot'] = ...
+
+file.to_csv('../YARARA_PUBLIC/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv',index_col=0)
+
+```
+
 *In principle, the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.*  
 
 ## ⑥ Tutorial 
