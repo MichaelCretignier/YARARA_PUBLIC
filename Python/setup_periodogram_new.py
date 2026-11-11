@@ -4,7 +4,7 @@ import os,sys
 #python_include_dir = '/Library/Python/2.6/site-packages/numpy/core/include/numpy'
 
 if (sys.version_info > (3, 0)):
-    python_include_dir = '/Users/cretignier/opt/anaconda3/lib/python3.8/site-packages/numpy/core/include/numpy/'
+    python_include_dir = '/opt/miniconda3/envs/yarara/lib/python3.13/site-packages/numpy/core/include/numpy/'
     #python_include_dir = '/home/astro/cretigni/anaconda3/lib/python3.8/site-packages/numpy/core/include/numpy/'
     module1 = Extension('periodogram_new3',
             include_dirs = [python_include_dir],
