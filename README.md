@@ -134,6 +134,12 @@ import functions_py3 as f3
 import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 ```
 
+*Install GSL to compile the C codes later on*
+
+```bash
+conda install -c conda-forge gsl
+```
+
 *Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).*
 
 ```bash

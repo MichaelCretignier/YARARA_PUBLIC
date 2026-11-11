@@ -4,8 +4,8 @@ from distutils.core import Extension, setup
 
 import numpy
 
-gsl_1_include_dir = ['/Users/cretignier/Documents/Python/fit_lbl/gsl_lib/include/']
-gsl_1_lib_dir = ['/Users/cretignier/Documents/Python/fit_lbl/gsl_lib/lib/']
+gsl_1_include_dir = ['/opt/miniconda3/envs/yarara/include']
+gsl_1_lib_dir = ['/opt/miniconda3/envs/yarara/lib']
 
 if (sys.version_info > (3, 0)):
     print(3)
