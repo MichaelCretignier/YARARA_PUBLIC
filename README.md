@@ -150,6 +150,11 @@ python setup_periodogram_new.py build
 
 *Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.*
 
+```bash
+python setup_calculate_RV_line_by_line_Bouchy.py build
+```
+
+
 ## ⑤ Directory tree-architecture 
 
 *YARARA uses a specific file tree architecture that can't be changed 
