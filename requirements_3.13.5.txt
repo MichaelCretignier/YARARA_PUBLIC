@@ -24,3 +24,4 @@ PyQt5==5.15.11
 colorama==0.4.6
 setuptools<81
 tqdm==4.67.1
+descartes==1.1.0
