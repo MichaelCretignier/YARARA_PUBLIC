@@ -15,7 +15,7 @@ gsl_1_lib_dir = [gsl_lib]
 if (sys.version_info > (3, 0)):
     print(3)
     module1 = Extension('calculate_RV_line_by_line3',
-            include_dirs = ['.',np.get_include()] + gsl_1_include_dir,
+            include_dirs = ['.',np.get_include()+'/numpy/'] + gsl_1_include_dir,
             library_dirs = gsl_1_lib_dir,
             libraries = ['gsl','gslcblas'],
             sources = ['calculate_RV_line_by_line_Bouchy.c'])

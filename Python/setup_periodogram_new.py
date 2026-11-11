@@ -4,7 +4,7 @@ import numpy as np
 
 if (sys.version_info > (3, 0)):
     #python_include_dir = '/opt/miniconda3/envs/yarara/lib/python3.13/site-packages/numpy/core/include/numpy/'
-    python_include_dir = np.get_include()
+    python_include_dir = np.get_include()+'/numpy/'
     module1 = Extension('periodogram_new3',
             include_dirs = [python_include_dir],
             libraries = ['m'],
