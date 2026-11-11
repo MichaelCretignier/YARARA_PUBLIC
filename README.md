@@ -100,7 +100,7 @@ conda activate yarara
 conda env list
 ```
 
-*Instead to install all the libraries with the requirement.txt files (e.g `pip install -r requirements_3.13.5.txt`), it is recommanded to follow the step-by-step guide here below.*
+*You can try to install all the libraries with the requirement.txt files (e.g `pip install -r requirements_3.13.5.txt`), otherwise you can follow the step-by-step guide here below.*
 
 *Move into the directory `Python/` and open an IPython shell:*
 
@@ -137,7 +137,7 @@ import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 *Change the path in `setup_periodogram_new.py` and `setup_calculate_RV_line_by_line_Bouchy.py` to point to your local numpy directory installed (environement).*
 
 ```bash
-macosx_python_include_dir = ['/Users/cretignier/opt/anaconda3/lib/python3.8/site-packages/numpy/core/include/numpy/']
+macosx_python_include_dir = ['/opt/miniconda3/envs/yarara/lib/python3.13/site-packages/numpy/core/include/numpy/']
 ```
 
 *Once path modified, run in a terminal:*
