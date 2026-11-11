@@ -194,18 +194,22 @@ python yarara_tree.py -s STARNAME -i SPECTRO_DRS
 
 *The process is initialized by the input table `Dace_extracted_table.csv` that should be located in `Yarara/STARNAME/data/s1d/SPECTRO_DRS/DACE_TABLE/Dace_extracted_table.csv` and contains the minimal information required.*
 
-*Those minimal informations are usually provided by standard DRS and extracted from the CCF *.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499).* 
+*Those minimal informations are usually provided by standard DRS and extracted from the CCF.fits header including: 1) fileroots of spectra to process, 2) jdb time, 3) CCF RVs, 4) BERV, 5) RV Doppler shift to apply and so on (see the example with TOI4499).* 
 
 *Open the DACE table of the TOI4499 dataset and update the path of the 'fileroot' columns to point correctly on your local machine*
 
 ```python
 import pandas as pd
+import os
 
-file = pd.read_csv('../YARARA_PUBLIC/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv',index_col=0)
+cwd = os.getcwd()
 
-file['fileroot'] = ...
 
-file.to_csv('../YARARA_PUBLIC/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv',index_col=0)
+file = pd.read_csv(cwd.replace('Python','')+'/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv',index_col=0)
+
+file['fileroot'] = [cwd+'/'+i.split('/')[-1] for i in file.fileroot.values]
+
+file.to_csv(cwd.replace('Python','')+'/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv')
 
 ```
 
