@@ -100,17 +100,18 @@ conda activate yarara
 conda env list
 ```
 
-*You can try to install all the libraries with the requirement.txt files (e.g `pip install -r requirements_3.13.5.txt`), otherwise you can follow the step-by-step guide here below.*
+*You can try to install all the libraries with the requirement.txt files, e.g.:* 
 
-*Move into the directory `Python/` and open an IPython shell:*
+```bash
+pip install -r requirements_3.13.5.txt
+```
+
+*Launch the following `trigger_test.py` code and install any missing required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
 
 ```bash
 cd .../GitHub/YARARA_PUBLIC/Python/
 ipython
 ```
-
-*Launch the following `trigger_test.py` code and install the required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
-
 
 ```python
 run trigger_test.py
