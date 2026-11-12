@@ -56,6 +56,8 @@ else:
     os.system("curl -L https://zenodo.org/records/20662204/files/STARNAME.zip -o STARNAME.zip && unzip -o STARNAME.zip")
 
     os.system('rm -r __MACOSX/')
+    os.system('mv STARNAME/ database/')
+    
     if os.path.exists(dir_root+'/Material/database/STARNAME'):
         os.system('rm STARNAME.zip')
         os.system('mv STARNAME/ database/')
