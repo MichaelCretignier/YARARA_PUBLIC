@@ -17,6 +17,8 @@ import my_functions as myf
 
 cwd = os.getcwd()
 
+os.makedirs(cwd+'/database/ATMOS', exist_ok=True)
+
 #YARARA ATMOSPHERIC MODELS
 
 X3 = pd.read_csv(cwd+'/Material_compile/XGB_train_atmos.csv',index_col=0)
