@@ -130,7 +130,7 @@ import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 conda install -c conda-forge gsl
 ```
 
-*To create the .so file in the /Python directory, run in a terminal:*
+*To create the .so file in the `/Python` directory, run in a terminal:*
 
 ```bash
 python setup_periodogram_new.py build
