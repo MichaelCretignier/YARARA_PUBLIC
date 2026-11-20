@@ -106,15 +106,10 @@ conda env list
 pip install -r requirements_3.13.5.txt
 ```
 
-*Some static products of the code need to be produced with your local installation:*
-
-```bash
-cd .../GitHub/YARARA_PUBLIC/Python/
-ipython
-```
+*After dthe dependencies installed, some static products of the code need to be produced with your local installation:*
 
 ```python
-run yarara_compile.py
+python yarara_compile.py
 ```
 
 *Launch the following `trigger_test.py` code and install any missing required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
