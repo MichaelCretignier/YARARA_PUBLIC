@@ -159,7 +159,7 @@ run trigger_test.py
 ```
 
 
-## ⑤ Directory tree-architecture 
+## ⑥ Directory tree-architecture 
 
 *YARARA uses a specific file tree architecture that can't be changed 
 It follows a star → instrument nesting.*
@@ -213,7 +213,7 @@ file.to_csv(cwd.replace('Python','')+'/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_
 
 *In principle, the `RAW/` does not need to be in `Yarara/` and can be everywhere, but I recommend it to make easier to share the data and code.*  
 
-## ⑥ Tutorial 
+## ⑦ Tutorial 
 
 *Open a terminal and launch an IPython shell.* 
 
@@ -294,7 +294,7 @@ table_transits.p = {'TOI4499': {'3.49-R2.1': [60338.925724], '5.54-R2.1': [60335
 
 A transiting planet around the star X with period 3.49 days, 2.1 earth radius and observed T0 at 60338.925724 and 60342.415724 should be specified as `'X':{'3.49-R2.1': [60338.925724,60342.415724]}`.
 
-## ⑦ Citations
+## ⑧ Citations
 
 Please cite the relevant works:
 
@@ -321,7 +321,7 @@ YARARA includes:
 7) a packaged version of [ARDENT](https://github.com/manustalport/ardent) (Stalport et al. 2025)
 
 
-## Uninstall
+## ⑨ Uninstall
 
 <a id="flag_uninstall"></a>
 
