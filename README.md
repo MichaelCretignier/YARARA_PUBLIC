@@ -130,15 +130,11 @@ import calculate_RV_line_by_line3 as calculate_RV_line_by_line
 conda install -c conda-forge gsl
 ```
 
-*Run in a terminal:*
+*To create the .so file in the /Python directory, run in a terminal:*
 
 ```bash
 python setup_periodogram_new.py build
 ```
-
-*And move `./build/*/periodogram_new3.cpython*.so` file created in the main `Python/` directory*
-
-*Repeat previous steps for `setup_calculate_RV_line_by_line_Bouchy.py`.*
 
 ```bash
 python setup_calculate_RV_line_by_line_Bouchy.py build
