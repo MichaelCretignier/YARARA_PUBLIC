@@ -621,37 +621,45 @@ class tableXY(object):
         self.seasons_species = np.hstack([np.ones(m)*(n+1) for n,m in enumerate(self.seasons_nb)])
 
     def fit_line(self,perm=1000,Plot=False,color='C0',standardize=True):
-        
-        if standardize:
-            mean_x = np.nanmean(self.x)
-            x_recentered = self.x-mean_x
-            x_std = np.nanstd(x_recentered)
-            z = x_recentered/x_std
+
+        if len(self.x)<3:
+            self.slope = 0
+            self.slope_std = 0
+            self.offset = 0
+            self.offset_std = 0
+            self.model = 0*self.y
+            self.sub_model = self.y-self.model
         else:
-            z = self.x
-            x_std = 1
+            if standardize:
+                mean_x = np.nanmean(self.x)
+                x_recentered = self.x-mean_x
+                x_std = np.nanstd(x_recentered)
+                z = x_recentered/x_std
+            else:
+                z = self.x
+                x_std = 1
 
-        base_vec = np.array([z**i for i in range(0,2)])
+            base_vec = np.array([z**i for i in range(0,2)])
 
-        coeff,sample = self.fit_base(base_vec,perm)
+            coeff,sample = self.fit_base(base_vec,perm)
 
-        self.offset,self.slope = np.mean(coeff,axis=1)
-        self.offset_std,self.slope_std = np.std(coeff,axis=1)
+            self.offset,self.slope = np.mean(coeff,axis=1)
+            self.offset_std,self.slope_std = np.std(coeff,axis=1)
 
-        self.model = np.dot(np.array([self.offset,self.slope])[:,np.newaxis].T,base_vec)[0]
-        self.sub_model = self.y-self.model
-        models = np.dot(coeff.T,base_vec)
+            self.model = np.dot(np.array([self.offset,self.slope])[:,np.newaxis].T,base_vec)[0]
+            self.sub_model = self.y-self.model
+            models = np.dot(coeff.T,base_vec)
 
-        if Plot:
-            self.plot()
-            sup = np.nanpercentile(models,84,axis=0)
-            inf = np.nanpercentile(models,16,axis=0)
-            plt.fill_between(self.x,inf,sup,color=color,alpha=0.5)
-            plt.plot(self.x,self.model,color='k',lw=3)
-            plt.plot(self.x,self.model,color=color,lw=1.5)
+            if Plot:
+                self.plot()
+                sup = np.nanpercentile(models,84,axis=0)
+                inf = np.nanpercentile(models,16,axis=0)
+                plt.fill_between(self.x,inf,sup,color=color,alpha=0.5)
+                plt.plot(self.x,self.model,color='k',lw=3)
+                plt.plot(self.x,self.model,color=color,lw=1.5)
 
-        self.slope/=x_std
-        self.slope_std/=x_std
+            self.slope/=x_std
+            self.slope_std/=x_std
 
     def transform_vector(self,Plot=False,data_driven_std=True):
         self.rm_seasons_outliers(m=3)
@@ -1750,7 +1758,6 @@ try:
             sub_db = pd.read_csv(cwd+'/database/ACTIVITY/Activity_Sindex_database.csv',index_col=0).loc[db['star']==starname]
         
         for s in rm_source:
-            print(sub_db)
             sub_db = sub_db.loc[sub_db['source']!=s]
 
         for s in add_source:
