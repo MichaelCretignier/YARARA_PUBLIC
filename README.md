@@ -317,3 +317,13 @@ YARARA includes:
 6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
 7) a packaged version of [ARDENT](https://github.com/manustalport/ardent) (Stalport et al. 2025)
 
+
+## Uninstall
+
+<a id="flag_uninstall"></a>
+
+*You can delete the yarara Python environment with:*
+
+```bash
+conda remove --name yarara --all
+```
