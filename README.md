@@ -106,7 +106,7 @@ conda env list
 pip install -r requirements_3.13.5.txt
 ```
 
-*Launch the following `trigger_test.py` code and install any missing required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
+*Some static products of the code need to be produced with your local installation:*
 
 ```bash
 cd .../GitHub/YARARA_PUBLIC/Python/
@@ -114,13 +114,13 @@ ipython
 ```
 
 ```python
-run trigger_test.py
+run yarara_compile.py
 ```
 
-*Finally, some static products of the code need to be produced with your local installation:*
+*Launch the following `trigger_test.py` code and install any missing required library asked after each crash or complain of the code, until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
 
 ```python
-run yarara_compile.py
+run trigger_test.py
 ```
 
 ## ④ Code C compilation
