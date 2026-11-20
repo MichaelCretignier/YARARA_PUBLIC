@@ -112,18 +112,6 @@ pip install -r requirements_3.13.5.txt
 python yarara_compile.py
 ```
 
-*You can check that the code is fully installed launching the following `trigger_test.py` code (install any missing required library asked after each crash or complain of the code), until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
-
-
-```bash
-cd .../GitHub/YARARA_PUBLIC/Python/
-ipython
-```
-
-```python
-run trigger_test.py
-```
-
 ## ④ Code C compilation
 
 <a id="flag_compile"></a>
@@ -154,6 +142,20 @@ python setup_periodogram_new.py build
 
 ```bash
 python setup_calculate_RV_line_by_line_Bouchy.py build
+```
+
+## ⑤ Check the installation
+
+*You can check that the code is fully installed launching the following `trigger_test.py` code (install any missing required library asked after each crash or complain of the code), until all the libraries are downloaded (check [C compilation](#flag_compile) for `ModuleNotFoundError: No module named` error):*
+
+
+```bash
+cd .../GitHub/YARARA_PUBLIC/Python/
+ipython
+```
+
+```python
+run trigger_test.py
 ```
 
 
