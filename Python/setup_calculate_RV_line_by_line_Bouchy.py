@@ -1,6 +1,7 @@
 import os
 import sys
 from distutils.core import Extension, setup
+import glob as glob
 
 gsl_path = sys.prefix
 
@@ -33,3 +34,10 @@ setup (name = 'Calculate the RV of a line using the Bouchy method with a spectra
         version = '1.0',
         description = '',
         ext_modules = [module1])
+
+for file_to_remove in glob.glob('./calculate_RV_line_by_line3*.so'):
+     os.remove(file_to_remove)
+file_created = glob.glob('./build/*/calculate_RV_line_by_line3*.so')
+os.system('mv '+file_created[0]+' ./')
+
+print('\n\n [INFO] calculate_RV_line_by_line_Bouchy module successfully built.\n')
