@@ -58,9 +58,8 @@ else:
     os.system('rm -r __MACOSX/')
     os.system('mv STARNAME/ database/')
     
-    if os.path.exists(dir_root+'/Material/database/STARNAME'):
+    if os.path.exists(dir_root+'/database/STARNAME'):
         os.system('rm STARNAME.zip')
-        os.system('mv STARNAME/ database/')
         check3 = True
     else:
         print(' [ERROR] Unzip did not work for YARARA STARNAME. Unzip the directory by yourself and move it inside YARARA/')
