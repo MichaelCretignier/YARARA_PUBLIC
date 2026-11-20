@@ -106,7 +106,7 @@ conda env list
 pip install -r requirements_3.13.5.txt
 ```
 
-*After dthe dependencies installed, some static products of the code need to be produced with your local installation:*
+*After the dependencies installed, some static products of the code need to be produced with your local installation:*
 
 ```python
 python yarara_compile.py
