@@ -65,6 +65,24 @@ else:
         print(' [ERROR] Unzip did not work for YARARA STARNAME. Unzip the directory by yourself and move it inside YARARA/')
 
 
+#ATMOS.zip
+if os.path.exists(dir_root+'/Material/database/ATMOS'):
+    print('\n[INFO] YARARA Material/database/ATMOS directory already exists. Delete it first to download it again.\n')
+else:
+    print('\n[INFO] Loading YARARA  Material/database/ATMOS directory (0.63Gb) from the Zenodo repository... Wait... ( ~ 1 min )\n')
+    
+    os.system("curl -L https://zenodo.org/records/24399703/files/ATMOS.zip -o ATMOS.zip && unzip -o ATMOS.zip")
+
+    os.system('rm -r __MACOSX/')
+    os.system('mv ATMOS/ database/')
+    
+    if os.path.exists(dir_root+'/database/ATMOS'):
+        os.system('rm ATMOS.zip')
+        check4 = True
+    else:
+        print(' [ERROR] Unzip did not work for YARARA ATMOS. Unzip the directory by yourself and move it inside YARARA/')
+
+
 #FINAL CHECK AND LOG
 
 if check1&check2&check3:
