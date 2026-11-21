@@ -318,11 +318,13 @@ A transiting planet around the star X with period 3.49 days, 2.1 earth radius an
 
 ## Output files
 
-1) `WORKSPACE/Analyse_ccf_saved.p`
-2) `WORKSPACE/Analyse_libe_by_line_iter.p`
-3) `WORKSPACE/Analyse_spectroscopy.p`
-4) `STAR_INFO/ID_Card.png` 
-5) `KEPLERIAN/STARNAME_*_timeseries.rdb` #timeseries
+1) `WORKSPACE/Analyse_ccf_saved.p` (CCF profiles)
+2) `WORKSPACE/Analyse_libe_by_line_iter.p` (LBL RVs)
+3) `WORKSPACE/Analyse_spectroscopy.p` (Master spectrum)
+4) `WORKSPACE/FLUX/Flux_flux.p` (spectrum time-series)
+5) `WORKSPACE/CONTINUUM/*.p` (yarara continuum time-series)
+6) `STAR_INFO/ID_Card.png` (YARARA summary ID card)
+7) `KEPLERIAN/STARNAME_*_timeseries.rdb` (final RV timeseries DACE compatible)
 
 ## ⑩ Uninstall
 
