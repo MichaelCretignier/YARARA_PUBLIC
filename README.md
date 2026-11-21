@@ -316,7 +316,7 @@ table_transits.p = {'TOI4499': {'3.49-R2.1': [60338.925724], '5.54-R2.1': [60335
 
 A transiting planet around the star X with period 3.49 days, 2.1 earth radius and observed T0 at 60338.925724 and 60342.415724 should be specified as `'X':{'3.49-R2.1': [60338.925724,60342.415724]}`.
 
-## Output files
+## ⑩ Output files
 
 1) `WORKSPACE/Analyse_ccf_saved.p` (CCF profiles)
 2) `WORKSPACE/Analyse_libe_by_line_iter.p` (LBL RVs)
@@ -326,7 +326,7 @@ A transiting planet around the star X with period 3.49 days, 2.1 earth radius an
 6) `STAR_INFO/ID_Card.png` (YARARA summary ID card)
 7) `KEPLERIAN/STARNAME_*_timeseries.rdb` (final RV timeseries DACE compatible)
 
-## ⑩ Uninstall
+## Uninstall
 
 <a id="flag_uninstall"></a>
 
