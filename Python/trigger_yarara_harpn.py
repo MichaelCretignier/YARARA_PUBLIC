@@ -1483,11 +1483,11 @@ if stage==29:
 
 try:
     sts.dir_root =  sts.dir_root.replace('s1d',product_v2)
+    if not os.path.exists(sts.dir_root+'WORKSPACE/Analyse_summary.p'):
+        sts.yarara_analyse_summary()
 except:
     pass
 
-if not os.path.exists(sts.dir_root+'WORKSPACE/Analyse_summary.p'):
-    sts.yarara_analyse_summary()
 
 if stage==30:    
     sub_dico1 = 'matching_mad'
