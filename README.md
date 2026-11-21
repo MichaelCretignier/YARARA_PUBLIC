@@ -11,6 +11,32 @@ YARARA (Yet Another RAssine Related Arborescence) is a code to process spectra t
 
 If you have any problem, please contact me at: michael.cretignier@physics.ox.ac.uk
 
+
+Please cite the relevant works:
+
+- **YARARA (V2)** — [Cretignier et al. 2024](https://ui.adsabs.harvard.edu/abs/2023A%26A...678A...2C/abstract)
+
+- **YARARA (V1)** — [Cretignier et al. 2021](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
+
+- **RASSINE** — [Cretignier et al. 2020b](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
+
+- **Atmospheric parameters** — [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
+
+- **MHK activity index** — [Cretignier et al. 2024a](https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.2940C/abstract) + [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
+
+- **VSINI** — Cretignier et al. (in prep.)
+
+YARARA includes:
+
+1) a packaged version of [RASSINE](https://github.com/MichaelCretignier/Rassine_public)
+2) a packaged version of [SNAKY](https://github.com/MichaelCretignier/SNAKY)
+3) a packaged version of [FINCH](https://github.com/MichaelCretignier/FINCH)
+4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
+5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
+6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
+7) a packaged version of [ARDENT](https://github.com/manustalport/ardent) (Stalport et al. 2025)
+
+
 ## ② Description
 
 <p align="center">
@@ -290,32 +316,13 @@ table_transits.p = {'TOI4499': {'3.49-R2.1': [60338.925724], '5.54-R2.1': [60335
 
 A transiting planet around the star X with period 3.49 days, 2.1 earth radius and observed T0 at 60338.925724 and 60342.415724 should be specified as `'X':{'3.49-R2.1': [60338.925724,60342.415724]}`.
 
-## ⑨ Citations
+## Output files
 
-Please cite the relevant works:
-
-- **YARARA (V2)** — [Cretignier et al. 2024](https://ui.adsabs.harvard.edu/abs/2023A%26A...678A...2C/abstract)
-
-- **YARARA (V1)** — [Cretignier et al. 2021](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
-
-- **RASSINE** — [Cretignier et al. 2020b](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..43C/abstract)
-
-- **Atmospheric parameters** — [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
-
-- **MHK activity index** — [Cretignier et al. 2024a](https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.2940C/abstract) + [Cretignier et al. 2024b](https://ui.adsabs.harvard.edu/abs/2024MNRAS.535.2562C/abstract)
-
-- **VSINI** — Cretignier et al. (in prep.)
-
-YARARA includes:
-
-1) a packaged version of [RASSINE](https://github.com/MichaelCretignier/Rassine_public)
-2) a packaged version of [SNAKY](https://github.com/MichaelCretignier/SNAKY)
-3) a packaged version of [FINCH](https://github.com/MichaelCretignier/FINCH)
-4) a packaged version of [ARVE](https://pypi.org/project/arve/) (Al Moullah et al. 2025)
-5) a packaged version of [L1 periodogram](https://github.com/nathanchara/l1periodogram) (Hara et al. 2017)
-6) a packaged version of [Kepmodel](https://www.astro.unige.ch/~delisle/kepmodel/doc/) (Delisle et al. 2016)
-7) a packaged version of [ARDENT](https://github.com/manustalport/ardent) (Stalport et al. 2025)
-
+1) `WORKSPACE/Analyse_ccf_saved.p`
+2) `WORKSPACE/Analyse_libe_by_line_iter.p`
+3) `WORKSPACE/Analyse_spectroscopy.p`
+4) `STAR_INFO/ID_Card.png` 
+5) `KEPLERIAN/STARNAME_*_timeseries.rdb` #timeseries
 
 ## ⑩ Uninstall
 
