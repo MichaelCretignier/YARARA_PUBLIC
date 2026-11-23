@@ -228,6 +228,7 @@ cwd = os.getcwd()
 file = pd.read_csv(cwd.replace('Python','')+'/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv',index_col=0)
 
 file['fileroot'] = [cwd.replace('Python','Yarara')+i.split('/Yarara')[-1] for i in file.fileroot.values]
+file['already_processed'] = 0
 
 file.to_csv(cwd.replace('Python','')+'/Yarara/TOI4499/data/s1d/HARPN_3.0.1/DACE_TABLE/Dace_extracted_table.csv')
 
