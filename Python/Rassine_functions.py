@@ -98,17 +98,23 @@ def ccf(wave,spec1,spec2,extended=1500):
     spec2 = np.hstack([np.zeros(extended),spec2,np.zeros(extended)])
     wave = np.hstack([np.arange(-extended*dwave+wave.min(),wave.min(),dwave),wave,np.arange(wave.max()+dwave,(extended+1)*dwave+wave.max(),dwave)])
     shift = np.linspace(0,dwave,10)[:-1]
-    shift_save = []
+    # FFT circular cross-correlation produces all 121 integer lags in one pass
+    # instead of materialising and multiplying 121 rolled arrays per shift.
+    # Matches the original np.roll(new_spec, k) convention, including wrap.
     sum_spec = np.sum(spec2)
-    convolution = []
-    for j in shift:
-        new_spec = interp1d(wave+j,spec2,kind='cubic', bounds_error=False, fill_value='extrapolate')(wave)
-        for k in np.arange(-60,61,1):
-            new_spec2 = np.hstack([new_spec[-k:],new_spec[:-k]])
-            convolution.append(np.sum(new_spec2*spec1)/sum_spec)
-            shift_save.append(j+k*dwave)
-    shift_save = np.array(shift_save)
-    return (c_lum*10**shift_save)-c_lum, np.array(convolution)
+    fft_spec1 = np.fft.rfft(spec1)
+    lags = np.arange(-60, 61)
+    shift_save = np.empty((len(shift), len(lags)), dtype=float)
+    convolution = np.empty_like(shift_save)
+    for i, j in enumerate(shift):
+        new_spec = interp1d(wave+j, spec2, kind='cubic',
+                            bounds_error=False, fill_value='extrapolate')(wave)
+        circular = np.fft.irfft(fft_spec1 * np.conj(np.fft.rfft(new_spec)),
+                                n=len(spec1))
+        convolution[i] = circular[lags % len(spec1)] / sum_spec
+        shift_save[i] = j + lags * dwave
+    shift_save = shift_save.ravel()
+    return (c_lum * 10**shift_save) - c_lum, convolution.ravel()
 
 
 def check_none_negative_values(array):

@@ -210,7 +210,7 @@ if anchor_file!='':
 
 if spectrum_name.split('.')[-1]=='fits': # to load a fits file 
     header = fits.getheader(spectrum_name) # load the fits header
-    spectre_step = fits.getheader(spectrum_name)['CDELT1']
+    spectre_step = header['CDELT1']
     spectrei = fits.getdata(spectrum_name).astype('float64') # the flux of your spectrum
     grid = np.linspace(header['CRVAL1'], header['CRVAL1']+(len(spectrei)-1)*spectre_step, len(spectrei)) # the grid of wavelength of your spectrum (assumed equidistant in lambda)
 else: # to load a pickle dictionnary, csv file or txt file
@@ -401,8 +401,13 @@ if  par_fwhm == 'auto':
     if CCF_mask != 'master':
         mask_harps = np.genfromtxt(CCF_mask+'.txt')
         line_center = ras.doppler_r(0.5*(mask_harps[:,0]+mask_harps[:,1]),RV_sys)[0]
-        distance = np.abs(grid - line_center[:,np.newaxis])   
-        index = np.argmin(distance,axis=1)
+        # grid is ascending: nearest-neighbour lookup without the enormous
+        # (number_of_mask_lines x number_of_spectral_pixels) temporary matrix.
+        pos = np.searchsorted(grid, line_center)
+        right = np.clip(pos, 0, len(grid) - 1)
+        left = np.maximum(right - 1, 0)
+        index = np.where(np.abs(grid[left] - line_center) <=
+                         np.abs(grid[right] - line_center), left, right)
         mask = np.zeros(len(spectre))
         mask[index] = mask_harps[:,2]
         log_mask = interp1d(np.log10(grid),mask, kind='linear', bounds_error=False, fill_value='extrapolate')(log_grid)        
@@ -650,11 +655,9 @@ loc_max_time = time.time()
 if not only_print_end:
     print(' Time of the step : %.2f'%(loc_max_time-begin))
 
-waves = wave - wave[:,np.newaxis]
-distance = np.sign(waves)*np.sqrt((waves)**2+(flux - flux[:,np.newaxis])**2)
-distance[distance<0] = 0
-
-numero = np.arange(len(distance)).astype('int')
+# Avoid the dense NxN pairwise distance matrix.  Only points to the right
+# and within the current rolling diameter can possibly be selected.
+# This reduces peak memory from O(N^2) to O(N), without changing the criterion.
 
 # =============================================================================
 #  PENALITY
@@ -975,8 +978,6 @@ if not only_print_end:
 if not only_print_end:
     print('\n Rolling pin is rolling : LOADING' )
 
-mask = (distance>0)&(distance<2.*par_R)
-
 loop = 'y'
 count_iter = 0
 k_factor = []
@@ -990,14 +991,22 @@ while loop == 'y':
     
     while (len(wave)-j>3):
         par_R = float(radius[j]) #take the radius from the penality law
-        mask = (distance[j,:]>0)&(distance[j,:]<2.*par_R) #recompute the points closer than the diameter if Radius changed with the penality      
-        while np.sum(mask)==0:
-            par_R *=1.5
-            mask = (distance[j,:]>0)&(distance[j,:]<2.*par_R) #recompute the points closer than the diameter if Radius changed with the penality      
-        p1 = np.array([wave[j],flux[j]]).T #vector of all the local maxima 
-        p2 = np.array([wave[mask],flux[mask]]).T #vector of all the maxima in the diameter zone
-        delta = p2 - p1 # delta x delta y
-        c = np.sqrt(delta[:,0]**2+delta[:,1]**2) # euclidian distance 
+        while True:
+            # Sorted wavelength means any valid candidate lies in [j+1, stop).
+            stop = np.searchsorted(wave, wave[j] + 2.0 * par_R, side='left')
+            candidates = np.arange(j + 1, stop)
+            dx_candidate = wave[candidates] - wave[j]
+            dy_candidate = flux[candidates] - flux[j]
+            candidate_dist = np.sqrt(dx_candidate**2 + dy_candidate**2)
+            valid = (candidate_dist > 0) & (candidate_dist < 2.0 * par_R)
+            if np.any(valid):
+                candidates = candidates[valid]
+                break
+            par_R *= 1.5
+        p1 = np.array([wave[j], flux[j]])
+        delta = np.column_stack((wave[candidates] - wave[j],
+                                 flux[candidates] - flux[j]))
+        c = np.sqrt(delta[:,0]**2+delta[:,1]**2)
         h = np.sqrt(par_R**2-0.25*c**2) 
         cx = p1[0] + 0.5*delta[:,0] - h/c*delta[:,1] #x coordinate of the circles center
         cy = p1[1] + 0.5*delta[:,1] + h/c*delta[:,0] #y coordinates of the circles center
@@ -1005,7 +1014,7 @@ while loop == 'y':
         cond1 = (cy-p1[1])>=0
         thetas = cond1*(-1*np.arccos((cx - p1[0])/par_R)+np.pi) + (1-1*cond1)*(-1*np.arcsin((cy - p1[1])/par_R) + np.pi)
         j2 = thetas.argmin()
-        j = numero[mask][j2] #take the numero of the local maxima falling in the diameter zone
+        j = candidates[j2] #same candidate ordering as the original dense mask
         keep.append(j)
     flux = flux[keep] #we only keep the local maxima with the rolling pin condition
     wave = wave[keep]
@@ -1046,10 +1055,6 @@ while loop == 'y':
         elif loop == 'y':
             par_R = 1.5*R_old
             radius = 1.5*radius
-        waves = wave - wave[:,np.newaxis]
-        distance = np.sign(waves)*np.sqrt((waves)**2+(flux - flux[:,np.newaxis])**2)
-        distance[distance<0]=0
-        numero = np.arange(len(distance)).astype('int')
         count_iter+=1
     else:
         loop = 'n'
@@ -1852,7 +1857,7 @@ if spectrei_err is not None:
 output['parameters']['filename'] = 'RASSINE_'+new_file+'.p'
 
 ras.save_pickle(output_dir+'RASSINE_'+new_file+'.p',output)
-print('Output file saved under : %s (SNR at 5500 : %.0f)'%(output_dir+'RASSINE_'+new_file+'.p',output['parameters']['SNR_5500']))
+print('[%s] Output file saved under : %s (SNR at 5500 : %.0f)'%(time.strftime('%H:%M:%S'),output_dir+'RASSINE_'+new_file+'.p',output['parameters']['SNR_5500']))
 
 if False:
     ras.make_sound('Congratulations ! Racine has finished your spectra normalisation. Time to make science.')

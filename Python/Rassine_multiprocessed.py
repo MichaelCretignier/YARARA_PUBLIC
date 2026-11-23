@@ -12,6 +12,7 @@ import getopt
 import glob as glob
 import multiprocessing as multicpu
 import os
+import runpy
 import sys
 import threading
 from colorama import Fore
@@ -117,14 +118,21 @@ def run_matching_wrapper(args):
 
 
 def run_rassine(file_liste):
-    starting.acquire() # no other process can get it until it is released
-    threading.Timer(6.0, starting.release).start() # release in 6 seconds
-    if anchor_file=='':
-        for n in file_liste:
-            os.system('python Rassine.py -s '+n+' -o '+output_dir+' -a '+str(feedback)+' -P '+str(only_print_end)+' -e '+str(plot_end))
-    else:
-        for n in file_liste:
-            os.system('python Rassine.py -s '+n+' -o '+output_dir+' -a '+str(feedback)+' -P '+str(only_print_end)+' -l '+anchor_file+' -e '+str(plot_end))            
+    # Run the driver in this worker process: Python/NumPy/SciPy imports are
+    # cached across spectra instead of spawning a new interpreter per file.
+    # Preserve the CLI flags and isolate argv for the existing Rassine.py code.
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Rassine.py')
+    previous_argv = sys.argv
+    try:
+        for name in file_liste:
+            sys.argv = [script, '-s', str(name), '-o', str(output_dir),
+                        '-a', str(feedback), '-P', str(only_print_end),
+                        '-e', str(plot_end)]
+            if anchor_file not in ('', 'unspecified'):
+                sys.argv.extend(['-l', str(anchor_file)])
+            runpy.run_path(script, run_name='__main__')
+    finally:
+        sys.argv = previous_argv
 
 def run_matching_diff(file_liste):
     starting.acquire() # no other process can get it until it is released
@@ -158,8 +166,11 @@ def main():
             for n,c in enumerate(chunks):
                 print(' Chunks to be processed in rassine multiprocessed (CPU=%.0f):'%(n))
                 print(pd.DataFrame(c))
-            with multicpu.Pool(processes=nthreads, initializer=init, initargs=(multicpu.Lock(),)) as pool:
-                pool.map(run_rassine, chunks)
+            if nthreads == 1:
+                run_rassine(chunks[0])
+            else:
+                with multicpu.Pool(processes=nthreads) as pool:
+                    pool.map(run_rassine, chunks)
             print('[INFO] Number of core = %.0f'%(nthreads))
 
         make_sound('Racine Multiprocessing has finished')
