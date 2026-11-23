@@ -3667,8 +3667,8 @@ class spec_time_series(object):
                 results = job.get_results()
                 print('\n [INFO] GAIA QUERY SKY COORD [%.2f,%.1f]:\n'%(mv,rv_sys))
                 print(results)
-            except TimeoutError:
-                print(" [ERROR] Cannot access the GAIA servor")
+            except:
+                print(Fore.YELLOW +" [ERROR] Cannot access the GAIA servor"+Fore.RESET)
                 results = []
 
         else:
@@ -32343,12 +32343,14 @@ class spec_time_series(object):
 
         mask_flag = np.array(self.table.flag).astype('bool')
 
-        self.debug = (mask_flag,matrix,w,nb_comp,mask_time)
+        self.debug = (mask_flag,matrix,w,nb_comp,mask_time, line)
 
         stop=False
         zscore,phi,base_vec = matrix.dim_reduction(reduction,nb_comp,w,mask_time=mask_time*(~mask_flag))
         if zscore is None:
             stop = True
+
+        print(base_vec[:,0])
 
         percentages = np.zeros(len(base_vec.T))
         z_values = np.zeros(len(base_vec.T))
