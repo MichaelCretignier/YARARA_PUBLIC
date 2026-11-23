@@ -1488,7 +1488,6 @@ try:
 except:
     pass
 
-
 if stage==30:    
     sub_dico1 = 'matching_mad'
                
@@ -1648,7 +1647,7 @@ if stage==34:
     # final correction 
     # =============================================================================
     
-    sts.lbl_pca(reduction='pca', sub_dico=sub_dico1, kw_dico='lbl_iter', col=0, product=product_v2,
+    sts.lbl_pca(reduction='pca', sub_dico=sub_dico1, kw_dico='lbl', col=0, product=product_v2,
                 nb_comp_kept='auto', ordering='var_lbl', ext='_empca', color_residues='k',
                 contam_training=True, recenter=True, standardize=True, valid_lines=True, wave_bins=0, depth_bins=0,   
                 cross_validation=True, cv_percent_rm=20, cv_sim=100, nb_comp=10, 
