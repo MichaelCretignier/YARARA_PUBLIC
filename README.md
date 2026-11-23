@@ -281,10 +281,10 @@ run trigger_yarara_harpn.py -s TOI4499 -b 0 -e 1 -D 3.0.1
 run trigger_yarara_harpn.py -s TOI4499 -b 2 -e 14 -D 3.0.1
 ```
 
-4) YARARA second loop (main loop) with the `-r` option specify to the code that the master spectrum (created in STAGE=14) has to be used:
+4) YARARA second loop (main loop) with the `-r master` option specify to the code that the master spectrum (created in STAGE=14) has to be used. Start to `-b 3` and not 2:
 
 ```python
-run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master # start on 3 and not 2! 
+run trigger_yarara_harpn.py -s TOI4499 -b 3 -e 40 -D 3.0.1 -r master
 ```
 
 *The second iteration loop start on stage 3 and not 2 since stage 2 is erasing the master spectrum produced in the first iteration loop.*
