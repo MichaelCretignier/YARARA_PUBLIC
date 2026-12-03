@@ -1584,7 +1584,7 @@ if stage==29:
     sts.import_snaky(drs='1.0')
 
     sts.yarara_ID_card()#ins='INS_MERGED')
-    
+
     if close_figure:
         plt.close('all')
 
@@ -1601,6 +1601,13 @@ if stage==30:
         print(' [INFO] YARARA reduced correctly up to the end !\n')
     except:
         print(' [WARNING] Cannot save the qc file yarara \n')
+
+myr.print_iter(time.time() - begin)
+
+try:
+    sts.plot_info_reduction(kw='yarara_%.0f_%.0f'%(stage_init,stage_break))
+except:
+    pass
     
 
 # =============================================================================
