@@ -333,6 +333,7 @@ if stage==0:
     sts.yarara_simbad_check_coordinates(update=False)
     sts.yarara_db_query()
     sts.yarara_obs_info(kw=['instrument',[ins]])
+
     sts.yarara_galactic_coordinates()
     plt.close()
 
@@ -1327,7 +1328,7 @@ if stage==22:
                             product=product,
                             all_dico=['all','light','minimum'][1],#int(fast)],
                             )
-
+    
     sts.kitcat_statistic_lbl(sub_dico='matching_diff', clean=False, telluric_tresh=1, produce_mask=False)  
 
     plt.close('all')

@@ -2451,8 +2451,12 @@ class spec_time_series(object):
     # IMPORT SUMMARY TABLE
     # =============================================================================
     
-    def import_snaky(self, copy_info=True):
-        self.snaky_star_info = pd.read_pickle(self.dir_root.replace('Yarara','Snaky')+'STAR_INFO/Stellar_info_'+self.starname+'.p')  
+    def import_snaky(self, copy_info=True, drs=None):
+        path_snaky = self.dir_root.replace('Yarara','Snaky')+'STAR_INFO/Stellar_info_'+self.starname+'.p' 
+        if drs is not None:
+            path_snaky = path_snaky.replace(self.instrument,self.instrument+'_%s'%(str(drs)))
+        self.snaky_star_info = pd.read_pickle(path_snaky)  
+        
         if copy_info:
             self.import_star_info()
             for k in ['Rv_sys','Mstar','Rstar','Teff','Log_g','FeH','Vsini','RHK','MHK','stellar_template','SB1','SB2']:
@@ -4513,7 +4517,7 @@ class spec_time_series(object):
 
         table = table[input_class.mask_qc]
         table['ins'] = self.instrument
-        table['drs_version'] = self.instrument.split('_')[1]
+        table['drs_version'] = self.instrument.split('_')[-1]
         
         matching = {'fwhm':'ccf_fwhm','sig_fwhm':'ccf_fwhm_std',
                     'bis_span':'BIS','sig_bis_span':'BIS_std',
@@ -7693,7 +7697,6 @@ class spec_time_series(object):
         for file in files:
             file = pd.read_pickle(file)
             arcfiles.append(file['parameters']['arcfiles'])
-        arcfiles = np.array(arcfiles)
         
         if path is None:
             dace_file = '/'.join(self.directory.split('/')[0:-2])+'/DACE_TABLE/Dace_extracted_table.csv'
@@ -13184,9 +13187,9 @@ class spec_time_series(object):
             except:
                 fwhm = np.array([3.0]*len(self.table.jdb))
             
-        fwhm_max = [5,8][self.instrument.split('_')[0][:-2]=='CORALIE']
-        fwhm_min = [2,3][self.instrument.split('_')[0][:-2]=='CORALIE']
-        fwhm_default = [3,5][self.instrument.split('_')[0][:-2]=='CORALIE']
+        fwhm_max = [5,8][(self.instrument.split('_')[0][:-2]=='CORALIE')|(self.instrument.split('_')[0]=='SOPHIE')]
+        fwhm_min = [2,3][(self.instrument.split('_')[0][:-2]=='CORALIE')|(self.instrument.split('_')[0]=='SOPHIE')]
+        fwhm_default = [3,5][(self.instrument.split('_')[0][:-2]=='CORALIE')|(self.instrument.split('_')[0]=='SOPHIE')]
         if np.percentile(fwhm,95)>fwhm_max:
             print(Fore.YELLOW + '\n [WARNING] FWHM of tellurics larger than %.0f km/s (%.1f), reduced to default value of %.0f km/s'%(fwhm_max,np.percentile(fwhm,95),fwhm_default)+ Fore.RESET)
             myf.make_sound('warning')
@@ -15014,7 +15017,9 @@ class spec_time_series(object):
                 magnitude = np.round(-2.5*np.log10(flux)+11.45,2) # constant from stars
             elif instrument=='CORALIE98':
                 magnitude = np.round(-2.5*np.log10(flux)+11.45,2) # constant from stars
-            
+            elif instrument=='SOPHIE':
+                magnitude = np.round(-2.5*np.log10(flux)+11.45,2) # constant from stars
+
             print(' [INFO] YARARA magnitude : %.2f'%(magnitude)+' vs. SIMBAD:',self.star_info['magV']['fixed'])
             self.yarara_star_info(magV=['YARARA',magnitude])
 
@@ -23802,6 +23807,8 @@ class spec_time_series(object):
         if substract_model:
             model*=0
 
+        model = np.array(model,dtype=np.float64)
+
         dace.y+=model
         new.y+=model
         old.y+=model
@@ -23977,6 +23984,8 @@ class spec_time_series(object):
             model*=0
         if rv_shift is not None:
             model-=rv_shift
+
+        model = np.array(model,dtype=np.float64)
 
         dace.y+=model ; new.y+=model ; old.y+=model ; last.y+=model
         dace.detrend_poly.y+=model ; new.detrend_poly.y+=model ; old.detrend_poly.y+=model ; last.detrend_poly.y+=model
@@ -30165,6 +30174,8 @@ class spec_time_series(object):
         self.import_star_info()
         if self.star_info['seasons_t0']['fixed']!=0:
             seasons_t0 = self.star_info['seasons_t0']['fixed'][-1]
+            if seasons_t0!=seasons_t0:
+                seasons_t0 = self.star_info['seasons_t0']['fixed'][0]
         else:
             seasons_t0 = self.star_info['seasons_t0']['YARARA']
         
@@ -30336,6 +30347,8 @@ class spec_time_series(object):
 
         if self.star_info['seasons_t0']['fixed']!=0:
             seasons_t0 = self.star_info['seasons_t0']['fixed'][-1]
+            if seasons_t0!=seasons_t0:
+                seasons_t0 = self.star_info['seasons_t0']['fixed'][0]
         else:
             seasons_t0 = self.star_info['seasons_t0']['YARARA']
 

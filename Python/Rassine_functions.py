@@ -1117,7 +1117,27 @@ def preprocess_fits(files_to_process, instrument='HARPS', plx_mas=0, final_sound
                     spectre *= 400780143771.18976 #calibrated with HD8651 2016-12-16 AND 2013-10-24
                 
                 spectre /= (1.4e10/125**2) #calibrated to match with HARPS SNR
-            
+
+            if instrument=='SOPHIE':
+                snr = np.zeros(38)*np.nan
+                flux_cont = np.ones(len(snr)) 
+                for i in np.arange(0,39):
+                    try:
+                        snr[i] = header['HIERARCH OHP DRS CAL EXT SN%.0f'%(i)]
+                    except:
+                        pass
+
+                if np.sum(snr==snr)==len(snr):
+                    flux_cont = snr**2
+                    wave_bin = np.linspace(wave_min,wave_max,len(snr))
+
+                    continuum_estimate = np.array([np.nanpercentile(i,99) for i in np.array_split(spectre,38)])
+                    wave_estimate = np.array([np.nanpercentile(i,50) for i in np.array_split(grid,38)])
+
+                    continuum_real = interp1d(wave_bin, flux_cont, kind = 'linear', bounds_error = False, fill_value = 'extrapolate')(grid)
+                    continuum_rough = interp1d(wave_estimate, continuum_estimate, kind = 'linear', bounds_error = False, fill_value = 'extrapolate')(grid)
+                    spectre = spectre/continuum_rough*continuum_real
+                
             try:
                 mjd = table.loc[table['fileroot']==spectrum_name,'mjd'].values[0]                
             except NameError:
@@ -1380,6 +1400,7 @@ def preprocess_prematch_stellar_frame(files_to_process, rv=0, dlambda=None, wave
         print('Loading the data, wait... \n') 
         nb_total = len(files_to_process)
         step = int(np.min([250,nb_total/10]))
+        step = np.max([step,1])
         for j in files_to_process:
             i+=1
             if not (i%step):

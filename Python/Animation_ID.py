@@ -733,7 +733,17 @@ for t in tqdm(time):
     save = []
     for offset,f in enumerate(files_yv2):
         instrument = f.split('/s1d/')[1].split('/')[0]
-        color = {'HARPS03':'C0','HARPS15':'C1','ESPRESSO18':'C2','HARPN':'C3','ESPRESSO19':'C4','CORALIE14':'C5'}[instrument.split('_')[0]]
+        color = {
+            'HARPS03':'C0',
+            'HARPS15':'C1',
+            'ESPRESSO18':'C2',
+            'HARPN':'C3',
+            'ESPRESSO19':'C4',
+            'CORALIE14':'C5',
+            'SOPHIE':'C6',
+            'EXPRES':'C7',
+            'NEID':'C8'
+            }[instrument.split('_')[0]]
         file_yv2 = pd.read_csv(f,index_col=0)
         file_yv2['deciyear'] = myf.conv_time(np.array(file_yv2['jdb']))[1]
         vec = myc.tableXY(np.array(file_yv2['deciyear']),np.array(file_yv2['rv']),np.array(file_yv2['rv_std']))

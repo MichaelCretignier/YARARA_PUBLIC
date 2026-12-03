@@ -259,7 +259,7 @@ if stage==-1:
     
     #in topython terminal, change the Trigger file 
 
-    myf.launch_os('python Rassine_trigger.py -s %s -i %s -a %s -b %s -d %s -l 0.01 -o %s'%(star, ['SOPHIE','ESPRESSO'][drs_version!='old'], str(rassine_full_auto), str(bin_length), ins, directory_rassine+'/'))
+    myf.launch_os('python Rassine_trigger.py -s %s -i %s -a %s -b %s -d %s -l 0.01 -o %s'%(star, 'SOPHIE', str(rassine_full_auto), str(bin_length), ins, directory_rassine+'/'))
     
     reduced_files = glob.glob(directory_reduced_rassine+'RASSINE*.p')
 
@@ -336,13 +336,15 @@ if stage==0:
     sts.yarara_flux_density()
     sts.keplerian_push_candidates()
 
-    sts.yarara_check_rv_sys()
-    sts.yarara_check_fwhm()
+    sts.yarara_rough_rv_sys()
+    sts.yarara_check_rv_sys_wrapper()
     plt.close('all')
     
     harps_mask = sts.yarara_ccf(mask=sts.mask_harps, ccf_oversampling=1, plot=True, save=True, rv_range=None) 
     sts.yarara_master_ccf('matching_diff',name_ext='_mask_HARPS')
     sts.supress_weird_ccf(sub_dico='matching_diff', supress=True)
+
+    sts.yarara_correct_secular_acc(update_rv=True)    
 
     magicat = pd.read_pickle(root+'/Python/MASK_CCF/Magicat.p')
     yv0 = sts.yarara_ccf(mask=magicat, ccf_oversampling=1, plot=True, save=True, rv_range=None, check_snr_line=False) 
@@ -443,14 +445,13 @@ if stage==1:
     sts.yarara_median_master(sub_dico = 'matching_diff', 
                                 continuum = 'linear',
                                 method = 'median', #if smt else than max, the classical weighted average of v1.0
-                                approx_telluric=False,
-                                smooth_box=1)
+                                approx_telluric=False)
 
     sts.import_closest_sp()
 
     try:
         sts.yarara_snaky(sub_dico='matching_diff')
-        sts.import_snaky()
+        sts.import_snaky(drs='1.0')
     except:
         pass
 
@@ -485,8 +486,7 @@ if stage==2:
         sts.yarara_median_master(sub_dico = 'matching_cosmics', 
                          continuum = 'linear',
                          method = 'mean', #if smt else than max, the classical weighted average of v1.0
-                         approx_telluric=False,
-                         smooth_box=1)
+                         approx_telluric=False)
         
         sts.yarara_telluric(sub_dico = 'matching_cosmics', 
                             continuum = 'linear',
@@ -498,8 +498,33 @@ if stage==2:
         sts.yarara_median_master(sub_dico = 'matching_cosmics', 
                                  continuum = 'linear',
                                  method = 'mean', #if smt else than max, the classical weighted average of v1.0
-                                 approx_telluric = False,
-                                 smooth_box = 1)
+                                 approx_telluric = False)
+
+    sts.yarara_temperature_variation(plot = True, sub_dico = 'matching_cosmics')
+    sts.yarara_iron_lines()
+    sts.yarara_atmos_xgb_spectroscopy()
+    sts.yarara_starinfo_database(starname=sts.starname) #needed for ca2_cleaned
+    sts.yarara_stellar_atmos(sub_dico='matching_diff', reference='master', continuum='linear') #sub_dico only for errorbars
+    sts.yarara_atmos_comparative()
+
+    sts.yarara_correct_continuum_absorption(model=None, T=None, g=None)
+    sts.yarara_ca2_cleaned2(sub_dico='matching_cosmics')
+    sts.yarara_activity_mhk(sub_dico='matching_cosmics',fit_model='amp')
+    mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',trend_degree=0,automatic_fit=False,offset_instrument='no!',predict='today')
+
+    sts.yarara_activity_rv_std(code='ARVE')
+
+    sts.yarara_ID_card()
+
+    v = sts.import_ccf_timeseries('CCF_'+sts.mask_harps,'matching_diff','rv')
+    sts.keplerian_get_component()
+    v.y += sts.keplerian_full.y
+    sts.export_to_dace(v,ext='_v0_ccf',ccf_dico='matching_diff')
+
+    v = sts.import_dace_sts()
+    sts.keplerian_get_component()
+    v.y += sts.keplerian_full.y
+    sts.export_to_dace(v,ext='_drs',ccf_dico='matching_diff')
 
     if close_figure:
         plt.close('all')
@@ -517,8 +542,7 @@ if stage==3:
         #MEDIAN MASTER FOR TELLURIC CORRECTION
         sts.yarara_median_master(sub_dico = 'matching_cosmics', 
                                  continuum = 'linear',
-                                 method = 'mean', #if smt else than max, the classical weighted average of v1.0
-                                 smooth_box=1)
+                                 method = 'mean')
 
     sts.yarara_telluric(sub_dico = 'matching_cosmics', 
                         mask='telluric',
@@ -532,8 +556,7 @@ if stage==3:
         #MEDIAN MASTER FOR TELLURIC CORRECTION
         sts.yarara_median_master(sub_dico = 'matching_cosmics', 
                                  continuum = 'linear',
-                                 method = 'mean', #if smt else than max, the classical weighted average of v1.0
-                                 smooth_box=1)
+                                 method = 'mean')
 
 
     sts.yarara_telluric(sub_dico = 'matching_cosmics', 
@@ -569,8 +592,7 @@ if stage==4:
         #MEDIAN MASTER FOR TELLURIC CORRECTION
         sts.yarara_median_master(sub_dico = 'matching_cosmics', 
                                  continuum = 'linear',
-                                 method = 'mean', #if smt else than max, the classical weighted average of v1.0
-                                 smooth_box=1)
+                                 method = 'mean')
 
     #TELLURIC FOR MEDIAN MASTER
     sts.yarara_telluric(sub_dico = 'matching_cosmics', 
@@ -768,7 +790,7 @@ if stage==9:
                              continuum = 'linear',
                              method = 'median', #if smt else than max, the classical weighted average of v1.0
                              supress_telluric=False,
-                             shift_spectrum=False)
+                             shift_spectrum=None)
     
     if reference!='master':
         sts.import_material()
@@ -842,8 +864,8 @@ if stage==11:
     
     sts.import_telluric(ext='')
     
-    command_line = sts.yarara_preprocess_mask(sub_dico_ref='matching_diff', sub_dico='matching_mad', method='stack', 
-                                              plot=True, template_telluric=False, shift_spectrum=True)
+    command_line = sts.yarara_preprocess_mask(sub_dico_ref='matching_cosmics', sub_dico='matching_mad', method='stack', 
+                                              plot=True, template_telluric=False, shift_spectrum=np.array(sts.table.ccf_rv), rhk_percentile=100)
     
     myf.make_sound('Kitcat will be launched in a few seconds')
     #take the line code printed by yarara
@@ -1171,7 +1193,7 @@ if stage==23:
              continuum = 'linear',
              method = 'median', #if smt else than max, the classical weighted average of v1.0
              supress_telluric=False, 
-             shift_spectrum=True,
+             shift_spectrum=np.array(sts.table.ccf_rv),
              mask_percentile = [None,50])
 
     sts.export_master_srf()
@@ -1411,32 +1433,28 @@ if stage==27:
 # =============================================================================
 
 if stage==28:
-
     sts.import_table()
-    substract_model = False
-    rv_std_ins = 2.0
+    sts.import_lbl_iter()
+    rv_std_sg = 0#sts.star_info['SG']['ARVE']
+    rv_std_oscgran = np.array(sts.table.rv_texp_std)
+    rv_std_ins = np.sqrt(2.0**2 + rv_std_sg**2 + rv_std_oscgran**2) 
+    sts.keplerian_push_candidates()
+    
+    p_min = 2
+    deg = 0
     
     vec_shell = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname,'matching_shell','rv')    
     vec_color = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname,'matching_color','rv')    
-    vec_lbl2 = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname,'matching_empca','rv')
-    vec_lbl = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname,'matching_mad','rv')
+    vec_lbl2 = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname, 'matching_empca', 'rv')
+    vec_lbl = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname, 'matching_mad', 'rv')
     vec_ref = sts.import_dace_sts()
-
-    sts.keplerian_get_component()
-    model_unresolved = sts.keplerian_unresolved_model.y
-    model_trend = sts.keplerian_trend_model.y
-    model_prefitted = sts.keplerian_model.y
-    for v in [vec_ref, vec_lbl, vec_lbl2, vec_shell, vec_color]:
-        v.species_recenter(species=sts.table['ins'],ref=0) 
-        if not substract_model:
-            v.y+=model_prefitted
-
+              
     ts = {sb:v for  sb,v in zip(['yarara_drs','yarara_mad','yarara_shell','yarara_color','yarara_empca'],[vec_ref, vec_lbl, vec_shell, vec_color, vec_lbl2])}
     
     file_base_vec = pd.read_pickle(sts.dir_root+'KEPLERIAN/Vectors_fitted.p')
     for name in list(ts.keys()):
         base_vec = None
-        photon_noise = rv_std_ins+0.3#'auto'
+        photon_noise = np.nanmedian(rv_std_ins)#'auto'
         sb = 'matching_'+name.split('_')[1]
         if name=='yarara_drs':
             vec = vec_ref.copy()        
@@ -1444,25 +1462,20 @@ if stage==28:
             vec = vec_lbl.copy()
         if sb in file_base_vec.keys():
             base_vec = np.array(file_base_vec[sb]['components'])
-        sts.periodogram_l1(vec, base_vec=base_vec, name_ext='_'+name, photon_noise=photon_noise, sort_val='period', p_min=p_min, fap_min=int(np.log10(fap/100)), species=sts.table['ins'],filter_harmonics=0.05)
+
+        sts.periodogram_l1(vec, base_vec=base_vec, name_ext='_'+name, photon_noise=photon_noise, sort_val='period', p_min=p_min, fap_min=int(np.log10(fap/100)), filter_harmonics=0.03)
         ts[name].l1_table = vec.l1_table
         plt.close('all')
 
     signal_periods = np.array(ts['yarara_empca'].l1_table['period'])
-    if sts.starname=='Sun':
-        if len(signal_periods)>5:
-            signal_periods = signal_periods[0:5]
     
     sts.keplerian_clean()
-    
+        
     for name in list(ts.keys()):
         v = ts[name]
-        sts.periodogram_kep(v, photon_noise=rv_std_ins, jitter=0.0, fap=fap, name_ext='_'+name, deg=1, p_min=p_min, periods=list(v.l1_table['period']), name_pre='l1_', fit_ecc=True, species=sts.table['ins'], periodic=0.25)
+        sts.periodogram_kep(v, photon_noise=rv_std_ins, jitter=0.0, fap=fap, name_ext='_'+name, deg=1, p_min=p_min, periods=list(v.l1_table['period']), name_pre='l1_', fit_ecc=True, periodic=0.25, fit_from='raw', get_back='resolved')
     
     os.system('rm -rf '+sts.dir_root+'KEPLERIAN/Keplerian_l1_yarara_empca*days*png')
-    
-    for period_v2 in np.array(sts.planet_fitted['yarara_empca']['p']):
-        sts.keplerian_test_signal(ts['yarara_empca'],'yarara_empca',period_v2,fap=fap,nb_sim=100,percentage_cv=10,ext='_l1')
     
     myf.pickle_dump(sts.planet_fitted, open(sts.dir_root+'KEPLERIAN/Planets_fitted_table_l1.p','wb'))
     
@@ -1478,41 +1491,56 @@ if stage==28:
 if stage==29:
     sts.import_table()
     sts.import_lbl_iter()
-    substract_model = False
-    rv_std_ins = 2.00
+    rv_std_sg = 0#sts.star_info['SG']['ARVE']
+    rv_std_oscgran = np.array(sts.table.rv_texp_std)
+    rv_std_ins = np.sqrt(2.0**2 + rv_std_sg**2 + rv_std_oscgran**2) 
+    #sts.keplerian_push_candidates()
+    
+    p_min = 2
+    fit_from = 'res'
+    deg = 0
     
     vec_shell = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname,'matching_shell','rv')    
     vec_color = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname,'matching_color','rv')    
     vec_lbl2 = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname, 'matching_empca', 'rv')
     vec_lbl = sts.import_ccf_timeseries('LBL_ITER_kitcat_mask_'+sts.starname, 'matching_mad', 'rv')
     vec_ref = sts.import_dace_sts()
-    
-    model_prefitted = np.array(sts.table['rv_shift'])*1000
-    secular_drift = np.array(sts.table['rv_sec'])
-    night_drift = np.array(sts.table['rv_sec'])
-
-    sts.keplerian_get_component()
-    model_unresolved = sts.keplerian_unresolved_model.y
-    model_trend = sts.keplerian_trend_model.y
-    model_prefitted = sts.keplerian_model.y
-    for v in [vec_ref, vec_lbl, vec_lbl2, vec_shell, vec_color]:
-        v.species_recenter(species=sts.table['ins'],ref=0) 
-        if not substract_model:
-            v.y+=model_prefitted
-          
+              
     ts = {sb:v for  sb,v in zip(['yarara_drs','yarara_mad','yarara_shell','yarara_color','yarara_empca'],[vec_ref, vec_lbl, vec_shell, vec_color, vec_lbl2])}
 
-    sts.keplerian_clean()
-    
+    sts.keplerian_clean() 
+    sts.import_transit_model()
+    sts.import_planet()
     for name in list(ts.keys()):
         sts.periodogram_kep(ts[name], photon_noise=rv_std_ins, jitter=0.0, 
-                            fap=fap, name_ext='_'+name, deg=2, 
-                            p_min=p_min, fit_ecc=False, species=sts.table['ins'], 
+                            fap=fap, name_ext='_'+name, deg=deg, 
+                            p_min=p_min, fit_ecc=False, 
+                            fit_from = fit_from,
                             periodic=0.25)
 
+    if False:
+        sts.yarara_pyaneti(
+            vec_ref, 
+            sts.planet_fitted['yarara_drs'], 
+            tag='drs',
+            species=None, 
+            var_ecc='e', 
+            prior='uniform',
+            Prot=None,
+            poly_deg=0)
+
+    ts['yarara_mad'].rv_residues.rms_w()
+    ts['yarara_empca'].rv_residues.rms_w()
+    sts.yarara_star_info(RV_rms=['YV1',np.round(ts['yarara_mad'].rv_residues.rms,2)])
+    sts.yarara_star_info(RV_rms=['YV2',np.round(ts['yarara_empca'].rv_residues.rms,2)])
+    ts['yarara_mad'].rv_residues.export(sts.dir_root+'KEPLERIAN/RV_residual_YV1.csv',format='csv',columns=['jdb','rv','rv_std','qc'])
+    ts['yarara_empca'].rv_residues.export(sts.dir_root+'KEPLERIAN/RV_residual_YV2.csv',format='csv',columns=['jdb','rv','rv_std','qc'])
+
     os.system('rm -rf '+sts.dir_root+'KEPLERIAN/Keplerian_yarara_empca*days*png')
+    baseline = (np.max(vec_ref.x)-np.min(vec_ref.x))
     for period_v2 in np.array(sts.planet_fitted['yarara_empca']['p']):
-        sts.keplerian_test_signal(vec_lbl2,'yarara_empca',period_v2,fap=fap,nb_sim=100,percentage_cv=10)
+        if (baseline>10)&(period_v2<2000)&(baseline>period_v2):
+            sts.keplerian_test_signal(vec_lbl2,'yarara_empca',period_v2,fap=fap,nb_sim=100,percentage_cv=10)
 
     sts.keplerian_draw_model()
 
@@ -1532,25 +1560,31 @@ if stage==29:
 
     if sts.planet:
         sts.keplerian_clean()
-        file_test = sts.import_spectrum()
-        true_p = file_test['parameters']['planet_injected']['period']
+        sts.import_planet()
+        true_p = sts.planet_params['period']
         
         for name in list(ts.keys()):
-            sts.periodogram_kep(ts[name], photon_noise=rv_std_ins, jitter=0.0, fap=fap, name_ext='_'+name, deg=0, p_min=p_min, periods=list(true_p), name_pre='injected_', fit_ecc=False, species=sts.table['ins'], periodic=0.25)
+            sts.periodogram_kep(ts[name], photon_noise=rv_std_ins, jitter=0.0, fap=fap, name_ext='_'+name, deg=0, p_min=p_min, periods=list(true_p), name_pre='injected_', fit_ecc=False, species=np.array(sts.table['ins']), periodic=0.25)
 
         sts.yarara_periodogram_map(mask=None, p_min=p_min, ofac=10, planet=true_p, alias = None, period_split=7, fap=1, photon_noise=0.3, vmax=1, plot_1day=False)
         
-        sts.yarara_keplerian_chain('LBL_ITER_kitcat_mask_'+sts.starname, time_detrending=0) #auto detection of p in the function                         
+        sts.yarara_keplerian_chain('CCF_kitcat_mask_'+sts.starname, time_detrending=0, fix_phases=True) #auto detection of p in the function                         
+        sts.yarara_keplerian_chain('CCF_kitcat_mask_'+sts.starname, time_detrending=0, fix_phases=False) #auto detection of p in the function                         
 
-    
-    sts.yarara_plot_rcorr(vec=vec_lbl2, vec_name='RV_YARARA_V2', bin_length=1, detrend=2, vmin=0.3)
-    
+    sts.keplerian_get_component()
     for name,v in zip(['_drs','_v1','_v2','_shell','_color'],[vec_ref, vec_lbl, vec_lbl2, vec_shell, vec_color]):
-        if substract_model: #always export with Keplerian-solution reinjected
-            v.y += model_prefitted      
-        v.y += model_unresolved
+        v.y += sts.keplerian_full.y
         sts.export_to_dace(v,ext=name, ccf_dico=['matching_diff','matching_mad'][int(name!='_drs')])
+        v_unbinned = sts.convert_unbinned(v)
+        v_unbinned.export_to_dace(sts.dir_root+'KEPLERIAN/'+sts.starname+'_yarara'+name+'_unbinned_timeseries.rdb',species=[sts.instrument]*len(v_unbinned.x))
 
+
+    mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',x_unit='years',predict='today')
+    sts.yarara_snaky(sub_dico='matching_diff')
+    sts.import_snaky(drs='1.0')
+
+    sts.yarara_ID_card()#ins='INS_MERGED')
+    
     if close_figure:
         plt.close('all')
 
@@ -1690,7 +1724,7 @@ if stage==84:
     except:
         pass
     sts.yarara_snaky(sub_dico='matching_diff', tag=Number)
-    sts.import_snaky()
+    sts.import_snaky(drs='1.0')
     sts.yarara_ID_card()
 
 if stage==999:
