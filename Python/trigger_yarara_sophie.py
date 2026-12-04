@@ -161,6 +161,8 @@ if len(sys.argv)>1:
         elif j[0]=='T':
             text_param = str(j[1])
 
+ins = ins+'_'+drs_version
+
 cwd = os.getcwd()
 root = '/'.join(cwd.split('/')[:-1])
 directory_yarara = root+'/Yarara/'            
@@ -451,7 +453,7 @@ if stage==1:
 
     try:
         sts.yarara_snaky(sub_dico='matching_diff')
-        sts.import_snaky(drs='1.0')
+        sts.import_snaky()
     except:
         pass
 
@@ -491,6 +493,7 @@ if stage==2:
         sts.yarara_telluric(sub_dico = 'matching_cosmics', 
                             continuum = 'linear',
                             reference='norm',
+                            resolution = 70000,
                             ratio=True)
         
         sts.yarara_master_ccf(sub_dico='matching_cosmics',name_ext='_telluric')
@@ -549,6 +552,7 @@ if stage==3:
                         continuum = 'linear',
                         reference='norm',
                         ratio=True,
+                        resolution = 70000,
                         normalisation='left')   
 
 
@@ -564,6 +568,7 @@ if stage==3:
                         continuum = 'linear',
                         reference='norm',
                         ratio=True,
+                        resolution = 70000,
                         normalisation='left')   
     
     
@@ -600,6 +605,7 @@ if stage==4:
                         continuum = 'linear',
                         reference='norm',
                         ratio=True,
+                        resolution = 70000,
                         normalisation='left')   
 
     
@@ -652,6 +658,7 @@ if stage==5:
     sts.yarara_telluric(sub_dico = 'matching_pca', 
                         continuum = 'linear',
                         reference='norm',
+                        resolution = 70000,
                         ratio=True, ext_image_name='telluric_corrected')
 
     sts.yarara_master_ccf(sub_dico='matching_pca',name_ext='_telluric', rvs = np.array(sts.table['berv'])*1000)
@@ -661,6 +668,7 @@ if stage==5:
     sts.yarara_telluric(sub_dico = 'matching_cosmics', 
                         continuum = 'linear',
                         reference='norm',
+                        resolution = 70000,
                         ratio=True, ext_image_name='telluric')
     
     sts.yarara_master_ccf(sub_dico='matching_cosmics',name_ext='_telluric', rvs = np.array(sts.table['berv'])*1000)
@@ -1581,7 +1589,7 @@ if stage==29:
 
     mag = sts.yarara_finch(proxy_name='MHK_cleaned2',load_archive = 'proxy_mhk',x_unit='years',predict='today')
     sts.yarara_snaky(sub_dico='matching_diff')
-    sts.import_snaky(drs='1.0')
+    sts.import_snaky()
 
     sts.yarara_ID_card()#ins='INS_MERGED')
 
@@ -1731,7 +1739,7 @@ if stage==84:
     except:
         pass
     sts.yarara_snaky(sub_dico='matching_diff', tag=Number)
-    sts.import_snaky(drs='1.0')
+    sts.import_snaky()
     sts.yarara_ID_card()
 
 if stage==999:
